@@ -31,7 +31,7 @@
       const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       if (savedTheme === 'dark' || (!savedTheme && prefersDark)) document.documentElement.classList.add('dark');
       const savedLang = localStorage.getItem('barsh-lang');
-      const ltrLangs = ['en', 'fr', 'es', 'it', 'ru'];
+      const ltrLangs = ['en', 'fr'];
       if (ltrLangs.includes(savedLang)) {
         document.documentElement.lang = savedLang;
         document.documentElement.dir = 'ltr';
@@ -50,202 +50,12 @@
     .atelier-canvas { background-image: var(--barsh-glow-light); }
     html.dark .atelier-canvas { background-image: var(--barsh-glow-dark); }
 
-    /* Seamless Full-Bleed Center Stage (same background as page) */
-    .stage-box {
-      min-height: 78vh;
+    .center-logo-stage {
+      min-height: 58vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding-top: clamp(3rem, 8vh, 6rem);
-      padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
-      gap: clamp(2.5rem, 6vh, 4.5rem);
-    }
-
-    /* Egypt flag wave across B-A-R-S-H back and forth */
-    .barsh-wordmark {
-      display: inline-flex;
-      align-items: center;
-      gap: clamp(0.45rem, 2vw, 1.4rem);
-      font-size: clamp(3.4rem, 10.5vw, 8.2rem);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: 0.04em;
-      user-select: none;
-    }
-    .barsh-letter {
-      display: inline-block;
-      color: currentColor;
-      -webkit-text-stroke: 1px rgba(20, 20, 19, 0.25);
-      animation: barshEgyptWave 3.2s ease-in-out infinite;
-    }
-    html.dark .barsh-letter {
-      -webkit-text-stroke: 1px rgba(250, 248, 245, 0.22);
-    }
-    .barsh-letter:nth-child(1) { animation-delay: 0s; }
-    .barsh-letter:nth-child(2) { animation-delay: 0.22s; }
-    .barsh-letter:nth-child(3) { animation-delay: 0.44s; }
-    .barsh-letter:nth-child(4) { animation-delay: 0.66s; }
-    .barsh-letter:nth-child(5) { animation-delay: 0.88s; }
-
-    @keyframes barshEgyptWave {
-      0%, 100% { color: #CE1126; text-shadow: 0 0 22px rgba(206, 17, 38, 0.35); transform: translateY(0); }
-      33% { color: #FFFFFF; text-shadow: 0 0 20px rgba(212, 175, 55, 0.45); transform: translateY(-4px); }
-      66% { color: #141413; text-shadow: 0 0 18px rgba(20, 20, 19, 0.25); transform: translateY(0); }
-    }
-    html.dark .barsh-letter { animation-name: barshEgyptWaveDark; }
-    @keyframes barshEgyptWaveDark {
-      0%, 100% { color: #EF233C; text-shadow: 0 0 24px rgba(239, 35, 60, 0.45); transform: translateY(0); }
-      33% { color: #FAF8F5; text-shadow: 0 0 22px rgba(212, 175, 55, 0.45); transform: translateY(-4px); }
-      66% { color: #4B4943; text-shadow: 0 0 16px rgba(0, 0, 0, 0.5); transform: translateY(0); }
-    }
-
-    /* Compact Pyramid Slogan with 3D Directional Palestine Flags */
-    .pyramid-wrap {
-      position: relative;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.12rem;
-      padding: 0.25rem clamp(2.5rem, 6.5vw, 4.4rem);
-      margin-top: 0.6rem;
-      user-select: none;
-    }
-    .pyramid-row {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.1em;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      line-height: 1;
-    }
-    .pyramid-move { font-size: clamp(0.88rem, 1.8vw, 1.25rem); }
-    .pyramid-adapt { font-size: clamp(1.08rem, 2.25vw, 1.6rem); }
-    .pyramid-command { font-size: clamp(1.3rem, 2.75vw, 2rem); }
-
-    .ps-char {
-      display: inline-block;
-      -webkit-text-stroke: 0.5px rgba(20, 20, 19, 0.25);
-      animation: palestineWave 3.4s ease-in-out infinite;
-    }
-    html.dark .ps-char { -webkit-text-stroke: 0.5px rgba(250, 248, 245, 0.22); }
-
-    @keyframes palestineWave {
-      0%, 100% { color: #EE2A35; text-shadow: 0 0 12px rgba(238, 42, 53, 0.32); transform: translateY(0); }
-      25% { color: #141413; text-shadow: 0 0 10px rgba(20, 20, 19, 0.22); transform: translateY(-2px); }
-      50% { color: #FFFFFF; text-shadow: 0 0 12px rgba(255, 255, 255, 0.45); transform: translateY(0); }
-      75% { color: #009736; text-shadow: 0 0 12px rgba(0, 151, 54, 0.38); transform: translateY(-2px); }
-    }
-    html.dark .ps-char { animation-name: palestineWaveDark; }
-    @keyframes palestineWaveDark {
-      0%, 100% { color: #FF3B47; text-shadow: 0 0 14px rgba(255, 59, 71, 0.42); transform: translateY(0); }
-      25% { color: #6B6860; text-shadow: 0 0 10px rgba(0, 0, 0, 0.5); transform: translateY(-2px); }
-      50% { color: #FAF8F5; text-shadow: 0 0 12px rgba(250, 248, 245, 0.32); transform: translateY(0); }
-      75% { color: #22C55E; text-shadow: 0 0 14px rgba(34, 197, 94, 0.42); transform: translateY(-2px); }
-    }
-
-    .flag-pole-side {
-      position: absolute;
-      bottom: 0.05rem;
-      display: inline-flex;
-      align-items: flex-end;
-      perspective: 420px;
-      transform-style: preserve-3d;
-      pointer-events: none;
-    }
-    .flag-pole-left {
-      left: 0.15rem;
-      transform: rotate(-18deg) rotateY(-12deg);
-      transform-origin: bottom center;
-    }
-    .flag-pole-right {
-      right: 0.15rem;
-      transform: rotate(18deg) rotateY(12deg);
-      transform-origin: bottom center;
-    }
-    .flag-pole-stick {
-      width: 2.5px;
-      height: clamp(44px, 6.2vw, 62px);
-      border-radius: 999px;
-      background: linear-gradient(to top, #4E3F2B, #D6C7B2);
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
-    }
-
-    /* Right flag: waves outward to the right in 3D */
-    .flag-cloth-right {
-      position: relative;
-      width: clamp(28px, 4vw, 40px);
-      height: clamp(18px, 2.6vw, 26px);
-      margin-bottom: clamp(24px, 3.4vw, 35px);
-      margin-left: -2.5px;
-      border-radius: 2px;
-      overflow: hidden;
-      transform-origin: left center;
-      transform-style: preserve-3d;
-      animation: flag3DRight 1.9s ease-in-out infinite;
-    }
-    .flag-cloth-right .flag-triangle {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 0;
-      height: 0;
-      border-top: calc(clamp(18px, 2.6vw, 26px) / 2) solid transparent;
-      border-bottom: calc(clamp(18px, 2.6vw, 26px) / 2) solid transparent;
-      border-left: clamp(12px, 1.8vw, 18px) solid #EE2A35;
-    }
-
-    /* Left flag: waves outward to the left in 3D */
-    .flag-cloth-left {
-      position: relative;
-      width: clamp(28px, 4vw, 40px);
-      height: clamp(18px, 2.6vw, 26px);
-      margin-bottom: clamp(24px, 3.4vw, 35px);
-      margin-right: -2.5px;
-      order: -1;
-      border-radius: 2px;
-      overflow: hidden;
-      transform-origin: right center;
-      transform-style: preserve-3d;
-      animation: flag3DLeft 1.9s ease-in-out infinite;
-    }
-    .flag-cloth-left .flag-triangle {
-      position: absolute;
-      inset: 0 0 0 auto;
-      width: 0;
-      height: 0;
-      border-top: calc(clamp(18px, 2.6vw, 26px) / 2) solid transparent;
-      border-bottom: calc(clamp(18px, 2.6vw, 26px) / 2) solid transparent;
-      border-right: clamp(12px, 1.8vw, 18px) solid #EE2A35;
-    }
-
-    .flag-stripe-black { height: 33.33%; background: #000000; }
-    .flag-stripe-white { height: 33.33%; background: #FFFFFF; }
-    .flag-stripe-green { height: 33.34%; background: #009736; }
-
-    .flag-cloth-right::after,
-    .flag-cloth-left::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.24), rgba(0, 0, 0, 0.22));
-      animation: clothShade 1.9s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes flag3DRight {
-      0%, 100% { transform: rotateY(-12deg) skewY(-6deg) translateZ(0px); }
-      35% { transform: rotateY(26deg) skewY(8deg) translateZ(10px); }
-      70% { transform: rotateY(-18deg) skewY(4deg) translateZ(4px); }
-    }
-    @keyframes flag3DLeft {
-      0%, 100% { transform: rotateY(12deg) skewY(6deg) translateZ(0px); }
-      35% { transform: rotateY(-26deg) skewY(-8deg) translateZ(10px); }
-      70% { transform: rotateY(18deg) skewY(-4deg) translateZ(4px); }
-    }
-    @keyframes clothShade {
-      0%, 100% { opacity: 0.22; transform: translateX(-15%); }
-      50% { opacity: 0.52; transform: translateX(18%); }
+      padding: clamp(3rem, 8vh, 5.5rem) 1.25rem;
     }
 
     .tilt-scene { perspective: 1100px; }
@@ -286,20 +96,12 @@
 </head>
 <body id="top" class="atelier-canvas bg-sand-50 text-charcoal-900 dark:bg-charcoal-950 dark:text-sand-50 transition-colors duration-300 w-full min-h-screen flex flex-col">
 
-  <!-- Header -->
+  <!-- Header: Controls on start (right in RTL), Centered BARSH Logo, Bag on end (left in RTL) -->
   <header class="sticky top-0 z-40 bg-sand-50/90 dark:bg-charcoal-950/90 backdrop-blur-md border-b border-sand-200/90 dark:border-charcoal-800/90 transition-colors w-full">
-    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-3">
-      <button type="button" onclick="showStoreView()" aria-label="BARSH" class="inline-flex items-center gap-2 min-w-0 shrink press-anim cursor-pointer text-start">
-        <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-7 sm:h-10 w-auto object-contain block dark:invert dark:opacity-95 shrink-0" />
-      </button>
+    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-charcoal-700 dark:text-sand-200">
-        <button type="button" onclick="openDetailsPage()" data-i18n="nav_details" class="hover:text-charcoal-900 dark:hover:text-white transition-colors press-anim cursor-pointer">التفاصيل</button>
-        <button type="button" onclick="openPolicyModal()" data-i18n="nav_policy" class="hover:text-charcoal-900 dark:hover:text-white transition-colors press-anim cursor-pointer">الشروط والأحكام</button>
-        <button type="button" onclick="openContactModal()" data-i18n="nav_contact" class="hover:text-charcoal-900 dark:hover:text-white transition-colors press-anim cursor-pointer">تواصل معنا</button>
-      </nav>
-
-      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+      <!-- Start controls: Auth + Theme + Language -->
+      <div class="flex items-center gap-1 sm:gap-2 justify-start min-w-0">
         <button id="auth-btn" type="button" onclick="openAuthModal()" aria-label="Account" class="h-9 sm:h-10 w-9 sm:w-auto inline-flex items-center justify-center gap-1.5 bg-sand-100 hover:bg-sand-200 dark:bg-charcoal-800 dark:hover:bg-charcoal-700 text-charcoal-900 dark:text-sand-50 border border-sand-300 dark:border-charcoal-700 sm:px-3.5 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer shrink-0">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
           <span id="auth-btn-label" class="hidden sm:inline">تسجيل دخول</span>
@@ -312,84 +114,48 @@
         </button>
 
         <div id="lang-dropdown-wrap" class="relative shrink-0">
-          <button id="lang-btn" type="button" onclick="toggleLangMenu()" aria-label="Language" class="h-9 sm:h-10 inline-flex items-center justify-center gap-1 bg-sand-100 hover:bg-sand-200 dark:bg-charcoal-800 dark:hover:bg-charcoal-700 text-charcoal-900 dark:text-sand-50 border border-sand-300 dark:border-charcoal-700 px-2 sm:px-3 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer shrink-0">
+          <button id="lang-btn" type="button" onclick="toggleLangMenu()" aria-label="Language" class="h-9 sm:h-10 inline-flex items-center justify-center gap-1.5 bg-sand-100 hover:bg-sand-200 dark:bg-charcoal-800 dark:hover:bg-charcoal-700 text-charcoal-900 dark:text-sand-50 border border-sand-300 dark:border-charcoal-700 px-2 sm:px-3 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer shrink-0">
             <span id="lang-btn-flag" class="inline-flex items-center shrink-0"></span>
             <span id="lang-btn-label" class="whitespace-nowrap hidden sm:inline">العربية · AR</span>
             <span class="text-[10px] opacity-70">▾</span>
           </button>
-          <div id="lang-menu" class="hidden absolute end-0 mt-2 w-56 bg-sand-50 dark:bg-charcoal-900 border border-sand-300 dark:border-charcoal-700 rounded-3xl shadow-xl p-2 z-50 space-y-1"></div>
+          <div id="lang-menu" class="hidden absolute start-0 mt-2 w-52 bg-sand-50 dark:bg-charcoal-900 border border-sand-300 dark:border-charcoal-700 rounded-3xl shadow-xl p-2 z-50 space-y-1"></div>
         </div>
+      </div>
 
+      <!-- Center BARSH Logo -->
+      <div class="flex items-center justify-center">
+        <button type="button" onclick="showStoreView()" aria-label="BARSH" class="inline-flex items-center justify-center press-anim cursor-pointer px-2">
+          <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-7 sm:h-10 w-auto object-contain block dark:invert dark:opacity-95" />
+        </button>
+      </div>
+
+      <!-- End Bag Button (unchanged) -->
+      <div class="flex items-center justify-end">
         <button id="open-cart-btn" type="button" onclick="openBagPage()" aria-label="Bag" class="h-9 sm:h-10 relative inline-flex items-center justify-center gap-1.5 bg-charcoal-900 hover:bg-charcoal-800 dark:bg-sand-50 dark:hover:bg-sand-100 text-sand-50 dark:text-charcoal-900 px-2.5 sm:px-4 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer shrink-0">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
           <span data-i18n="bag" class="hidden sm:inline">الحقيبة</span>
           <span id="cart-badge" class="bg-sand-400 text-charcoal-900 font-extrabold text-[10px] sm:text-[11px] min-w-[18px] sm:min-w-[20px] h-[18px] sm:h-[20px] px-1 rounded-full inline-flex items-center justify-center shrink-0">0</span>
         </button>
       </div>
+
     </div>
   </header>
 
   <!-- Main Storefront View -->
   <main id="store-view" class="w-full flex-1">
 
-    <!-- Center BARSH (Egypt flag wave) + Compact Pyramid Slogan with 3D Directional Palestine Flags -->
-    <section class="stage-box w-full px-4">
-      <div class="barsh-wordmark" dir="ltr" aria-label="BARSH">
-        <span class="barsh-letter">B</span>
-        <span class="barsh-letter">A</span>
-        <span class="barsh-letter">R</span>
-        <span class="barsh-letter">S</span>
-        <span class="barsh-letter">H</span>
-      </div>
-
-      <div class="pyramid-wrap" dir="ltr" aria-label="MOVE ADAPT COMMAND">
-        <div class="flag-pole-side flag-pole-left" aria-hidden="true">
-          <span class="flag-cloth-left">
-            <span class="flag-stripe-black block"></span>
-            <span class="flag-stripe-white block"></span>
-            <span class="flag-stripe-green block"></span>
-            <span class="flag-triangle"></span>
-          </span>
-          <span class="flag-pole-stick"></span>
-        </div>
-
-        <div class="pyramid-row pyramid-move">
-          <span class="ps-char" style="animation-delay:0s">M</span>
-          <span class="ps-char" style="animation-delay:0.12s">O</span>
-          <span class="ps-char" style="animation-delay:0.24s">V</span>
-          <span class="ps-char" style="animation-delay:0.36s">E</span>
-        </div>
-        <div class="pyramid-row pyramid-adapt">
-          <span class="ps-char" style="animation-delay:0.48s">A</span>
-          <span class="ps-char" style="animation-delay:0.6s">D</span>
-          <span class="ps-char" style="animation-delay:0.72s">A</span>
-          <span class="ps-char" style="animation-delay:0.84s">P</span>
-          <span class="ps-char" style="animation-delay:0.96s">T</span>
-        </div>
-        <div class="pyramid-row pyramid-command">
-          <span class="ps-char" style="animation-delay:1.08s">C</span>
-          <span class="ps-char" style="animation-delay:1.2s">O</span>
-          <span class="ps-char" style="animation-delay:1.32s">M</span>
-          <span class="ps-char" style="animation-delay:1.44s">M</span>
-          <span class="ps-char" style="animation-delay:1.56s">A</span>
-          <span class="ps-char" style="animation-delay:1.68s">N</span>
-          <span class="ps-char" style="animation-delay:1.8s">D</span>
-        </div>
-
-        <div class="flag-pole-side flag-pole-right" aria-hidden="true">
-          <span class="flag-pole-stick"></span>
-          <span class="flag-cloth-right">
-            <span class="flag-stripe-black block"></span>
-            <span class="flag-stripe-white block"></span>
-            <span class="flag-stripe-green block"></span>
-            <span class="flag-triangle"></span>
-          </span>
-        </div>
-      </div>
+    <!-- Static Centered BARSH Emblem (no animation, transparent/blended) -->
+    <section class="center-logo-stage w-full">
+      <img
+        src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png"
+        alt="BARSH"
+        class="w-[clamp(220px,62vw,540px)] h-auto object-contain select-none pointer-events-none dark:invert dark:opacity-95"
+      />
     </section>
 
     <!-- Filter Bar -->
-    <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
       <p data-i18n="hero_3d_sub" class="text-xs sm:text-sm text-charcoal-500 dark:text-sand-300">
         12 قطعة — اضغط على أي قطعة لفتح صفحة الشرح.
       </p>
@@ -436,16 +202,18 @@
       </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Footer with Details, Policy, Contact -->
     <footer class="border-t border-sand-200 dark:border-charcoal-800 bg-sand-100/70 dark:bg-charcoal-950 w-full">
       <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="text-center md:text-start space-y-1">
+        <div class="text-center md:text-start space-y-2">
           <div class="font-extrabold text-lg tracking-widest" dir="ltr">BARSH</div>
           <p class="text-xs text-charcoal-500 dark:text-sand-300" dir="ltr">MOVE. ADAPT. COMMAND.</p>
           <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs font-semibold pt-1">
             <button type="button" onclick="openDetailsPage()" data-i18n="nav_details" class="underline underline-offset-4 cursor-pointer press-anim">التفاصيل</button>
             <span class="text-sand-300 dark:text-charcoal-700">•</span>
             <button type="button" onclick="openPolicyModal()" data-i18n="nav_policy" class="underline underline-offset-4 cursor-pointer press-anim">الشروط والأحكام</button>
+            <span class="text-sand-300 dark:text-charcoal-700">•</span>
+            <button type="button" onclick="openContactModal()" data-i18n="nav_contact" class="underline underline-offset-4 cursor-pointer press-anim">تواصل معنا</button>
           </div>
         </div>
         <div id="contact-footer" class="flex flex-col items-center md:items-end gap-2">
@@ -612,33 +380,30 @@
       : null;
 
     const PRODUCTS_3D = [
-      { id: 'barsh-white-1', code: '01', cat: 'editions', tone: 'light', price: 1150, tag: 'BONE', fabric: 'قطن ميلتون بوليستر', fit: 'Boxy Fit', noteAr: 'إصدار أساسي بلون عاجي هادئ وخياطة معززة.', noteEn: 'Core bone edition with structured shoulders.' },
-      { id: 'barsh-black-1', code: '02', cat: 'editions', tone: 'dark', price: 1150, tag: 'OBSIDIAN', fabric: 'قطن ميلتون بوليستر', fit: 'Boxy Fit', noteAr: 'إصدار أسود مطفي بتفاصيل بارش الكلاسيكية.', noteEn: 'Matte obsidian edition with signature emblem.' },
-      { id: 'barsh-zip-bone', code: '03', cat: 'zip', tone: 'light', price: 1350, tag: 'ZIP 01', fabric: 'قطن ميلتون بوليستر', fit: 'Relaxed Fit', noteAr: 'سحاب معدني ثقيل مناسب للطبقات اليومية.', noteEn: 'Heavyweight zip silhouette for daily layering.' },
-      { id: 'barsh-zip-noir', code: '04', cat: 'zip', tone: 'dark', price: 1350, tag: 'ZIP 02', fabric: 'قطن ميلتون بوليستر', fit: 'Relaxed Fit', noteAr: 'سحاب داكن بلمسة معمارية متوازنة.', noteEn: 'Dark zip piece with architectural drape.' },
-      { id: 'barsh-crew-sand', code: '05', cat: 'hoodies', tone: 'sand', price: 1100, tag: 'SAND', fabric: 'قطن ميلتون بوليستر', fit: 'Oversized Fit', noteAr: 'درجة رملية دافئة مستوحاة من أتيليه القاهرة.', noteEn: 'Warm sand tone inspired by Cairo Atelier.' },
-      { id: 'barsh-crew-graphite', code: '06', cat: 'hoodies', tone: 'dark', price: 1100, tag: 'GRAPHITE', fabric: 'قطن ميلتون بوليستر', fit: 'Oversized Fit', noteAr: 'جرافيت متين مع أساور ثابتة لا تتمدد.', noteEn: 'Graphite crew with high-recovery cuffs.' },
-      { id: 'barsh-hood-ivory', code: '07', cat: 'hoodies', tone: 'light', price: 1250, tag: 'IVORY', fabric: 'قطن ميلتون بوليستر', fit: 'Boxy Cropped', noteAr: 'هودي عاجي بطول متوازن وقبعة مزدوجة.', noteEn: 'Ivory hoodie with balanced crop and double hood.' },
-      { id: 'barsh-hood-onyx', code: '08', cat: 'hoodies', tone: 'dark', price: 1250, tag: 'ONYX', fabric: 'قطن ميلتون بوليستر', fit: 'Boxy Cropped', noteAr: 'هودي أونيكس عميق للتنقل اليومي والمناسبات.', noteEn: 'Deep onyx hoodie built for everyday command.' },
-      { id: 'barsh-tee-chalk', code: '09', cat: 'tees', tone: 'light', price: 750, tag: 'CHALK', fabric: 'قطن ميلتون بوليستر', fit: 'Boxy Fit', noteAr: 'تيشيرت طباشيري خفيف ومريح للحركة.', noteEn: 'Chalk tee with crisp neckline and mobility.' },
-      { id: 'barsh-tee-coal', code: '10', cat: 'tees', tone: 'dark', price: 750, tag: 'COAL', fabric: 'قطن ميلتون بوليستر', fit: 'Boxy Fit', noteAr: 'تيشيرت فحمي بسيط وسهل التنسيق.', noteEn: 'Minimal coal tee for effortless pairing.' },
-      { id: 'barsh-polo-dune', code: '11', cat: 'tees', tone: 'sand', price: 850, tag: 'DUNE', fabric: 'قطن ميلتون بوليستر', fit: 'Classic Fit', noteAr: 'بولو رملي بلمسة رسمية وعصرية في آن واحد.', noteEn: 'Dune polo balancing formal and street cues.' },
-      { id: 'barsh-vault-01', code: '12', cat: 'zip', tone: 'dark', price: 1450, tag: 'VAULT', fabric: 'قطن ميلتون بوليستر', fit: 'Oversized Fit', noteAr: 'قطعة محدودة من أرشيف بارش الأول.', noteEn: 'Limited vault piece from the first archive.' },
+      { id: 'barsh-white-1', code: '01', cat: 'editions', tone: 'light', price: 1150, tag: 'BONE', fabric: { ar: 'قطن ميلتون بوليستر', en: 'Cotton Melton Polyester', fr: 'Coton Melton Polyester' }, fit: 'Boxy Fit', note: { ar: 'إصدار أساسي بلون عاجي هادئ وخياطة معززة.', en: 'Core bone edition with structured shoulders.', fr: 'Édition osseuse essentielle aux épaules structurées.' } },
+      { id: 'barsh-black-1', code: '02', cat: 'editions', tone: 'dark', price: 1150, tag: 'OBSIDIAN', fabric: { ar: 'قطن ميلتون بوليستر', en: 'Cotton Melton Polyester', fr: 'Coton Melton Polyester' }, fit: 'Boxy Fit', note: { ar: 'إصدار أسود مطفي بتفاصيل بارش الكلاسيكية.', en: 'Matte obsidian edition with signature emblem.', fr: 'Édition obsidienne mate avec emblème signature.' } },
+      { id: 'barsh-zip-bone', code: '03', cat: 'zip', tone: 'light', price: 1350, tag: 'ZIP 01', fabric: { ar: 'قطن ميلتون بوليستر', en: 'Cotton Melton Polyester', fr: 'Coton Melton Polyester' }, fit: 'Relaxed Fit', note: { ar: 'سحاب معدني ثقيل مناسب للطبقات اليومية.', en: 'Heavyweight zip silhouette for daily layering.', fr: 'Zip lourd conçu pour la superposition quotidienne.' } },
+      { id: 'barsh-zip-noir', code: '04', cat: 'zip', tone: 'dark', price: 1350, tag: 'ZIP 02', fabric: { ar: 'قطن ميلتون بوليستر', en: 'Cotton Melton Polyester', fr: 'Coton Melton Polyester' }, fit: 'Relaxed Fit', note: { ar: 'سحاب داكن بلمسة معمارية متوازنة.', en: 'Dark zip piece with architectural drape.', fr: 'Zip sombre au tombé architectural équilibré.' } },
+      { id: 'barsh-crew-sand', code: '05', cat: 'hoodies', tone: 'sand', price: 1100, tag: 'SAND', fabric: { ar: 'قطن ميلتون بوليستر', en: 'Cotton Melton Polyester', fr: 'Coton Melton Polyester' }, fit: 'Oversized Fit', note: { ar: 'درجة رملية دافئة مستوحاة من أتيليه القاهرة.', en: 'Warm sand tone inspired by Cairo Atelier.', fr: 'Teinte sable chaleureuse inspirée de l’Atelier du Caire.' } },
+      { id: 'barsh-crew-graphite', code: '06', cat: 'hoodies', tone: 'dark', price: 1100, tag: 'GRAPHITE', fabric: { ar: 'قطن ميلتون بوليستر', en: 'Cotton Melton Polyester', fr: 'Coton Melton Polyester' }, fit: 'Oversized Fit', note: { ar: 'جرافيت متين مع أساور ثابتة لا تتمدد.', en: 'Graphite crew with high-recovery cuffs.', fr: 'Col rond graphite à bords-côtes durables.' } },
+      { id: 'barsh-hood-ivory', code: '07', cat: 'hoodies', tone: 'light', price: 1250, tag: 'IVORY', fabric: { ar: 'قطن ميلتون بوليستر', en: 'Cotton Melton Polyester', fr: 'Coton Melton Polyester' }, fit: 'Boxy Cropped', note: { ar: 'هودي عاجي بطول متوازن وقبعة مزدوجة.', en: 'Ivory hoodie with balanced crop and double hood.', fr: 'Hoodie ivoire à coupe courte et double capuche.' } },
+      { id: 'barsh-hood-onyx', code: '08', cat: 'hoodies', tone: 'dark', price: 1250, tag: 'ONYX', fabric: { ar: 'قطن ميلتون بوليستر', en: 'Cotton Melton Polyester', fr: 'Coton Melton Polyester' }, fit: 'Boxy Cropped', note: { ar: 'هودي أونيكس عميق للتنقل اليومي والمناسبات.', en: 'Deep onyx hoodie built for everyday command.', fr: 'Hoodie onyx profond pensé pour le quotidien.' } },
+      { id: 'barsh-tee-chalk', code: '09', cat: 'tees', tone: 'light', price: 750, tag: 'CHALK', fabric: { ar: 'قطن ميلتون بوليستر', en: 'Cotton Melton Polyester', fr: 'Coton Melton Polyester' }, fit: 'Boxy Fit', note: { ar: 'تيشيرت طباشيري خفيف ومريح للحركة.', en: 'Chalk tee with crisp neckline and mobility.', fr: 'T-shirt craie léger avec aisance de mouvement.' } },
+      { id: 'barsh-tee-coal', code: '10', cat: 'tees', tone: 'dark', price: 750, tag: 'COAL', fabric: { ar: 'قطن ميلتون بوليستر', en: 'Cotton Melton Polyester', fr: 'Coton Melton Polyester' }, fit: 'Boxy Fit', note: { ar: 'تيشيرت فحمي بسيط وسهل التنسيق.', en: 'Minimal coal tee for effortless pairing.', fr: 'T-shirt charbon minimaliste facile à associer.' } },
+      { id: 'barsh-polo-dune', code: '11', cat: 'tees', tone: 'sand', price: 850, tag: 'DUNE', fabric: { ar: 'قطن ميلتون بوليستر', en: 'Cotton Melton Polyester', fr: 'Coton Melton Polyester' }, fit: 'Classic Fit', note: { ar: 'بولو رملي بلمسة رسمية وعصرية في آن واحد.', en: 'Dune polo balancing formal and street cues.', fr: 'Polo dune alliant sobriété et allure urbaine.' } },
+      { id: 'barsh-vault-01', code: '12', cat: 'zip', tone: 'dark', price: 1450, tag: 'VAULT', fabric: { ar: 'قطن ميلتون بوليستر', en: 'Cotton Melton Polyester', fr: 'Coton Melton Polyester' }, fit: 'Oversized Fit', note: { ar: 'قطعة محدودة من أرشيف بارش الأول.', en: 'Limited vault piece from the first archive.', fr: 'Pièce limitée issue de la première archive BARSH.' } },
     ];
 
-    const SUPPORTED_LANGS = ['ar', 'en', 'fr', 'es', 'it', 'ru'];
+    const SUPPORTED_LANGS = ['ar', 'en', 'fr'];
     const LANG_META = {
-      ar: { code: 'AR', native: 'العربية' }, en: { code: 'EN', native: 'English' },
-      fr: { code: 'FR', native: 'Français' }, es: { code: 'ES', native: 'Español' },
-      it: { code: 'IT', native: 'Italiano' }, ru: { code: 'RU', native: 'Русский' }
+      ar: { code: 'AR', native: 'العربية' },
+      en: { code: 'EN', native: 'English' },
+      fr: { code: 'FR', native: 'Français' },
     };
     const FLAGS = {
       ar: `<svg class="w-4 h-3 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#CE1126"/><rect y="5.33" width="24" height="5.33" fill="#FFF"/><rect y="10.66" width="24" height="5.34" fill="#000"/></svg>`,
-      en: `<svg class="w-4 h-3 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><rect width="10" height="8.6" fill="#3C3B6E"/></svg>`,
+      en: `<svg class="w-4 h-3 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="16" fill="#FFF"/><rect x="10" width="4" height="16" fill="#CF142B"/><rect y="6" width="24" height="4" fill="#CF142B"/></svg>`,
       fr: `<svg class="w-4 h-3 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="8" height="16" fill="#0055A4"/><rect x="8" width="8" height="16" fill="#FFF"/><rect x="16" width="8" height="16" fill="#EF4135"/></svg>`,
-      es: `<svg class="w-4 h-3 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#AA151B"/><rect y="5.33" width="24" height="5.33" fill="#F1BF00"/><rect y="10.66" width="24" height="5.34" fill="#AA151B"/></svg>`,
-      it: `<svg class="w-4 h-3 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#FFF"/><rect x="16" width="8" height="16" fill="#CE2B37"/></svg>`,
-      ru: `<svg class="w-4 h-3 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#FFF"/><rect y="5.33" width="24" height="5.33" fill="#0039A6"/><rect y="10.66" width="24" height="5.34" fill="#D52B1E"/></svg>`
     };
 
     const I18N = {
@@ -682,6 +447,29 @@
         add_to_bag: 'Add to Bag', egp: 'EGP', filter_all: 'All (12)', filter_editions: 'Editions', filter_hoodies: 'Hoodies', filter_zip: 'Zip-Ups', filter_tees: 'Tees',
         fit_engine_title: 'Smart Size Engine', label_height: 'Height (cm)', label_weight_kg: 'Weight (kg)', label_garment_type: 'Garment', label_fit_mode: 'Fit', fit_confirm: 'OK',
         fit_garments: { tee: 'T-Shirt', hoodie: 'Hoodie / Sweatshirt', polo: 'Polo' },
+        fit_options: {
+          tee: [{ value: 'boxy', label: 'Boxy Fit' }, { value: 'oversized', label: 'Oversized Fit' }, { value: 'classic', label: 'Classic Fit' }],
+          hoodie: [{ value: 'oversized', label: 'Oversized Fit' }, { value: 'cropped', label: 'Boxy Cropped' }, { value: 'relaxed', label: 'Relaxed Fit' }],
+          polo: [{ value: 'boxy', label: 'Boxy Fit' }, { value: 'classic', label: 'Classic Fit' }, { value: 'oversized', label: 'Oversized Fit' }]
+        }
+      },
+      fr: {
+        atelier: 'Atelier du Caire', hero_3d_sub: '12 pièces — touchez une pièce pour ouvrir sa fiche.',
+        nav_details: 'Détails', nav_policy: 'Conditions', nav_contact: 'Contact',
+        contact_note: 'WhatsApp et Instagram sont actifs ; autres canaux à venir', ch_whatsapp: 'WhatsApp', ch_instagram: 'Instagram',
+        theme_dark: 'Sombre', theme_light: 'Clair', bag: 'Panier', bag_page_title: 'Panier et Paiement', bag_sub: 'Paiement à la livraison avec inspection', back_to_store: 'Retour à la collection',
+        hero_line1: 'Nouvelle Aube', hero_sub: 'Nouvelle expérience pour les prochains drops et ventes', cta_size_engine: 'Taille',
+        trust_delivery_title: 'Livraison disponible', gov_cairo: 'Le Caire', gov_giza: 'Gizeh', gov_qalyubia: 'Qalyoubia',
+        trust_fabrics_title: 'Matières utilisées', fabric_cotton_melton_poly: 'Coton Melton Polyester',
+        trust_hoodies_title: 'Hoodies', line_tees: 'T-shirts', line_hoodies: 'Hoodies',
+        policy_title: 'Conditions et Politique — BARSH', policy_14_title: '1. Retour sous 14 jours', policy_14_body: 'Retours acceptés sous 14 jours dans l’état d’origine.',
+        policy_30_title: '2. Garantie défauts 30 jours', policy_30_body: 'Couvre les défauts de fabrication et de couture.',
+        policy_excl_title: '3. Exclusions', policy_excl_body: 'Exclut un lavage inadéquat ou un mauvais usage.', policy_close: 'Compris',
+        empty_title: 'Votre panier est vide', empty_sub: 'Aucun article ajouté pour le moment', sign_in: 'Connexion', logout: 'Déconnexion',
+        owner_panel_title: 'Espace Propriétaire', owner_tab_orders: 'Commandes', owner_tab_customers: 'Clients', owner_search_btn: 'Recherche', owner_last_orders: 'Dernières commandes',
+        add_to_bag: 'Ajouter au panier', egp: 'EGP', filter_all: 'Tout (12)', filter_editions: 'Éditions', filter_hoodies: 'Hoodies', filter_zip: 'Zipés', filter_tees: 'T-shirts',
+        fit_engine_title: 'Calculateur de taille', label_height: 'Taille (cm)', label_weight_kg: 'Poids (kg)', label_garment_type: 'Vêtement', label_fit_mode: 'Coupe', fit_confirm: 'Valider',
+        fit_garments: { tee: 'T-shirt', hoodie: 'Hoodie / Sweat', polo: 'Polo' },
         fit_options: {
           tee: [{ value: 'boxy', label: 'Boxy Fit' }, { value: 'oversized', label: 'Oversized Fit' }, { value: 'classic', label: 'Classic Fit' }],
           hoodie: [{ value: 'oversized', label: 'Oversized Fit' }, { value: 'cropped', label: 'Boxy Cropped' }, { value: 'relaxed', label: 'Relaxed Fit' }],
@@ -792,8 +580,8 @@
           <div class="space-y-4">
             <div class="text-xs font-extrabold tracking-widest uppercase text-sand-600 dark:text-sand-400" dir="ltr">${prod.code} · ${prod.tag} · ${prod.fit}</div>
             <h1 class="text-3xl font-extrabold" dir="ltr">${prod.id}</h1>
-            <p class="text-sm text-charcoal-700 dark:text-sand-200 leading-relaxed">${currentLang === 'ar' ? prod.noteAr : prod.noteEn}</p>
-            <div class="text-xs text-charcoal-500 dark:text-sand-300">${prod.fabric}</div>
+            <p class="text-sm text-charcoal-700 dark:text-sand-200 leading-relaxed">${prod.note[currentLang] || prod.note.ar}</p>
+            <div class="text-xs text-charcoal-500 dark:text-sand-300">${prod.fabric[currentLang] || prod.fabric.ar}</div>
             <div class="text-2xl font-extrabold">${prod.price} ${dict.egp}</div>
             <div class="flex flex-wrap gap-3 pt-2">
               <button type="button" onclick="addToBag('${prod.id}'); openBagPage();" class="flex-1 bg-charcoal-900 dark:bg-sand-50 text-sand-50 dark:text-charcoal-900 text-sm font-extrabold py-3 px-5 rounded-2xl press-anim cursor-pointer">${dict.add_to_bag}</button>
@@ -824,7 +612,7 @@
       const m = LANG_META[currentLang] || LANG_META.ar;
       document.getElementById('lang-btn-flag').innerHTML = FLAGS[currentLang] || FLAGS.ar;
       document.getElementById('lang-btn-label').textContent = `${m.native} · ${m.code}`;
-      document.getElementById('lang-menu').innerHTML = Object.keys(I18N).map(code => {
+      document.getElementById('lang-menu').innerHTML = SUPPORTED_LANGS.map(code => {
         const meta = LANG_META[code];
         return `<button type="button" onclick="selectLang('${code}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold cursor-pointer ${code === currentLang ? 'bg-charcoal-900 text-sand-50 dark:bg-sand-50 dark:text-charcoal-900' : 'hover:bg-sand-100 dark:hover:bg-charcoal-800'}"><span class="inline-flex items-center gap-2">${FLAGS[code]}<span>${meta.native}</span></span><span dir="ltr">${meta.code}</span></button>`;
       }).join('');
