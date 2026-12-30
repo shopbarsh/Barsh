@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BARSH 3D | ADAPT. MOVE. COMMAND.</title>
-  <meta name="description" content="BARSH Cairo 3D Atelier — قطن ميلتون بوليستر، التوصيل في القاهرة والجيزة والقليوبية." />
+  <title>BARSH | ADAPT. MOVE. COMMAND.</title>
+  <meta name="description" content="BARSH Cairo Atelier — قطن ميلتون بوليستر، التوصيل في القاهرة والجيزة والقليوبية." />
   <link rel="canonical" href="https://shopbarsh.github.io/Barsh/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,77 +50,37 @@
     .atelier-canvas { background-image: var(--barsh-glow-light); }
     html.dark .atelier-canvas { background-image: var(--barsh-glow-dark); }
 
-    /* Intro Shuttle Stage (First screen before scroll) */
-    .intro-stage {
-      min-height: calc(100vh - 5rem);
+    /* Large Stage Box: only swaps A <-> BARSH logo */
+    .stage-box {
+      min-height: 88vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      perspective: 1400px;
+    }
+    .swap-slot {
       position: relative;
-      overflow: hidden;
-      transition: opacity 0.55s var(--barsh-ease), transform 0.65s var(--barsh-ease);
+      width: min(520px, 84vw);
+      height: min(360px, 52vh);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .intro-stage.is-dismissed {
-      opacity: 0;
-      transform: translateY(-48px) scale(0.96);
-      pointer-events: none;
-      min-height: 0;
-      height: 0;
-      padding: 0;
-      margin: 0;
-    }
-    .shuttle-track {
-      width: min(560px, 92vw);
-      transform-style: preserve-3d;
-      animation: barshShuttle3D 4.8s ease-in-out infinite;
-    }
-    @keyframes barshShuttle3D {
-      0% { transform: translateX(-14%) rotateY(-22deg) rotateX(6deg); }
-      50% { transform: translateX(14%) rotateY(22deg) rotateX(-6deg); }
-      100% { transform: translateX(-14%) rotateY(-22deg) rotateX(6deg); }
-    }
-
-    /* 3D Page Transitions */
-    .page-3d-enter {
-      animation: pageEnter3D 0.48s var(--barsh-ease) forwards;
-      transform-origin: center top;
-    }
-    @keyframes pageEnter3D {
-      0% { opacity: 0; transform: perspective(1200px) rotateX(8deg) translateY(28px) scale(0.97); }
-      100% { opacity: 1; transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1); }
-    }
-
-    /* Free 3D A-Sculpture */
-    .cube-3d-stage { perspective: 1200px; touch-action: none; user-select: none; }
-    .cube-3d-rig {
-      transform-style: preserve-3d;
-      transition: transform 0.08s linear;
-      position: relative;
-      width: 190px;
-      height: 190px;
-    }
-    .cube-face {
+    .swap-item {
       position: absolute;
       inset: 0;
-      border-radius: 1.75rem;
-      border: 1px solid rgba(196, 175, 146, 0.45);
-      background: linear-gradient(145deg, rgba(250, 248, 245, 0.92), rgba(214, 199, 178, 0.65));
-      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      backface-visibility: visible;
-      box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.35);
+      opacity: 0;
+      transform: scale(0.94);
+      transition: opacity 0.65s var(--barsh-ease), transform 0.65s var(--barsh-ease);
+      pointer-events: none;
     }
-    html.dark .cube-face {
-      background: linear-gradient(145deg, rgba(36, 35, 32, 0.92), rgba(14, 14, 13, 0.94));
-      border-color: rgba(196, 175, 146, 0.35);
-      box-shadow: inset 0 0 24px rgba(196, 175, 146, 0.08);
+    .swap-item.is-active {
+      opacity: 1;
+      transform: scale(1);
     }
 
-    /* Card 3D Tilt */
     .tilt-scene { perspective: 1100px; }
     .tilt-card {
       transform-style: preserve-3d;
@@ -159,10 +119,10 @@
 </head>
 <body id="top" class="atelier-canvas bg-sand-50 text-charcoal-900 dark:bg-charcoal-950 dark:text-sand-50 transition-colors duration-300 w-full min-h-screen flex flex-col">
 
-  <!-- Header (Preserved Brand & Top Controls) -->
+  <!-- Header (Sweatshirts & Logo Editions removed) -->
   <header class="sticky top-0 z-40 bg-sand-50/90 dark:bg-charcoal-950/90 backdrop-blur-md border-b border-sand-200/90 dark:border-charcoal-800/90 transition-colors w-full">
     <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-3">
-      <button type="button" onclick="showStoreView(true)" aria-label="BARSH" class="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 shrink press-anim cursor-pointer text-start">
+      <button type="button" onclick="showStoreView()" aria-label="BARSH" class="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 shrink press-anim cursor-pointer text-start">
         <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-7 sm:h-10 w-auto object-contain block dark:invert dark:opacity-95 shrink-0" />
         <div class="flex flex-col leading-tight min-w-0">
           <span class="font-extrabold text-xs sm:text-lg tracking-widest text-charcoal-900 dark:text-white truncate" dir="ltr">BARSH</span>
@@ -171,8 +131,6 @@
       </button>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-charcoal-700 dark:text-sand-200">
-        <button type="button" onclick="openSweatshirtsPage()" data-i18n="nav_sweatshirts" class="hover:text-charcoal-900 dark:hover:text-white transition-colors press-anim cursor-pointer">السويتش شيرتات</button>
-        <button type="button" onclick="openLogoEditionsPage()" data-i18n="nav_logo_editions" class="hover:text-charcoal-900 dark:hover:text-white transition-colors press-anim cursor-pointer">إصدار اللوجو</button>
         <button type="button" onclick="openDetailsPage()" data-i18n="nav_details" class="hover:text-charcoal-900 dark:hover:text-white transition-colors press-anim cursor-pointer">التفاصيل</button>
         <button type="button" onclick="openPolicyModal()" data-i18n="nav_policy" class="hover:text-charcoal-900 dark:hover:text-white transition-colors press-anim cursor-pointer">الشروط والأحكام</button>
         <button type="button" onclick="openContactModal()" data-i18n="nav_contact" class="hover:text-charcoal-900 dark:hover:text-white transition-colors press-anim cursor-pointer">تواصل معنا</button>
@@ -209,74 +167,35 @@
   </header>
 
   <!-- Main Storefront View -->
-  <main id="store-view" class="w-full flex-1 page-3d-enter">
+  <main id="store-view" class="w-full flex-1">
 
-    <!-- 1. Shuttle Intro Stage (Moves back & forth until user scrolls) -->
-    <section id="intro-stage" class="intro-stage px-4 text-center">
-      <div class="shuttle-track flex flex-col items-center gap-4">
-        <div class="px-4 py-1.5 rounded-full border border-sand-300 dark:border-charcoal-700 bg-sand-100/80 dark:bg-charcoal-900/80 text-[10px] font-extrabold tracking-[0.26em] uppercase text-sand-600 dark:text-sand-400" dir="ltr">
-          BARSH SHUTTLE 3D
-        </div>
-        <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-24 sm:h-32 w-auto object-contain dark:invert dark:opacity-95 drop-shadow-[0_24px_45px_rgba(0,0,0,0.28)]" />
-        <div class="text-2xl sm:text-4xl font-extrabold tracking-[0.22em]" dir="ltr">BARSH</div>
-      </div>
-
-      <button type="button" onclick="dismissIntroStage()" class="mt-10 inline-flex flex-col items-center gap-1.5 text-xs font-extrabold text-charcoal-600 dark:text-sand-300 press-anim cursor-pointer">
-        <span data-i18n="scroll_to_enter">اسكرول لتحت للدخول للمنتجات</span>
-        <span class="text-base animate-bounce">↓</span>
-      </button>
-    </section>
-
-    <!-- 2. Center 3D "A" Sculpture (Drag in any direction) -->
-    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 flex flex-col items-center gap-5">
-      <div class="text-center space-y-1">
-        <div class="text-[10px] font-extrabold tracking-[0.25em] uppercase text-sand-600 dark:text-sand-400" dir="ltr">3D / 4D / 5D RIG</div>
-        <h2 data-i18n="a_rig_title" class="text-xl sm:text-2xl font-extrabold">مجسم حرف A — حرّكه في أي اتجاه</h2>
-      </div>
-
-      <div id="a-cube-stage" class="cube-3d-stage py-4 flex items-center justify-center cursor-grab active:cursor-grabbing">
-        <div id="a-cube-rig" class="cube-3d-rig">
-          <div class="cube-face" style="transform: translateZ(95px);">
-            <span class="text-7xl font-extrabold tracking-tight" dir="ltr">A</span>
+    <!-- Large Box: ONLY swaps A <-> BARSH logo (requires scrolling down to see products) -->
+    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="stage-box w-full rounded-[2.5rem] border border-sand-200 dark:border-charcoal-800 bg-sand-100/75 dark:bg-charcoal-900/65 p-6">
+        <div class="swap-slot">
+          <div id="swap-a" class="swap-item is-active">
+            <span id="swap-a-text" class="text-[11rem] sm:text-[15rem] font-extrabold leading-none tracking-tight select-none" dir="ltr">A</span>
+            <img id="swap-a-img" src="" alt="A" class="hidden max-h-full max-w-full object-contain dark:invert" />
           </div>
-          <div class="cube-face" style="transform: rotateY(180deg) translateZ(95px);">
-            <span class="text-xs font-extrabold tracking-[0.28em]" dir="ltr">BARSH</span>
-          </div>
-          <div class="cube-face" style="transform: rotateY(90deg) translateZ(95px);">
-            <span class="text-5xl font-extrabold opacity-80" dir="ltr">A</span>
-          </div>
-          <div class="cube-face" style="transform: rotateY(-90deg) translateZ(95px);">
-            <span class="text-5xl font-extrabold opacity-80" dir="ltr">A</span>
-          </div>
-          <div class="cube-face" style="transform: rotateX(90deg) translateZ(95px);">
-            <span class="text-[11px] font-extrabold tracking-[0.22em]" dir="ltr">TOP</span>
-          </div>
-          <div class="cube-face" style="transform: rotateX(-90deg) translateZ(95px);">
-            <span class="text-[11px] font-extrabold tracking-[0.22em]" dir="ltr">BASE</span>
+          <div id="swap-barsh" class="swap-item">
+            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="max-h-44 sm:max-h-60 w-auto object-contain dark:invert dark:opacity-95" />
           </div>
         </div>
       </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
-        <button type="button" onclick="nudgeCube(0, 45)" class="px-3.5 py-2 rounded-2xl bg-sand-100 dark:bg-charcoal-900 border border-sand-300 dark:border-charcoal-700 press-anim cursor-pointer">↺ Y</button>
-        <button type="button" onclick="nudgeCube(45, 0)" class="px-3.5 py-2 rounded-2xl bg-sand-100 dark:bg-charcoal-900 border border-sand-300 dark:border-charcoal-700 press-anim cursor-pointer">↻ X</button>
-        <button type="button" onclick="toggleCubeAutoSpin()" id="cube-spin-btn" class="px-3.5 py-2 rounded-2xl bg-sand-200 dark:bg-charcoal-800 press-anim cursor-pointer">Auto 3D</button>
-        <button type="button" onclick="resetCube()" class="px-3.5 py-2 rounded-2xl bg-charcoal-900 dark:bg-sand-50 text-sand-50 dark:text-charcoal-900 press-anim cursor-pointer">Reset</button>
-      </div>
     </section>
 
-    <!-- 3. Filter Bar -->
+    <!-- Filter Bar -->
     <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight" dir="ltr">ADAPT. MOVE. COMMAND.</h1>
         <p data-i18n="hero_3d_sub" class="text-xs sm:text-sm text-charcoal-500 dark:text-sand-300 mt-1">
-          12 أيقونة 3D — جنب كل منتج زر «معاينة 3D» لتحريك القطعة بحرية.
+          12 قطعة — اضغط معاينة لتحريك القطعة بحرية.
         </p>
       </div>
       <div id="category-filters" class="flex flex-wrap items-center gap-2"></div>
     </section>
 
-    <!-- 4. 12 Interactive 3D Product Cards -->
+    <!-- 12 Product Cards -->
     <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
       <div id="products-3d-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
     </section>
@@ -316,7 +235,7 @@
       </div>
     </section>
 
-    <!-- Footer (Only Details + Policy + Socials) -->
+    <!-- Footer -->
     <footer class="border-t border-sand-200 dark:border-charcoal-800 bg-sand-100/70 dark:bg-charcoal-950 w-full">
       <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="text-center md:text-start space-y-1">
@@ -343,27 +262,7 @@
   </main>
 
   <!-- Secondary Pages -->
-  <section id="sweatshirts-page" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 page-3d-enter space-y-6">
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
-      <h1 data-i18n="sweatshirts_page_title" class="text-2xl sm:text-3xl font-extrabold">سويتش شيرتات وسحابات</h1>
-      <button type="button" onclick="showStoreView()" class="inline-flex items-center gap-2 bg-sand-100 dark:bg-charcoal-800 border border-sand-300 dark:border-charcoal-700 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
-        <span>←</span><span data-i18n="back_to_store">العودة للتشكيلة</span>
-      </button>
-    </div>
-    <div id="sweatshirts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </section>
-
-  <section id="logo-editions-page" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 page-3d-enter space-y-6">
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
-      <h1 data-i18n="logo_editions_title" class="text-2xl sm:text-3xl font-extrabold">إصدار barsh-black-1 وbarsh-white-1</h1>
-      <button type="button" onclick="showStoreView()" class="inline-flex items-center gap-2 bg-sand-100 dark:bg-charcoal-800 border border-sand-300 dark:border-charcoal-700 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
-        <span>←</span><span data-i18n="back_to_store">العودة للتشكيلة</span>
-      </button>
-    </div>
-    <div id="editions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
-  </section>
-
-  <section id="details-page" class="hidden w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 page-3d-enter space-y-6">
+  <section id="details-page" class="hidden w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
       <div>
         <h1 data-i18n="hero_line1" class="text-2xl sm:text-3xl font-extrabold">إشراقة جديدة</h1>
@@ -413,7 +312,7 @@
     </div>
   </section>
 
-  <section id="bag-page" class="hidden w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 page-3d-enter space-y-6">
+  <section id="bag-page" class="hidden w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
       <div>
         <h1 data-i18n="bag_page_title" class="text-2xl sm:text-3xl font-extrabold">الحقيبة وخدمات الدفع</h1>
@@ -426,9 +325,9 @@
     <div id="bag-page-body" class="space-y-6"></div>
   </section>
 
-  <!-- 3D Turntable Product Preview Modal -->
+  <!-- Preview Modal -->
   <div id="preview-3d-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-950/80 backdrop-blur-md p-4">
-    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-[2rem] max-w-2xl w-full p-6 sm:p-8 relative page-3d-enter space-y-5">
+    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-[2rem] max-w-2xl w-full p-6 sm:p-8 relative space-y-5">
       <button type="button" onclick="closePreviewModal()" aria-label="Close" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center press-anim cursor-pointer">✕</button>
       <div id="preview-3d-body" class="space-y-5"></div>
     </div>
@@ -436,7 +335,7 @@
 
   <!-- Contact Modal -->
   <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/65 backdrop-blur-sm p-4">
-    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-md w-full p-6 relative page-3d-enter space-y-4">
+    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-md w-full p-6 relative space-y-4">
       <button type="button" onclick="closeContactModal()" aria-label="Close" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center press-anim cursor-pointer">✕</button>
       <h3 data-i18n="nav_contact" class="text-xl font-extrabold">تواصل معنا</h3>
       <p data-i18n="contact_note" class="text-xs text-charcoal-500 dark:text-sand-300">واتساب وإنستجرام مفعّلان حالياً؛ باقي القنوات قيد الإضافة</p>
@@ -453,7 +352,7 @@
 
   <!-- Fit Engine Modal -->
   <div id="fit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/65 backdrop-blur-sm p-4">
-    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-lg w-full p-6 sm:p-7 relative page-3d-enter space-y-5">
+    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-lg w-full p-6 sm:p-7 relative space-y-5">
       <button type="button" onclick="closeFitEngineModal()" aria-label="Close" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center press-anim cursor-pointer">✕</button>
       <h3 data-i18n="fit_engine_title" class="text-xl font-extrabold">حاسبة المقاس الذكية</h3>
       <form onsubmit="calculateFitEngine(event)" class="space-y-3 text-xs">
@@ -485,7 +384,7 @@
 
   <!-- Auth Modal -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/65 backdrop-blur-sm p-4">
-    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-md w-full p-6 sm:p-7 relative page-3d-enter space-y-4">
+    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-md w-full p-6 sm:p-7 relative space-y-4">
       <button type="button" onclick="closeAuthModal()" aria-label="Close" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center press-anim cursor-pointer">✕</button>
       <div id="auth-modal-body"></div>
     </div>
@@ -493,13 +392,16 @@
 
   <!-- Policy Modal -->
   <div id="policy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/65 backdrop-blur-sm p-4">
-    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-xl w-full max-h-[85vh] overflow-y-auto shadow-2xl page-3d-enter relative p-6 sm:p-7">
+    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-xl w-full max-h-[85vh] overflow-y-auto shadow-2xl relative p-6 sm:p-7">
       <button id="close-policy-btn" type="button" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center press-anim cursor-pointer">✕</button>
       <div id="policy-content" class="space-y-4"></div>
     </div>
   </div>
 
   <script>
+    // Put your designed A image URL here once you send it:
+    const CUSTOM_A_LOGO_URL = '';
+
     const SOCIAL_LINKS = { whatsapp: 'https://wa.me/201095516068', instagram: 'https://www.instagram.com/barsh.eg/' };
     const OWNER_ACCOUNT = { email: 'ownerzidane@brash.eg', pin: 'Zidan#1' };
     const SUPABASE_URL = 'https://xcctlvzabexbzvwgzicb.supabase.co';
@@ -540,10 +442,8 @@
 
     const I18N = {
       ar: {
-        atelier: 'أتيليه القاهرة', scroll_to_enter: 'اسكرول لتحت للدخول للمنتجات', a_rig_title: 'مجسم حرف A — حرّكه في أي اتجاه',
-        hero_3d_sub: '12 أيقونة 3D — جنب كل منتج زر «معاينة 3D» لتحريك القطعة بحرية.',
-        preview_3d_btn: 'معاينة 3D', nav_sweatshirts: 'السويتش شيرتات', nav_logo_editions: 'إصدار اللوجو', nav_details: 'التفاصيل', nav_policy: 'الشروط والأحكام', nav_contact: 'تواصل معنا',
-        sweatshirts_page_title: 'سويتش شيرتات وسحابات', logo_editions_title: 'إصدار barsh-black-1 وbarsh-white-1',
+        atelier: 'أتيليه القاهرة', hero_3d_sub: '12 قطعة — اضغط معاينة لتحريك القطعة بحرية.', preview_3d_btn: 'معاينة',
+        nav_details: 'التفاصيل', nav_policy: 'الشروط والأحكام', nav_contact: 'تواصل معنا',
         contact_note: 'واتساب وإنستجرام مفعّلان حالياً؛ باقي القنوات قيد الإضافة', ch_whatsapp: 'واتساب', ch_instagram: 'إنستجرام',
         theme_dark: 'داكن', theme_light: 'فاتح', bag: 'الحقيبة', bag_page_title: 'الحقيبة وخدمات الدفع', bag_sub: 'الدفع عند الاستلام مع إمكانية المعاينة', back_to_store: 'العودة للتشكيلة',
         hero_line1: 'إشراقة جديدة', hero_sub: 'نعيد بناء التجربة لنعود بدروبات وأكشنات مختلفة', cta_size_engine: 'المقاس',
@@ -565,10 +465,8 @@
         }
       },
       en: {
-        atelier: 'Cairo Atelier', scroll_to_enter: 'Scroll down to enter products', a_rig_title: '3D Letter A — Drag in any direction',
-        hero_3d_sub: '12 3D icons — each piece includes a 3D Preview button for free rotation.',
-        preview_3d_btn: '3D Preview', nav_sweatshirts: 'Sweatshirts', nav_logo_editions: 'Logo Editions', nav_details: 'Details', nav_policy: 'Terms & Policy', nav_contact: 'Contact Us',
-        sweatshirts_page_title: 'Sweatshirts & Zip-Ups', logo_editions_title: 'barsh-black-1 & barsh-white-1 Editions',
+        atelier: 'Cairo Atelier', hero_3d_sub: '12 pieces — tap preview for free rotation.', preview_3d_btn: 'Preview',
+        nav_details: 'Details', nav_policy: 'Terms & Policy', nav_contact: 'Contact Us',
         contact_note: 'WhatsApp & Instagram are active now; other channels coming soon', ch_whatsapp: 'WhatsApp', ch_instagram: 'Instagram',
         theme_dark: 'Dark', theme_light: 'Light', bag: 'Bag', bag_page_title: 'Bag & Payment Services', bag_sub: 'Cash on delivery with inspection', back_to_store: 'Back to Store',
         hero_line1: 'A New Dawn', hero_sub: 'Rebuilding the experience for upcoming drops and auctions', cta_size_engine: 'Size',
@@ -599,35 +497,23 @@
     let customersStore = JSON.parse(localStorage.getItem('barsh-customers') || '[]');
     let ownerTab = 'orders';
     let showLastOrdersRegistry = true;
-    let introDismissed = false;
 
-    /* Intro Stage dismiss on scroll */
-    function dismissIntroStage() {
-      if (introDismissed) return;
-      introDismissed = true;
-      document.getElementById('intro-stage')?.classList.add('is-dismissed');
+    // Apply custom A image if provided
+    if (CUSTOM_A_LOGO_URL) {
+      const img = document.getElementById('swap-a-img');
+      const txt = document.getElementById('swap-a-text');
+      img.src = CUSTOM_A_LOGO_URL;
+      img.classList.remove('hidden');
+      txt.classList.add('hidden');
     }
-    window.addEventListener('scroll', () => { if (window.scrollY > 40) dismissIntroStage(); }, { passive: true });
 
-    /* Center 3D A-Cube Free Drag + Auto Spin */
-    let cubeRx = -14, cubeRy = 26, cubeAutoSpin = true, cubeDragging = false, cubeLastX = 0, cubeLastY = 0;
-    const cubeRig = document.getElementById('a-cube-rig');
-    const cubeStage = document.getElementById('a-cube-stage');
-    function applyCubeTransform() { if (cubeRig) cubeRig.style.transform = `rotateX(${cubeRx}deg) rotateY(${cubeRy}deg)`; }
-    function nudgeCube(dx, dy) { cubeAutoSpin = false; cubeRx += dx; cubeRy += dy; applyCubeTransform(); }
-    function resetCube() { cubeRx = -14; cubeRy = 26; cubeAutoSpin = true; applyCubeTransform(); }
-    function toggleCubeAutoSpin() { cubeAutoSpin = !cubeAutoSpin; }
-
-    cubeStage?.addEventListener('pointerdown', (e) => { cubeDragging = true; cubeAutoSpin = false; cubeLastX = e.clientX; cubeLastY = e.clientY; cubeStage.setPointerCapture(e.pointerId); });
-    cubeStage?.addEventListener('pointermove', (e) => {
-      if (!cubeDragging) return;
-      cubeRy += (e.clientX - cubeLastX) * 0.65;
-      cubeRx -= (e.clientY - cubeLastY) * 0.65;
-      cubeLastX = e.clientX; cubeLastY = e.clientY;
-      applyCubeTransform();
-    });
-    cubeStage?.addEventListener('pointerup', () => { cubeDragging = false; });
-    setInterval(() => { if (cubeAutoSpin && !cubeDragging) { cubeRy = (cubeRy + 0.6) % 360; applyCubeTransform(); } }, 30);
+    // Swap continuously between A and BARSH logo only
+    let showA = true;
+    setInterval(() => {
+      showA = !showA;
+      document.getElementById('swap-a')?.classList.toggle('is-active', showA);
+      document.getElementById('swap-barsh')?.classList.toggle('is-active', !showA);
+    }, 2200);
 
     function t() { return I18N[currentLang] || I18N.ar; }
     function updateBadge() { document.getElementById('cart-badge').textContent = String(bagItems.reduce((s, i) => s + i.qty, 0)); }
@@ -658,7 +544,7 @@
         <button type="button" onclick="setCategory('${k}')" class="px-3.5 py-2 rounded-2xl text-xs font-extrabold press-anim cursor-pointer border ${activeCategory === k ? 'bg-charcoal-900 text-sand-50 dark:bg-sand-50 dark:text-charcoal-900 border-transparent' : 'bg-sand-100 dark:bg-charcoal-900 border-sand-300 dark:border-charcoal-700'}">${lbl}</button>
       `).join('');
     }
-    function setCategory(cat) { activeCategory = cat; renderFilters(); render3DGrid(); }
+    function setCategory(cat) { activeCategory = cat; renderFilters(); renderGrid(); }
 
     function cardMarkup(p) {
       const dict = t();
@@ -668,7 +554,6 @@
           <div onmousemove="handleTilt(event, this)" onmouseleave="resetTilt(this)" class="tilt-card relative rounded-[2rem] border p-5 flex flex-col justify-between gap-4 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] ${surface}">
             <div class="tilt-layer-back flex items-center justify-between text-[10px] font-extrabold tracking-[0.2em] uppercase opacity-75" dir="ltr">
               <span>${p.code} / ${p.tag}</span>
-              <span>3D</span>
             </div>
             <div class="tilt-layer-mid py-3 flex items-center justify-center">
               ${garmentSvg(p.tone)}
@@ -700,11 +585,9 @@
     }
     function resetTilt(el) { el.style.transform = 'rotateX(0deg) rotateY(0deg)'; }
 
-    function render3DGrid() {
+    function renderGrid() {
       const list = activeCategory === 'all' ? PRODUCTS_3D : PRODUCTS_3D.filter(p => p.cat === activeCategory);
       document.getElementById('products-3d-grid').innerHTML = list.map(cardMarkup).join('');
-      document.getElementById('sweatshirts-grid').innerHTML = PRODUCTS_3D.filter(p => p.cat === 'zip' || p.cat === 'hoodies').map(cardMarkup).join('');
-      document.getElementById('editions-grid').innerHTML = PRODUCTS_3D.filter(p => p.cat === 'editions').map(cardMarkup).join('');
     }
 
     function addToBag(id) {
@@ -716,7 +599,6 @@
       updateBadge();
     }
 
-    /* Interactive 3D Turntable Modal */
     let modalRx = 0, modalRy = 0, modalScale = 1, modalDragging = false, modalLastX = 0, modalLastY = 0;
     function openPreviewModal(id) {
       const prod = PRODUCTS_3D.find(x => x.id === id);
@@ -764,15 +646,8 @@
     function zoomTurntable(d) { modalScale = Math.min(1.5, Math.max(0.75, modalScale + d)); applyTurntable(); }
     function closePreviewModal() { const m = document.getElementById('preview-3d-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
-    function hideAllPages() { ['store-view', 'sweatshirts-page', 'logo-editions-page', 'details-page', 'bag-page'].forEach(id => document.getElementById(id)?.classList.add('hidden')); }
-    function showStoreView(resetIntro = false) {
-      hideAllPages();
-      if (resetIntro) { introDismissed = false; document.getElementById('intro-stage')?.classList.remove('is-dismissed'); }
-      document.getElementById('store-view').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function openSweatshirtsPage() { hideAllPages(); document.getElementById('sweatshirts-page').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    function openLogoEditionsPage() { hideAllPages(); document.getElementById('logo-editions-page').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function hideAllPages() { ['store-view', 'details-page', 'bag-page'].forEach(id => document.getElementById(id)?.classList.add('hidden')); }
+    function showStoreView() { hideAllPages(); document.getElementById('store-view').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function openDetailsPage() { hideAllPages(); document.getElementById('details-page').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function openBagPage() {
       hideAllPages();
@@ -867,14 +742,13 @@
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k]) el.textContent = dict[k]; });
       document.getElementById('theme-label').textContent = document.documentElement.classList.contains('dark') ? dict.theme_light : dict.theme_dark;
-      renderLangMenu(); renderFilters(); render3DGrid(); syncFitOptions(); syncAuthUI(); updateBadge();
+      renderLangMenu(); renderFilters(); renderGrid(); syncFitOptions(); syncAuthUI(); updateBadge();
     }
     document.getElementById('theme-toggle-btn').addEventListener('click', () => {
       const d = document.documentElement.classList.toggle('dark');
       localStorage.setItem('barsh-theme', d ? 'dark' : 'light');
       applyTranslations();
     });
-    applyCubeTransform();
     applyTranslations();
   </script>
 </body>
