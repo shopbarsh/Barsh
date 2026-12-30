@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BARSH | ADAPT. MOVE. COMMAND.</title>
-  <meta name="description" content="BARSH Cairo Atelier — قطن ميلتون بوليستر، التوصيل في القاهرة والجيزة والقليوبية." />
+  <title>BARSH 3D | ADAPT. MOVE. COMMAND.</title>
+  <meta name="description" content="BARSH Cairo 3D Atelier — قطن ميلتون بوليستر، التوصيل في القاهرة والجيزة والقليوبية." />
   <link rel="canonical" href="https://shopbarsh.github.io/Barsh/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,22 +40,43 @@
   </script>
   <style>
     :root {
-      --barsh-glow-light: radial-gradient(circle at 50% 25%, rgba(196, 175, 146, 0.28), transparent 62%);
-      --barsh-glow-dark: radial-gradient(circle at 50% 20%, rgba(196, 175, 146, 0.14), transparent 65%);
+      --barsh-glow-light: radial-gradient(circle at 50% 18%, rgba(196, 175, 146, 0.28), transparent 62%);
+      --barsh-glow-dark: radial-gradient(circle at 50% 15%, rgba(196, 175, 146, 0.14), transparent 65%);
     }
     html, body { max-width: 100%; overflow-x: hidden; }
     body { font-family: 'Inter', 'Cairo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-size: clamp(14px, 1vw, 16px); }
     html[lang="ar"] body { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
-    .atelier-canvas {
-      background-image: var(--barsh-glow-light);
-    }
-    html.dark .atelier-canvas {
-      background-image: var(--barsh-glow-dark);
-    }
-    .fade-in { animation: fadeIn 0.28s ease-out forwards; }
+    .atelier-canvas { background-image: var(--barsh-glow-light); }
+    html.dark .atelier-canvas { background-image: var(--barsh-glow-dark); }
+    .fade-in { animation: fadeIn 0.26s ease-out forwards; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .press-anim { transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; }
     .press-anim:active { transform: scale(0.96); }
+
+    /* True 3D Tilt Cards */
+    .tilt-scene { perspective: 1100px; }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      will-change: transform;
+      --mx: 50%;
+      --my: 50%;
+    }
+    .tilt-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .tilt-card:hover::after { opacity: 1; }
+    .tilt-layer-back { transform: translateZ(14px); }
+    .tilt-layer-mid { transform: translateZ(34px); }
+    .tilt-layer-front { transform: translateZ(52px); }
+
     .smooth-dropdown {
       display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(-6px);
       transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -65,13 +86,6 @@
     .smooth-dropdown > div { overflow: hidden; }
     .chev-icon { transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
     .chev-icon.is-open { transform: rotate(180deg); }
-    .lookbook-art { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-    .lookbook-card:hover .lookbook-art { transform: translateY(-6px) scale(1.03); }
-    .lookbook-card:hover .lookbook-aura { opacity: 1; }
-    .lookbook-aura {
-      transition: opacity 0.45s ease;
-      opacity: 0.45;
-    }
   </style>
 </head>
 <body id="top" class="atelier-canvas bg-sand-50 text-charcoal-900 dark:bg-charcoal-950 dark:text-sand-50 transition-colors duration-300 w-full min-h-screen flex flex-col">
@@ -125,107 +139,28 @@
     </div>
   </header>
 
-  <!-- Main Storefront View (AI Atelier Direction) -->
+  <!-- Main Storefront View -->
   <main id="store-view" class="w-full flex-1 fade-in">
-    <!-- Minimal Editorial Hero -->
-    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8 text-center">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-sand-300/80 dark:border-charcoal-700 bg-sand-100/80 dark:bg-charcoal-900/80 text-[11px] font-bold tracking-[0.22em] uppercase text-charcoal-600 dark:text-sand-300 mb-4" dir="ltr">
-        <span>CAIRO</span>
-        <span class="w-1 h-1 rounded-full bg-sand-500"></span>
-        <span>EDITION 01</span>
+    <!-- Hero + Filter Bar -->
+    <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand-100 dark:bg-charcoal-900 border border-sand-300/80 dark:border-charcoal-700 text-[10px] font-extrabold tracking-[0.22em] uppercase text-sand-600 dark:text-sand-400" dir="ltr">
+          <span>3D CAPSULE</span>
+          <span>•</span>
+          <span>12 PIECES</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight" dir="ltr">ADAPT. MOVE. COMMAND.</h1>
+        <p data-i18n="hero_3d_sub" class="text-xs sm:text-sm text-charcoal-500 dark:text-sand-300 max-w-xl">
+          12 أيقونة ثلاثية الأبعاد تفاعلية — حرّك الماوس أو إصبعك على أي مربع لقياس العمق، واضغط للمعاينة والإضافة.
+        </p>
       </div>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-charcoal-900 dark:text-white" dir="ltr">ADAPT. MOVE. COMMAND.</h1>
-      <p data-i18n="atelier_subtitle" class="mt-3 max-w-xl mx-auto text-xs sm:text-sm text-charcoal-500 dark:text-sand-300 leading-relaxed">
-        قطع مختارة بعناية بخامات ثقيلة وخطوط نظيفة — اضغط على أي قطعة لاستعراض التفاصيل والمقاس.
-      </p>
+
+      <div id="category-filters" class="flex flex-wrap items-center gap-2"></div>
     </section>
 
-    <!-- Dual Sculptural Lookbook Cards -->
-    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-16">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-        <!-- Card 01 -->
-        <button type="button" onclick="openSweatshirtsPage()" class="lookbook-card group text-start press-anim cursor-pointer focus:outline-none">
-          <div class="relative aspect-[4/5] w-full rounded-[2.25rem] bg-[#F2EFE9] dark:bg-[#151514] border border-sand-200 dark:border-charcoal-800 overflow-hidden flex items-center justify-center p-8 sm:p-12 shadow-[0_24px_60px_-30px_rgba(12,12,11,0.22)]">
-            <div class="lookbook-aura absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(196,175,146,0.34),transparent_62%)] pointer-events-none"></div>
-            <svg class="lookbook-art relative w-56 sm:w-64 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="sculptLight" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#FFFFFF" />
-                  <stop offset="100%" stop-color="#DDD3C2" />
-                </linearGradient>
-              </defs>
-              <circle cx="130" cy="144" r="96" stroke="#8A7356" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 6" />
-              <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="url(#sculptLight)" stroke="#141413" stroke-width="2" stroke-linejoin="round" />
-              <path d="M96 42C112 64 148 64 164 42" stroke="#141413" stroke-width="2" stroke-linecap="round" />
-              <path d="M74 224H186" stroke="#8A7356" stroke-width="1.4" stroke-dasharray="4 4" />
-              <rect x="92" y="112" width="76" height="26" rx="13" fill="#141413" />
-              <text x="130" y="129" text-anchor="middle" fill="#FAF8F5" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" letter-spacing="4">BARSH</text>
-            </svg>
-            <div class="absolute top-5 start-5 end-5 flex items-center justify-between text-[10px] font-bold tracking-[0.22em] uppercase text-charcoal-500 dark:text-sand-300/80" dir="ltr">
-              <span>01 / BONE</span>
-              <span class="px-2.5 py-1 rounded-full bg-white/70 dark:bg-charcoal-900/70 backdrop-blur-sm border border-sand-200 dark:border-charcoal-700">ZIP &amp; CREW</span>
-            </div>
-          </div>
-          <div class="mt-4 px-2 flex items-center justify-between gap-3">
-            <div>
-              <h2 class="text-sm sm:text-base font-extrabold tracking-wide text-charcoal-900 dark:text-sand-50" dir="ltr">barsh-white-1</h2>
-              <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-charcoal-500 dark:text-sand-300">قطن ميلتون بوليستر</p>
-            </div>
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-sand-300 dark:border-charcoal-700 text-xs font-bold group-hover:bg-charcoal-900 group-hover:text-sand-50 dark:group-hover:bg-sand-50 dark:group-hover:text-charcoal-900 transition-colors">←</span>
-          </div>
-        </button>
-
-        <!-- Card 02 -->
-        <button type="button" onclick="openLogoEditionsPage()" class="lookbook-card group text-start press-anim cursor-pointer focus:outline-none">
-          <div class="relative aspect-[4/5] w-full rounded-[2.25rem] bg-[#111110] dark:bg-[#0B0B0A] border border-charcoal-800 overflow-hidden flex items-center justify-center p-8 sm:p-12 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)]">
-            <div class="lookbook-aura absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(196,175,146,0.22),transparent_62%)] pointer-events-none"></div>
-            <svg class="lookbook-art relative w-56 sm:w-64 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="sculptDark" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#302F2C" />
-                  <stop offset="100%" stop-color="#141413" />
-                </linearGradient>
-              </defs>
-              <circle cx="130" cy="144" r="96" stroke="#C4AF92" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="3 6" />
-              <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="url(#sculptDark)" stroke="#C4AF92" stroke-width="1.8" stroke-linejoin="round" />
-              <path d="M96 42C112 64 148 64 164 42" stroke="#C4AF92" stroke-width="1.8" stroke-linecap="round" />
-              <path d="M74 224H186" stroke="#C4AF92" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="4 4" />
-              <rect x="92" y="112" width="76" height="26" rx="13" fill="#FAF8F5" />
-              <text x="130" y="129" text-anchor="middle" fill="#111110" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" letter-spacing="4">BARSH</text>
-            </svg>
-            <div class="absolute top-5 start-5 end-5 flex items-center justify-between text-[10px] font-bold tracking-[0.22em] uppercase text-sand-300/80" dir="ltr">
-              <span>02 / OBSIDIAN</span>
-              <span class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">SIGNATURE</span>
-            </div>
-          </div>
-          <div class="mt-4 px-2 flex items-center justify-between gap-3">
-            <div>
-              <h2 class="text-sm sm:text-base font-extrabold tracking-wide text-charcoal-900 dark:text-sand-50" dir="ltr">barsh-black-1</h2>
-              <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-charcoal-500 dark:text-sand-300">قطن ميلتون بوليستر</p>
-            </div>
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-charcoal-700 text-xs font-bold group-hover:bg-sand-50 group-hover:text-charcoal-900 transition-colors">←</span>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- Quiet Atelier Strip -->
-    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-[2rem] border border-sand-200 dark:border-charcoal-800 bg-sand-100/75 dark:bg-charcoal-900/65 p-5 sm:p-6">
-        <div class="space-y-1">
-          <div class="text-[11px] font-extrabold tracking-widest uppercase text-sand-600 dark:text-sand-400" dir="ltr">FABRIC</div>
-          <div data-i18n="fabric_cotton_melton_poly" class="text-sm font-extrabold">قطن ميلتون بوليستر</div>
-        </div>
-        <div class="space-y-1">
-          <div class="text-[11px] font-extrabold tracking-widest uppercase text-sand-600 dark:text-sand-400" dir="ltr">DELIVERY</div>
-          <div data-i18n="strip_delivery" class="text-sm font-extrabold">القاهرة · الجيزة · القليوبية</div>
-        </div>
-        <div class="flex items-center sm:justify-end">
-          <button type="button" onclick="openFitEngineModal()" class="inline-flex items-center gap-2 bg-charcoal-900 dark:bg-sand-50 text-sand-50 dark:text-charcoal-900 text-xs font-extrabold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">
-            <span data-i18n="cta_size_engine">المقاس</span>
-          </button>
-        </div>
-      </div>
+    <!-- 12 Interactive 3D Product Icons Grid -->
+    <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div id="products-3d-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
     </section>
 
     <!-- Owner-Only Workspace -->
@@ -289,100 +224,27 @@
     </footer>
   </main>
 
-  <!-- Dedicated Page 1: Sweatshirts / Zip-ups -->
+  <!-- Secondary Pages -->
   <section id="sweatshirts-page" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
-      <div>
-        <span class="text-[11px] font-bold uppercase tracking-widest text-sand-600 dark:text-sand-400">BARSH DROP</span>
-        <h1 data-i18n="sweatshirts_page_title" class="text-2xl sm:text-3xl font-extrabold mt-0.5">سويتش شيرتات وسحابات</h1>
-      </div>
+      <h1 data-i18n="sweatshirts_page_title" class="text-2xl sm:text-3xl font-extrabold">سويتش شيرتات وسحابات</h1>
       <button type="button" onclick="showStoreView()" class="inline-flex items-center gap-2 bg-sand-100 dark:bg-charcoal-800 border border-sand-300 dark:border-charcoal-700 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
         <span>←</span><span data-i18n="back_to_store">العودة للتشكيلة</span>
       </button>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-[#F2EFE9] dark:bg-[#151514] border border-sand-200 dark:border-charcoal-800 rounded-[2rem] overflow-hidden">
-        <div class="aspect-[4/5] p-8 flex items-center justify-center">
-          <svg class="w-48 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="#FAF8F5" stroke="#1C1B19" stroke-width="2.2" stroke-linejoin="round" />
-            <rect x="98" y="114" width="64" height="24" rx="12" fill="#141413" />
-            <text x="130" y="130" text-anchor="middle" fill="#FAF8F5" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="3.5">BARSH</text>
-          </svg>
-        </div>
-        <div class="p-5 space-y-2 border-t border-sand-200 dark:border-charcoal-800">
-          <h2 class="text-lg font-extrabold" dir="ltr">barsh-white-1</h2>
-          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-charcoal-500 dark:text-sand-300 font-semibold">قطن ميلتون بوليستر</p>
-          <div class="pt-2 flex items-center gap-2">
-            <button type="button" onclick="openFitEngineModal()" class="bg-charcoal-900 dark:bg-sand-50 text-sand-50 dark:text-charcoal-900 text-xs font-extrabold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">
-              <span data-i18n="cta_size_engine">المقاس</span>
-            </button>
-            <button type="button" onclick="openContactModal()" class="bg-sand-200 dark:bg-charcoal-800 text-xs font-bold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">
-              <span data-i18n="nav_contact">تواصل معنا</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-sand-100 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-[2rem] p-6 flex flex-col justify-between space-y-4">
-        <div class="space-y-2">
-          <span class="text-xs font-extrabold text-sand-600 dark:text-sand-400">Preview Ready</span>
-          <h3 data-i18n="drop_status_title" class="text-xl font-extrabold">تجهيز صفحة السويتش شيرتات</h3>
-          <p data-i18n="drop_status_desc" class="text-xs sm:text-sm text-charcoal-600 dark:text-sand-300 leading-relaxed">
-            الصفحة مفصولة بالكامل عن الغلاف الثاني. أول ما تجهز صور المقاسات والأسعار، نقدر نضيف أزرار الإضافة للحقيبة هنا مباشرة.
-          </p>
-        </div>
-        <button type="button" onclick="openLogoEditionsPage()" class="w-full bg-sand-200 hover:bg-sand-300 dark:bg-charcoal-800 dark:hover:bg-charcoal-700 text-xs sm:text-sm font-extrabold py-3 rounded-2xl press-anim cursor-pointer">
-          <span data-i18n="go_logo_editions">الانتقال لصفحة barsh-black-1 ←</span>
-        </button>
-      </div>
-    </div>
+    <div id="sweatshirts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Dedicated Page 2: Logo Editions -->
   <section id="logo-editions-page" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
-      <div>
-        <span class="text-[11px] font-bold uppercase tracking-widest text-sand-600 dark:text-sand-400">SIGNATURE EDITION</span>
-        <h1 data-i18n="logo_editions_title" class="text-2xl sm:text-3xl font-extrabold mt-0.5">إصدار barsh-black-1 وbarsh-white-1</h1>
-      </div>
+      <h1 data-i18n="logo_editions_title" class="text-2xl sm:text-3xl font-extrabold">إصدار barsh-black-1 وbarsh-white-1</h1>
       <button type="button" onclick="showStoreView()" class="inline-flex items-center gap-2 bg-sand-100 dark:bg-charcoal-800 border border-sand-300 dark:border-charcoal-700 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
         <span>←</span><span data-i18n="back_to_store">العودة للتشكيلة</span>
       </button>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-[#111110] text-white border border-charcoal-800 rounded-[2rem] overflow-hidden">
-        <div class="aspect-[4/5] p-8 flex items-center justify-center">
-          <svg class="w-48 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="#232220" stroke="#C4AF92" stroke-width="1.8" stroke-linejoin="round" />
-            <rect x="98" y="114" width="64" height="24" rx="12" fill="#FAF8F5" />
-            <text x="130" y="130" text-anchor="middle" fill="#121211" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="3.5">BARSH</text>
-          </svg>
-        </div>
-        <div class="p-5 space-y-1 border-t border-white/10">
-          <h2 class="text-lg font-extrabold text-white" dir="ltr">barsh-black-1</h2>
-          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-white/75 font-semibold">قطن ميلتون بوليستر</p>
-        </div>
-      </div>
-
-      <div class="bg-[#F2EFE9] dark:bg-[#151514] border border-sand-200 dark:border-charcoal-800 rounded-[2rem] overflow-hidden">
-        <div class="aspect-[4/5] p-8 flex items-center justify-center">
-          <svg class="w-48 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="#FAF8F5" stroke="#1C1B19" stroke-width="2.2" stroke-linejoin="round" />
-            <rect x="98" y="114" width="64" height="24" rx="12" fill="#141413" />
-            <text x="130" y="130" text-anchor="middle" fill="#FAF8F5" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="3.5">BARSH</text>
-          </svg>
-        </div>
-        <div class="p-5 space-y-1 border-t border-sand-200 dark:border-charcoal-800">
-          <h2 class="text-lg font-extrabold" dir="ltr">barsh-white-1</h2>
-          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-charcoal-500 dark:text-sand-300 font-semibold">قطن ميلتون بوليستر</p>
-        </div>
-      </div>
-    </div>
+    <div id="editions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
   </section>
 
-  <!-- Secondary Details Page -->
   <section id="details-page" class="hidden w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
       <div>
@@ -393,7 +255,6 @@
         <span>←</span><span data-i18n="back_to_store">العودة للتشكيلة</span>
       </button>
     </div>
-
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-start">
       <div>
         <button type="button" onclick="toggleSmoothCard('delivery-dd', 'delivery-chev')" class="w-full bg-sand-100 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl p-4 text-center press-anim cursor-pointer">
@@ -408,7 +269,6 @@
           <div data-i18n="gov_qalyubia" class="px-3 py-1.5 rounded-2xl bg-sand-100 dark:bg-charcoal-800 text-xs font-bold">القليوبية</div>
         </div></div></div>
       </div>
-
       <div>
         <button type="button" onclick="toggleSmoothCard('fabrics-dd', 'fabrics-chev')" class="w-full bg-sand-100 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl p-4 text-center press-anim cursor-pointer">
           <div class="text-sm sm:text-base font-extrabold flex items-center justify-center gap-1.5">
@@ -420,7 +280,6 @@
           <div data-i18n="fabric_cotton_melton_poly" class="px-3 py-2 rounded-2xl bg-sand-100 dark:bg-charcoal-800 text-xs font-bold">قطن ميلتون بوليستر</div>
         </div></div></div>
       </div>
-
       <div>
         <button type="button" onclick="toggleSmoothCard('hoodies-dd', 'hoodies-chev')" class="w-full bg-sand-100 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl p-4 text-center press-anim cursor-pointer">
           <div class="text-sm sm:text-base font-extrabold flex items-center justify-center gap-1.5">
@@ -436,7 +295,6 @@
     </div>
   </section>
 
-  <!-- Standalone Bag Page -->
   <section id="bag-page" class="hidden w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
       <div>
@@ -449,6 +307,14 @@
     </div>
     <div id="bag-page-body" class="space-y-6"></div>
   </section>
+
+  <!-- 3D Quick Preview Modal -->
+  <div id="preview-3d-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-950/75 backdrop-blur-md p-4">
+    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-[2rem] max-w-xl w-full p-6 sm:p-8 relative fade-in space-y-5">
+      <button type="button" onclick="closePreviewModal()" aria-label="Close" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center press-anim cursor-pointer">✕</button>
+      <div id="preview-3d-body" class="space-y-5"></div>
+    </div>
+  </div>
 
   <!-- Contact Modal -->
   <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/65 backdrop-blur-sm p-4">
@@ -516,16 +382,28 @@
   </div>
 
   <script>
-    const SOCIAL_LINKS = {
-      whatsapp: 'https://wa.me/201095516068',
-      instagram: 'https://www.instagram.com/barsh.eg/'
-    };
+    const SOCIAL_LINKS = { whatsapp: 'https://wa.me/201095516068', instagram: 'https://www.instagram.com/barsh.eg/' };
     const OWNER_ACCOUNT = { email: 'ownerzidane@brash.eg', pin: 'Zidan#1' };
     const SUPABASE_URL = 'https://xcctlvzabexbzvwgzicb.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_F1gR7LmGofwyKLKZWz9GjQ_51bdTQeq';
     const supabaseClient = (window.supabase && window.supabase.createClient)
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
       : null;
+
+    const PRODUCTS_3D = [
+      { id: 'barsh-white-1', code: '01', cat: 'editions', tone: 'light', price: 1150, tag: 'BONE' },
+      { id: 'barsh-black-1', code: '02', cat: 'editions', tone: 'dark', price: 1150, tag: 'OBSIDIAN' },
+      { id: 'barsh-zip-bone', code: '03', cat: 'zip', tone: 'light', price: 1350, tag: 'ZIP 01' },
+      { id: 'barsh-zip-noir', code: '04', cat: 'zip', tone: 'dark', price: 1350, tag: 'ZIP 02' },
+      { id: 'barsh-crew-sand', code: '05', cat: 'hoodies', tone: 'sand', price: 1100, tag: 'SAND' },
+      { id: 'barsh-crew-graphite', code: '06', cat: 'hoodies', tone: 'dark', price: 1100, tag: 'GRAPHITE' },
+      { id: 'barsh-hood-ivory', code: '07', cat: 'hoodies', tone: 'light', price: 1250, tag: 'IVORY' },
+      { id: 'barsh-hood-onyx', code: '08', cat: 'hoodies', tone: 'dark', price: 1250, tag: 'ONYX' },
+      { id: 'barsh-tee-chalk', code: '09', cat: 'tees', tone: 'light', price: 750, tag: 'CHALK' },
+      { id: 'barsh-tee-coal', code: '10', cat: 'tees', tone: 'dark', price: 750, tag: 'COAL' },
+      { id: 'barsh-polo-dune', code: '11', cat: 'tees', tone: 'sand', price: 850, tag: 'DUNE' },
+      { id: 'barsh-vault-01', code: '12', cat: 'zip', tone: 'dark', price: 1450, tag: 'VAULT' },
+    ];
 
     const SUPPORTED_LANGS = ['ar', 'en', 'fr', 'es', 'it', 'ru'];
     const LANG_META = {
@@ -544,12 +422,9 @@
 
     const I18N = {
       ar: {
-        atelier: 'أتيليه القاهرة', atelier_subtitle: 'قطع مختارة بعناية بخامات ثقيلة وخطوط نظيفة — اضغط على أي قطعة لاستعراض التفاصيل والمقاس.',
-        strip_delivery: 'القاهرة · الجيزة · القليوبية',
+        atelier: 'أتيليه القاهرة', hero_3d_sub: '12 أيقونة ثلاثية الأبعاد تفاعلية — حرّك الماوس أو إصبعك على أي مربع لقياس العمق، واضغط للمعاينة والإضافة.',
         nav_sweatshirts: 'السويتش شيرتات', nav_logo_editions: 'إصدار اللوجو', nav_details: 'التفاصيل', nav_policy: 'الشروط والأحكام', nav_contact: 'تواصل معنا',
-        sweatshirts_page_title: 'سويتش شيرتات وسحابات', drop_status_title: 'تجهيز صفحة السويتش شيرتات',
-        drop_status_desc: 'الصفحة مفصولة بالكامل عن الغلاف الثاني. أول ما تجهز صور المقاسات والأسعار، نقدر نضيف أزرار الإضافة للحقيبة هنا مباشرة.',
-        go_logo_editions: 'الانتقال لصفحة barsh-black-1 ←', logo_editions_title: 'إصدار barsh-black-1 وbarsh-white-1',
+        sweatshirts_page_title: 'سويتش شيرتات وسحابات', logo_editions_title: 'إصدار barsh-black-1 وbarsh-white-1',
         contact_note: 'واتساب وإنستجرام مفعّلان حالياً؛ باقي القنوات قيد الإضافة', ch_whatsapp: 'واتساب', ch_instagram: 'إنستجرام',
         theme_dark: 'داكن', theme_light: 'فاتح', bag: 'الحقيبة', bag_page_title: 'الحقيبة وخدمات الدفع', bag_sub: 'الدفع عند الاستلام مع إمكانية المعاينة', back_to_store: 'العودة للتشكيلة',
         hero_line1: 'إشراقة جديدة', hero_sub: 'نعيد بناء التجربة لنعود بدروبات وأكشنات مختلفة', cta_size_engine: 'المقاس',
@@ -561,6 +436,7 @@
         policy_excl_title: '3. الاستثناءات', policy_excl_body: 'يُستثنى سوء الاستخدام أو الغسيل الخاطئ.', policy_close: 'فهمت',
         empty_title: 'حقيبة التسوق فارغة', empty_sub: 'لا توجد منتجات مضافة حالياً', sign_in: 'تسجيل دخول', logout: 'تسجيل خروج',
         owner_panel_title: 'لوحة الأونر — الطلبات والعملاء', owner_tab_orders: 'آخر الطلبات', owner_tab_customers: 'عناوين العملاء', owner_search_btn: 'سيرش', owner_last_orders: 'آخر الطلبات',
+        add_to_bag: 'أضف للحقيبة', egp: 'ج.م', filter_all: 'الكل (12)', filter_editions: 'الإصدارات', filter_hoodies: 'هوديز', filter_zip: 'سحابات', filter_tees: 'تيشيرتات',
         fit_engine_title: 'حاسبة المقاس الذكية', label_height: 'الطول (سم)', label_weight_kg: 'الوزن (كجم)', label_garment_type: 'اللبس', label_fit_mode: 'التلبيس', fit_confirm: 'حسناً',
         fit_garments: { tee: 'تيشيرت', hoodie: 'هودي / سويت شيرت', polo: 'بولو' },
         fit_options: {
@@ -570,12 +446,9 @@
         }
       },
       en: {
-        atelier: 'Cairo Atelier', atelier_subtitle: 'Heavyweight silhouettes and clean proportions — tap any piece to inspect fit and details.',
-        strip_delivery: 'Cairo · Giza · Qalyubia',
+        atelier: 'Cairo Atelier', hero_3d_sub: '12 interactive 3D icons — move pointer to tilt depth, tap to preview and add.',
         nav_sweatshirts: 'Sweatshirts', nav_logo_editions: 'Logo Editions', nav_details: 'Details', nav_policy: 'Terms & Policy', nav_contact: 'Contact Us',
-        sweatshirts_page_title: 'Sweatshirts & Zip-Ups', drop_status_title: 'Sweatshirts Page Ready',
-        drop_status_desc: 'Separated from Cover 2. Ready for sizing and add-to-bag controls.',
-        go_logo_editions: 'Go to barsh-black-1 →', logo_editions_title: 'barsh-black-1 & barsh-white-1 Editions',
+        sweatshirts_page_title: 'Sweatshirts & Zip-Ups', logo_editions_title: 'barsh-black-1 & barsh-white-1 Editions',
         contact_note: 'WhatsApp & Instagram are active now; other channels coming soon', ch_whatsapp: 'WhatsApp', ch_instagram: 'Instagram',
         theme_dark: 'Dark', theme_light: 'Light', bag: 'Bag', bag_page_title: 'Bag & Payment Services', bag_sub: 'Cash on delivery with inspection', back_to_store: 'Back to Store',
         hero_line1: 'A New Dawn', hero_sub: 'Rebuilding the experience for upcoming drops and auctions', cta_size_engine: 'Size',
@@ -587,6 +460,7 @@
         policy_excl_title: '3. Exclusions', policy_excl_body: 'Excludes improper washing or misuse.', policy_close: 'Got it',
         empty_title: 'Your bag is empty', empty_sub: 'No items added yet', sign_in: 'Sign In', logout: 'Sign Out',
         owner_panel_title: 'Owner Workspace', owner_tab_orders: 'Orders', owner_tab_customers: 'Customers', owner_search_btn: 'Search', owner_last_orders: 'Last Orders',
+        add_to_bag: 'Add to Bag', egp: 'EGP', filter_all: 'All (12)', filter_editions: 'Editions', filter_hoodies: 'Hoodies', filter_zip: 'Zip-Ups', filter_tees: 'Tees',
         fit_engine_title: 'Smart Size Engine', label_height: 'Height (cm)', label_weight_kg: 'Weight (kg)', label_garment_type: 'Garment', label_fit_mode: 'Fit', fit_confirm: 'OK',
         fit_garments: { tee: 'T-Shirt', hoodie: 'Hoodie / Sweatshirt', polo: 'Polo' },
         fit_options: {
@@ -598,6 +472,8 @@
     };
 
     let currentLang = SUPPORTED_LANGS.includes(localStorage.getItem('barsh-lang')) ? localStorage.getItem('barsh-lang') : 'ar';
+    let activeCategory = 'all';
+    let bagItems = JSON.parse(localStorage.getItem('barsh-bag') || '[]');
     let sessionUser = JSON.parse(localStorage.getItem('barsh-session') || 'null');
     let ordersStore = JSON.parse(localStorage.getItem('barsh-orders') || '[]');
     let customersStore = JSON.parse(localStorage.getItem('barsh-customers') || '[]');
@@ -605,11 +481,115 @@
     let showLastOrdersRegistry = true;
 
     function t() { return I18N[currentLang] || I18N.ar; }
-    function hideAllPages() {
-      ['store-view', 'sweatshirts-page', 'logo-editions-page', 'details-page', 'bag-page'].forEach(id => {
-        document.getElementById(id)?.classList.add('hidden');
-      });
+    function updateBadge() { document.getElementById('cart-badge').textContent = String(bagItems.reduce((s, i) => s + i.qty, 0)); }
+
+    function garmentSvg(tone) {
+      const fill = tone === 'dark' ? '#262522' : tone === 'sand' ? '#D9CBB6' : '#FAF8F5';
+      const stroke = tone === 'dark' ? '#C4AF92' : '#141413';
+      const badgeFill = tone === 'dark' ? '#FAF8F5' : '#141413';
+      const badgeText = tone === 'dark' ? '#121211' : '#FAF8F5';
+      return `<svg class="w-36 h-40" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round" />
+        <path d="M96 42C112 64 148 64 164 42" stroke="${stroke}" stroke-width="2" stroke-linecap="round" />
+        <rect x="94" y="114" width="72" height="25" rx="12.5" fill="${badgeFill}" />
+        <text x="130" y="130.5" text-anchor="middle" fill="${badgeText}" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="3.5">BARSH</text>
+      </svg>`;
     }
+
+    function renderFilters() {
+      const dict = t();
+      const cats = [
+        ['all', dict.filter_all],
+        ['editions', dict.filter_editions],
+        ['hoodies', dict.filter_hoodies],
+        ['zip', dict.filter_zip],
+        ['tees', dict.filter_tees],
+      ];
+      document.getElementById('category-filters').innerHTML = cats.map(([k, lbl]) => `
+        <button type="button" onclick="setCategory('${k}')" class="px-3.5 py-2 rounded-2xl text-xs font-extrabold press-anim cursor-pointer border ${activeCategory === k ? 'bg-charcoal-900 text-sand-50 dark:bg-sand-50 dark:text-charcoal-900 border-transparent' : 'bg-sand-100 dark:bg-charcoal-900 border-sand-300 dark:border-charcoal-700'}">${lbl}</button>
+      `).join('');
+    }
+    function setCategory(cat) { activeCategory = cat; renderFilters(); render3DGrid(); }
+
+    function cardMarkup(p) {
+      const dict = t();
+      const surface = p.tone === 'dark' ? 'bg-[#121211] text-white border-charcoal-800' : p.tone === 'sand' ? 'bg-[#EAE2D5] text-charcoal-900 border-sand-300' : 'bg-[#F4F0E8] text-charcoal-900 border-sand-200';
+      return `
+        <div class="tilt-scene">
+          <div role="button" tabindex="0" onclick="openPreviewModal('${p.id}')" onmousemove="handleTilt(event, this)" onmouseleave="resetTilt(this)" class="tilt-card relative rounded-[2rem] border p-5 flex flex-col justify-between gap-4 cursor-pointer shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] ${surface}">
+            <div class="tilt-layer-back flex items-center justify-between text-[10px] font-extrabold tracking-[0.2em] uppercase opacity-75" dir="ltr">
+              <span>${p.code} / ${p.tag}</span>
+              <span>3D</span>
+            </div>
+            <div class="tilt-layer-mid py-3 flex items-center justify-center">
+              ${garmentSvg(p.tone)}
+            </div>
+            <div class="tilt-layer-front flex items-center justify-between gap-2 pt-2 border-t border-current/10">
+              <div>
+                <div class="text-sm font-extrabold" dir="ltr">${p.id}</div>
+                <div class="text-[11px] opacity-75">${p.price} ${dict.egp}</div>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); addToBag('${p.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-sand-400 text-charcoal-900 press-anim cursor-pointer">
+                +
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleTilt(e, el) {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      const rx = (0.5 - y) * 18;
+      const ry = (x - 0.5) * 18;
+      el.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+      el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+    }
+    function resetTilt(el) { el.style.transform = 'rotateX(0deg) rotateY(0deg)'; }
+
+    function render3DGrid() {
+      const list = activeCategory === 'all' ? PRODUCTS_3D : PRODUCTS_3D.filter(p => p.cat === activeCategory);
+      document.getElementById('products-3d-grid').innerHTML = list.map(cardMarkup).join('');
+      document.getElementById('sweatshirts-grid').innerHTML = PRODUCTS_3D.filter(p => p.cat === 'zip' || p.cat === 'hoodies').map(cardMarkup).join('');
+      document.getElementById('editions-grid').innerHTML = PRODUCTS_3D.filter(p => p.cat === 'editions').map(cardMarkup).join('');
+    }
+
+    function addToBag(id) {
+      const prod = PRODUCTS_3D.find(x => x.id === id);
+      if (!prod) return;
+      const found = bagItems.find(x => x.id === id);
+      if (found) found.qty += 1; else bagItems.push({ id: prod.id, price: prod.price, qty: 1 });
+      localStorage.setItem('barsh-bag', JSON.stringify(bagItems));
+      updateBadge();
+    }
+
+    function openPreviewModal(id) {
+      const prod = PRODUCTS_3D.find(x => x.id === id);
+      if (!prod) return;
+      const dict = t();
+      document.getElementById('preview-3d-body').innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center gap-6">
+          <div class="w-48 h-56 rounded-3xl bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center shrink-0">${garmentSvg(prod.tone)}</div>
+          <div class="space-y-3 text-center sm:text-start flex-1">
+            <div class="text-[11px] font-extrabold tracking-widest uppercase text-sand-600 dark:text-sand-400" dir="ltr">${prod.code} · ${prod.tag}</div>
+            <h3 class="text-2xl font-extrabold" dir="ltr">${prod.id}</h3>
+            <p class="text-xs text-charcoal-500 dark:text-sand-300">${dict.fabric_cotton_melton_poly}</p>
+            <div class="text-lg font-extrabold">${prod.price} ${dict.egp}</div>
+            <div class="flex flex-wrap gap-2 pt-2 justify-center sm:justify-start">
+              <button type="button" onclick="addToBag('${prod.id}'); closePreviewModal();" class="bg-charcoal-900 dark:bg-sand-50 text-sand-50 dark:text-charcoal-900 text-xs font-extrabold px-5 py-2.5 rounded-2xl press-anim cursor-pointer">${dict.add_to_bag}</button>
+              <button type="button" onclick="closePreviewModal(); openFitEngineModal();" class="bg-sand-200 dark:bg-charcoal-800 text-xs font-bold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">${dict.cta_size_engine}</button>
+            </div>
+          </div>
+        </div>
+      `;
+      const m = document.getElementById('preview-3d-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closePreviewModal() { const m = document.getElementById('preview-3d-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    function hideAllPages() { ['store-view', 'sweatshirts-page', 'logo-editions-page', 'details-page', 'bag-page'].forEach(id => document.getElementById(id)?.classList.add('hidden')); }
     function showStoreView() { hideAllPages(); document.getElementById('store-view').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function openSweatshirtsPage() { hideAllPages(); document.getElementById('sweatshirts-page').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function openLogoEditionsPage() { hideAllPages(); document.getElementById('logo-editions-page').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -617,7 +597,10 @@
     function openBagPage() {
       hideAllPages();
       document.getElementById('bag-page').classList.remove('hidden');
-      document.getElementById('bag-page-body').innerHTML = `<div class="bg-sand-100 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl text-center py-14 px-6 space-y-3"><div class="text-base font-extrabold">${t().empty_title}</div><p class="text-xs text-charcoal-500 dark:text-sand-300">${t().empty_sub}</p></div>`;
+      const dict = t();
+      document.getElementById('bag-page-body').innerHTML = bagItems.length
+        ? bagItems.map(i => `<div class="bg-sand-100 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-2xl p-4 flex items-center justify-between text-sm font-bold"><span dir="ltr">${i.id} × ${i.qty}</span><span>${i.price * i.qty} ${dict.egp}</span></div>`).join('')
+        : `<div class="bg-sand-100 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl text-center py-14 px-6 space-y-2"><div class="text-base font-extrabold">${dict.empty_title}</div><p class="text-xs text-charcoal-500 dark:text-sand-300">${dict.empty_sub}</p></div>`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function toggleSmoothCard(ddId, chevId) { document.getElementById(ddId).classList.toggle('is-open'); document.getElementById(chevId).classList.toggle('is-open'); }
@@ -654,9 +637,7 @@
       const w = Number(document.getElementById('fit-weight').value);
       const bmi = w / Math.pow(h / 100, 2);
       const size = bmi < 18.5 ? 'S' : bmi < 23.5 ? 'M' : bmi < 28 ? 'L' : 'XL';
-      const box = document.getElementById('fit-result');
-      box.classList.remove('hidden');
-      box.innerHTML = `<strong>${h} / ${w} → ${size}</strong>`;
+      const box = document.getElementById('fit-result'); box.classList.remove('hidden'); box.innerHTML = `<strong>${h} / ${w} → ${size}</strong>`;
     }
     function openAuthModal() {
       const dict = t();
@@ -706,7 +687,7 @@
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k]) el.textContent = dict[k]; });
       document.getElementById('theme-label').textContent = document.documentElement.classList.contains('dark') ? dict.theme_light : dict.theme_dark;
-      renderLangMenu(); syncFitOptions(); syncAuthUI();
+      renderLangMenu(); renderFilters(); render3DGrid(); syncFitOptions(); syncAuthUI(); updateBadge();
     }
     document.getElementById('theme-toggle-btn').addEventListener('click', () => {
       const d = document.documentElement.classList.toggle('dark');
