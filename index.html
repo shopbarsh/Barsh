@@ -91,41 +91,15 @@
     .barsh-letter:nth-child(5) { animation-delay: 0.88s; }
 
     @keyframes barshEgyptWave {
-      0%, 100% {
-        color: #CE1126;
-        text-shadow: 0 0 22px rgba(206, 17, 38, 0.35);
-        transform: translateY(0);
-      }
-      33% {
-        color: #FFFFFF;
-        text-shadow: 0 0 20px rgba(212, 175, 55, 0.45);
-        transform: translateY(-4px);
-      }
-      66% {
-        color: #141413;
-        text-shadow: 0 0 18px rgba(20, 20, 19, 0.25);
-        transform: translateY(0);
-      }
+      0%, 100% { color: #CE1126; text-shadow: 0 0 22px rgba(206, 17, 38, 0.35); transform: translateY(0); }
+      33% { color: #FFFFFF; text-shadow: 0 0 20px rgba(212, 175, 55, 0.45); transform: translateY(-4px); }
+      66% { color: #141413; text-shadow: 0 0 18px rgba(20, 20, 19, 0.25); transform: translateY(0); }
     }
-    html.dark .barsh-letter {
-      animation-name: barshEgyptWaveDark;
-    }
+    html.dark .barsh-letter { animation-name: barshEgyptWaveDark; }
     @keyframes barshEgyptWaveDark {
-      0%, 100% {
-        color: #EF233C;
-        text-shadow: 0 0 24px rgba(239, 35, 60, 0.45);
-        transform: translateY(0);
-      }
-      33% {
-        color: #FAF8F5;
-        text-shadow: 0 0 22px rgba(212, 175, 55, 0.45);
-        transform: translateY(-4px);
-      }
-      66% {
-        color: #4B4943;
-        text-shadow: 0 0 16px rgba(0, 0, 0, 0.5);
-        transform: translateY(0);
-      }
+      0%, 100% { color: #EF233C; text-shadow: 0 0 24px rgba(239, 35, 60, 0.45); transform: translateY(0); }
+      33% { color: #FAF8F5; text-shadow: 0 0 22px rgba(212, 175, 55, 0.45); transform: translateY(-4px); }
+      66% { color: #4B4943; text-shadow: 0 0 16px rgba(0, 0, 0, 0.5); transform: translateY(0); }
     }
 
     /* Continuous 3D Cube using the two uploaded logos */
@@ -164,22 +138,112 @@
       border-color: rgba(250, 248, 245, 0.16);
       background: rgba(20, 20, 19, 0.78);
     }
-    .logo-cube-face img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
+    .logo-cube-face img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .face-front  { transform: translateZ(var(--cube-half)); }
     .face-back   { transform: rotateY(180deg) translateZ(var(--cube-half)); }
     .face-right  { transform: rotateY(90deg) translateZ(var(--cube-half)); }
     .face-left   { transform: rotateY(-90deg) translateZ(var(--cube-half)); }
     .face-top    { transform: rotateX(90deg) translateZ(var(--cube-half)); }
     .face-bottom { transform: rotateX(-90deg) translateZ(var(--cube-half)); }
-
-    .emblem-a { filter: invert(1) contrast(1.1); }
-    html.dark .emblem-a { filter: none; }
     .emblem-barsh { filter: none; }
     html.dark .emblem-barsh { filter: invert(1) contrast(1.1); }
+
+    /* Pyramid Slogan with Palestine Flag Poles */
+    .pyramid-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem clamp(3.6rem, 9vw, 6.5rem);
+      margin-top: 1.25rem;
+      user-select: none;
+    }
+    .pyramid-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.18em;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      line-height: 1.08;
+    }
+    .pyramid-move { font-size: clamp(1.35rem, 3.2vw, 2.35rem); }
+    .pyramid-adapt { font-size: clamp(1.75rem, 4.2vw, 3.1rem); }
+    .pyramid-command { font-size: clamp(2.15rem, 5vw, 3.85rem); }
+
+    .ps-char {
+      display: inline-block;
+      -webkit-text-stroke: 0.6px rgba(20, 20, 19, 0.25);
+      animation: palestineWave 3.4s ease-in-out infinite;
+    }
+    html.dark .ps-char { -webkit-text-stroke: 0.6px rgba(250, 248, 245, 0.22); }
+
+    @keyframes palestineWave {
+      0%, 100% { color: #EE2A35; text-shadow: 0 0 14px rgba(238, 42, 53, 0.35); transform: translateY(0); }
+      25% { color: #141413; text-shadow: 0 0 12px rgba(20, 20, 19, 0.25); transform: translateY(-2px); }
+      50% { color: #FFFFFF; text-shadow: 0 0 14px rgba(255, 255, 255, 0.45); transform: translateY(0); }
+      75% { color: #009736; text-shadow: 0 0 14px rgba(0, 151, 54, 0.4); transform: translateY(-2px); }
+    }
+    html.dark .ps-char { animation-name: palestineWaveDark; }
+    @keyframes palestineWaveDark {
+      0%, 100% { color: #FF3B47; text-shadow: 0 0 16px rgba(255, 59, 71, 0.45); transform: translateY(0); }
+      25% { color: #6B6860; text-shadow: 0 0 10px rgba(0, 0, 0, 0.5); transform: translateY(-2px); }
+      50% { color: #FAF8F5; text-shadow: 0 0 14px rgba(250, 248, 245, 0.35); transform: translateY(0); }
+      75% { color: #22C55E; text-shadow: 0 0 16px rgba(34, 197, 94, 0.45); transform: translateY(-2px); }
+    }
+
+    .flag-pole-side {
+      position: absolute;
+      bottom: 0.1rem;
+      display: inline-flex;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+    .flag-pole-left { left: 0.2rem; transform: rotate(-16deg); transform-origin: bottom center; }
+    .flag-pole-right { right: 0.2rem; transform: rotate(16deg); transform-origin: bottom center; }
+
+    .flag-pole-stick {
+      width: 3px;
+      height: clamp(54px, 9vw, 88px);
+      border-radius: 999px;
+      background: linear-gradient(to top, #5C4A32, #D6C7B2);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    .flag-cloth {
+      position: relative;
+      width: clamp(34px, 6vw, 54px);
+      height: clamp(22px, 3.8vw, 34px);
+      margin-bottom: clamp(30px, 5vw, 50px);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+      transform-origin: left center;
+      animation: flagFlutter 1.6s ease-in-out infinite;
+    }
+    .flag-pole-right .flag-cloth {
+      margin-left: -3px;
+      margin-right: 0;
+    }
+    .flag-pole-left .flag-cloth {
+      margin-left: -3px;
+    }
+    .flag-stripe-black { height: 33.33%; background: #000000; }
+    .flag-stripe-white { height: 33.33%; background: #FFFFFF; }
+    .flag-stripe-green { height: 33.34%; background: #009736; }
+    .flag-triangle {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0;
+      height: 0;
+      border-top: calc(clamp(22px, 3.8vw, 34px) / 2) solid transparent;
+      border-bottom: calc(clamp(22px, 3.8vw, 34px) / 2) solid transparent;
+      border-left: clamp(16px, 2.8vw, 25px) solid #EE2A35;
+    }
+    @keyframes flagFlutter {
+      0%, 100% { transform: skewY(-5deg) scaleX(1); }
+      50% { transform: skewY(7deg) scaleX(0.95); }
+    }
 
     .tilt-scene { perspective: 1100px; }
     .tilt-card {
@@ -269,7 +333,7 @@
   <!-- Main Storefront View -->
   <main id="store-view" class="w-full flex-1">
 
-    <!-- Center BARSH (Egypt flag wave) + Spinning 3D Cube + Slogan spaced below -->
+    <!-- Center BARSH (Egypt flag wave) + Spinning 3D Cube + Pyramid Slogan with Palestine Flags -->
     <section class="stage-box w-full px-4">
       <div class="barsh-wordmark" dir="ltr" aria-label="BARSH">
         <span class="barsh-letter">B</span>
@@ -302,8 +366,49 @@
         </div>
       </div>
 
-      <div class="pt-12 sm:pt-16 text-center">
-        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-widest" dir="ltr">ADAPT. MOVE. COMMAND.</h1>
+      <div class="pyramid-wrap" dir="ltr" aria-label="MOVE ADAPT COMMAND">
+        <div class="flag-pole-side flag-pole-left" aria-hidden="true">
+          <span class="flag-pole-stick"></span>
+          <span class="flag-cloth">
+            <span class="flag-stripe-black block"></span>
+            <span class="flag-stripe-white block"></span>
+            <span class="flag-stripe-green block"></span>
+            <span class="flag-triangle"></span>
+          </span>
+        </div>
+
+        <div class="pyramid-row pyramid-move">
+          <span class="ps-char" style="animation-delay:0s">M</span>
+          <span class="ps-char" style="animation-delay:0.12s">O</span>
+          <span class="ps-char" style="animation-delay:0.24s">V</span>
+          <span class="ps-char" style="animation-delay:0.36s">E</span>
+        </div>
+        <div class="pyramid-row pyramid-adapt">
+          <span class="ps-char" style="animation-delay:0.48s">A</span>
+          <span class="ps-char" style="animation-delay:0.6s">D</span>
+          <span class="ps-char" style="animation-delay:0.72s">A</span>
+          <span class="ps-char" style="animation-delay:0.84s">P</span>
+          <span class="ps-char" style="animation-delay:0.96s">T</span>
+        </div>
+        <div class="pyramid-row pyramid-command">
+          <span class="ps-char" style="animation-delay:1.08s">C</span>
+          <span class="ps-char" style="animation-delay:1.2s">O</span>
+          <span class="ps-char" style="animation-delay:1.32s">M</span>
+          <span class="ps-char" style="animation-delay:1.44s">M</span>
+          <span class="ps-char" style="animation-delay:1.56s">A</span>
+          <span class="ps-char" style="animation-delay:1.68s">N</span>
+          <span class="ps-char" style="animation-delay:1.8s">D</span>
+        </div>
+
+        <div class="flag-pole-side flag-pole-right" aria-hidden="true">
+          <span class="flag-pole-stick"></span>
+          <span class="flag-cloth">
+            <span class="flag-stripe-black block"></span>
+            <span class="flag-stripe-white block"></span>
+            <span class="flag-stripe-green block"></span>
+            <span class="flag-triangle"></span>
+          </span>
+        </div>
       </div>
     </section>
 
@@ -360,7 +465,7 @@
       <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="text-center md:text-start space-y-1">
           <div class="font-extrabold text-lg tracking-widest" dir="ltr">BARSH</div>
-          <p class="text-xs text-charcoal-500 dark:text-sand-300" dir="ltr">ADAPT. MOVE. COMMAND.</p>
+          <p class="text-xs text-charcoal-500 dark:text-sand-300" dir="ltr">MOVE. ADAPT. COMMAND.</p>
           <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs font-semibold pt-1">
             <button type="button" onclick="openDetailsPage()" data-i18n="nav_details" class="underline underline-offset-4 cursor-pointer press-anim">التفاصيل</button>
             <span class="text-sand-300 dark:text-charcoal-700">•</span>
