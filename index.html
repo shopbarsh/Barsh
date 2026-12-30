@@ -39,13 +39,23 @@
     })();
   </script>
   <style>
+    :root {
+      --barsh-glow-light: radial-gradient(circle at 50% 25%, rgba(196, 175, 146, 0.28), transparent 62%);
+      --barsh-glow-dark: radial-gradient(circle at 50% 20%, rgba(196, 175, 146, 0.14), transparent 65%);
+    }
     html, body { max-width: 100%; overflow-x: hidden; }
     body { font-family: 'Inter', 'Cairo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-size: clamp(14px, 1vw, 16px); }
     html[lang="ar"] body { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
-    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .press-anim { transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.2s ease; }
-    .press-anim:active { transform: scale(0.95); }
+    .atelier-canvas {
+      background-image: var(--barsh-glow-light);
+    }
+    html.dark .atelier-canvas {
+      background-image: var(--barsh-glow-dark);
+    }
+    .fade-in { animation: fadeIn 0.28s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .press-anim { transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; }
+    .press-anim:active { transform: scale(0.96); }
     .smooth-dropdown {
       display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(-6px);
       transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -55,14 +65,19 @@
     .smooth-dropdown > div { overflow: hidden; }
     .chev-icon { transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
     .chev-icon.is-open { transform: rotate(180deg); }
-    .editorial-art { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-    .editorial-card:hover .editorial-art { transform: translateY(-4px) scale(1.025); }
+    .lookbook-art { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .lookbook-card:hover .lookbook-art { transform: translateY(-6px) scale(1.03); }
+    .lookbook-card:hover .lookbook-aura { opacity: 1; }
+    .lookbook-aura {
+      transition: opacity 0.45s ease;
+      opacity: 0.45;
+    }
   </style>
 </head>
-<body id="top" class="bg-sand-50 text-charcoal-900 dark:bg-charcoal-950 dark:text-sand-50 transition-colors duration-300 w-full">
+<body id="top" class="atelier-canvas bg-sand-50 text-charcoal-900 dark:bg-charcoal-950 dark:text-sand-50 transition-colors duration-300 w-full min-h-screen flex flex-col">
 
-  <!-- Header -->
-  <header class="sticky top-0 z-40 bg-sand-50/92 dark:bg-charcoal-950/92 backdrop-blur-md border-b border-sand-200 dark:border-charcoal-800 transition-colors w-full">
+  <!-- Header (Preserved Brand & Top Controls) -->
+  <header class="sticky top-0 z-40 bg-sand-50/90 dark:bg-charcoal-950/90 backdrop-blur-md border-b border-sand-200/90 dark:border-charcoal-800/90 transition-colors w-full">
     <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-3">
       <button type="button" onclick="showStoreView()" aria-label="BARSH" class="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 shrink press-anim cursor-pointer text-start">
         <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-7 sm:h-10 w-auto object-contain block dark:invert dark:opacity-95 shrink-0" />
@@ -110,72 +125,106 @@
     </div>
   </header>
 
-  <!-- Main Storefront View -->
-  <main id="store-view" class="w-full fade-in">
-    <!-- Brand Header Strip -->
-    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 flex flex-col items-center justify-center text-center gap-2">
-      <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-12 sm:h-16 w-auto object-contain dark:invert dark:opacity-95" />
-      <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.32em] text-charcoal-500 dark:text-sand-300 uppercase" dir="ltr">ADAPT. MOVE. COMMAND.</span>
+  <!-- Main Storefront View (AI Atelier Direction) -->
+  <main id="store-view" class="w-full flex-1 fade-in">
+    <!-- Minimal Editorial Hero -->
+    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-sand-300/80 dark:border-charcoal-700 bg-sand-100/80 dark:bg-charcoal-900/80 text-[11px] font-bold tracking-[0.22em] uppercase text-charcoal-600 dark:text-sand-300 mb-4" dir="ltr">
+        <span>CAIRO</span>
+        <span class="w-1 h-1 rounded-full bg-sand-500"></span>
+        <span>EDITION 01</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-charcoal-900 dark:text-white" dir="ltr">ADAPT. MOVE. COMMAND.</h1>
+      <p data-i18n="atelier_subtitle" class="mt-3 max-w-xl mx-auto text-xs sm:text-sm text-charcoal-500 dark:text-sand-300 leading-relaxed">
+        قطع مختارة بعناية بخامات ثقيلة وخطوط نظيفة — اضغط على أي قطعة لاستعراض التفاصيل والمقاس.
+      </p>
     </section>
 
-    <!-- Luxury Minimalist SVG Product Icons Showcase -->
-    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+    <!-- Dual Sculptural Lookbook Cards -->
+    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-16">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-        <!-- Piece 01: Sweatshirt Icon -->
-        <button type="button" onclick="openSweatshirtsPage()" class="editorial-card group text-start press-anim cursor-pointer focus:outline-none">
-          <div class="relative aspect-[4/5] w-full rounded-[2rem] bg-[#EFECE6] dark:bg-[#141413] border border-sand-200/80 dark:border-charcoal-800 overflow-hidden flex items-center justify-center p-8 sm:p-10 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.22)]">
-            <div class="absolute inset-x-10 top-10 h-px bg-charcoal-900/10 dark:bg-white/10"></div>
-            <svg class="editorial-art w-56 sm:w-64 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Card 01 -->
+        <button type="button" onclick="openSweatshirtsPage()" class="lookbook-card group text-start press-anim cursor-pointer focus:outline-none">
+          <div class="relative aspect-[4/5] w-full rounded-[2.25rem] bg-[#F2EFE9] dark:bg-[#151514] border border-sand-200 dark:border-charcoal-800 overflow-hidden flex items-center justify-center p-8 sm:p-12 shadow-[0_24px_60px_-30px_rgba(12,12,11,0.22)]">
+            <div class="lookbook-aura absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(196,175,146,0.34),transparent_62%)] pointer-events-none"></div>
+            <svg class="lookbook-art relative w-56 sm:w-64 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
-                <linearGradient id="boneGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#FAF8F5" />
-                  <stop offset="100%" stop-color="#DFD6C7" />
+                <linearGradient id="sculptLight" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#DDD3C2" />
                 </linearGradient>
               </defs>
-              <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="url(#boneGrad)" stroke="#1C1B19" stroke-width="2.2" stroke-linejoin="round" />
-              <path d="M96 42C112 64 148 64 164 42" stroke="#1C1B19" stroke-width="2.2" stroke-linecap="round" />
-              <path d="M74 226H186" stroke="#8A7356" stroke-width="1.5" stroke-dasharray="4 4" />
-              <rect x="98" y="114" width="64" height="24" rx="12" fill="#141413" />
-              <text x="130" y="130" text-anchor="middle" fill="#FAF8F5" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="3.5">BARSH</text>
+              <circle cx="130" cy="144" r="96" stroke="#8A7356" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 6" />
+              <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="url(#sculptLight)" stroke="#141413" stroke-width="2" stroke-linejoin="round" />
+              <path d="M96 42C112 64 148 64 164 42" stroke="#141413" stroke-width="2" stroke-linecap="round" />
+              <path d="M74 224H186" stroke="#8A7356" stroke-width="1.4" stroke-dasharray="4 4" />
+              <rect x="92" y="112" width="76" height="26" rx="13" fill="#141413" />
+              <text x="130" y="129" text-anchor="middle" fill="#FAF8F5" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" letter-spacing="4">BARSH</text>
             </svg>
-            <span class="absolute top-5 start-5 text-[10px] font-bold tracking-[0.22em] uppercase text-charcoal-500 dark:text-sand-300/80" dir="ltr">01 / WHITE</span>
+            <div class="absolute top-5 start-5 end-5 flex items-center justify-between text-[10px] font-bold tracking-[0.22em] uppercase text-charcoal-500 dark:text-sand-300/80" dir="ltr">
+              <span>01 / BONE</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/70 dark:bg-charcoal-900/70 backdrop-blur-sm border border-sand-200 dark:border-charcoal-700">ZIP &amp; CREW</span>
+            </div>
           </div>
-          <div class="mt-4 px-1 flex items-center justify-between gap-3">
+          <div class="mt-4 px-2 flex items-center justify-between gap-3">
             <div>
               <h2 class="text-sm sm:text-base font-extrabold tracking-wide text-charcoal-900 dark:text-sand-50" dir="ltr">barsh-white-1</h2>
               <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-charcoal-500 dark:text-sand-300">قطن ميلتون بوليستر</p>
             </div>
-            <span class="text-xs font-bold text-charcoal-500 dark:text-sand-300 group-hover:translate-x-[-3px] transition-transform">←</span>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-sand-300 dark:border-charcoal-700 text-xs font-bold group-hover:bg-charcoal-900 group-hover:text-sand-50 dark:group-hover:bg-sand-50 dark:group-hover:text-charcoal-900 transition-colors">←</span>
           </div>
         </button>
 
-        <!-- Piece 02: Obsidian Edition Icon -->
-        <button type="button" onclick="openLogoEditionsPage()" class="editorial-card group text-start press-anim cursor-pointer focus:outline-none">
-          <div class="relative aspect-[4/5] w-full rounded-[2rem] bg-[#121211] dark:bg-[#0D0D0C] border border-charcoal-800 overflow-hidden flex items-center justify-center p-8 sm:p-10 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.45)]">
-            <div class="absolute inset-x-10 top-10 h-px bg-white/10"></div>
-            <svg class="editorial-art w-56 sm:w-64 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Card 02 -->
+        <button type="button" onclick="openLogoEditionsPage()" class="lookbook-card group text-start press-anim cursor-pointer focus:outline-none">
+          <div class="relative aspect-[4/5] w-full rounded-[2.25rem] bg-[#111110] dark:bg-[#0B0B0A] border border-charcoal-800 overflow-hidden flex items-center justify-center p-8 sm:p-12 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)]">
+            <div class="lookbook-aura absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(196,175,146,0.22),transparent_62%)] pointer-events-none"></div>
+            <svg class="lookbook-art relative w-56 sm:w-64 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
-                <linearGradient id="noirGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#2B2A27" />
+                <linearGradient id="sculptDark" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#302F2C" />
                   <stop offset="100%" stop-color="#141413" />
                 </linearGradient>
               </defs>
-              <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="url(#noirGrad)" stroke="#C4AF92" stroke-width="1.8" stroke-linejoin="round" />
+              <circle cx="130" cy="144" r="96" stroke="#C4AF92" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="3 6" />
+              <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="url(#sculptDark)" stroke="#C4AF92" stroke-width="1.8" stroke-linejoin="round" />
               <path d="M96 42C112 64 148 64 164 42" stroke="#C4AF92" stroke-width="1.8" stroke-linecap="round" />
-              <path d="M74 226H186" stroke="#C4AF92" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4" />
-              <rect x="98" y="114" width="64" height="24" rx="12" fill="#FAF8F5" />
-              <text x="130" y="130" text-anchor="middle" fill="#121211" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="3.5">BARSH</text>
+              <path d="M74 224H186" stroke="#C4AF92" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="4 4" />
+              <rect x="92" y="112" width="76" height="26" rx="13" fill="#FAF8F5" />
+              <text x="130" y="129" text-anchor="middle" fill="#111110" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" letter-spacing="4">BARSH</text>
             </svg>
-            <span class="absolute top-5 start-5 text-[10px] font-bold tracking-[0.22em] uppercase text-sand-300/80" dir="ltr">02 / BLACK</span>
+            <div class="absolute top-5 start-5 end-5 flex items-center justify-between text-[10px] font-bold tracking-[0.22em] uppercase text-sand-300/80" dir="ltr">
+              <span>02 / OBSIDIAN</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">SIGNATURE</span>
+            </div>
           </div>
-          <div class="mt-4 px-1 flex items-center justify-between gap-3">
+          <div class="mt-4 px-2 flex items-center justify-between gap-3">
             <div>
               <h2 class="text-sm sm:text-base font-extrabold tracking-wide text-charcoal-900 dark:text-sand-50" dir="ltr">barsh-black-1</h2>
               <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-charcoal-500 dark:text-sand-300">قطن ميلتون بوليستر</p>
             </div>
-            <span class="text-xs font-bold text-charcoal-500 dark:text-sand-300 group-hover:translate-x-[-3px] transition-transform">←</span>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-charcoal-700 text-xs font-bold group-hover:bg-sand-50 group-hover:text-charcoal-900 transition-colors">←</span>
           </div>
         </button>
+      </div>
+    </section>
+
+    <!-- Quiet Atelier Strip -->
+    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-[2rem] border border-sand-200 dark:border-charcoal-800 bg-sand-100/75 dark:bg-charcoal-900/65 p-5 sm:p-6">
+        <div class="space-y-1">
+          <div class="text-[11px] font-extrabold tracking-widest uppercase text-sand-600 dark:text-sand-400" dir="ltr">FABRIC</div>
+          <div data-i18n="fabric_cotton_melton_poly" class="text-sm font-extrabold">قطن ميلتون بوليستر</div>
+        </div>
+        <div class="space-y-1">
+          <div class="text-[11px] font-extrabold tracking-widest uppercase text-sand-600 dark:text-sand-400" dir="ltr">DELIVERY</div>
+          <div data-i18n="strip_delivery" class="text-sm font-extrabold">القاهرة · الجيزة · القليوبية</div>
+        </div>
+        <div class="flex items-center sm:justify-end">
+          <button type="button" onclick="openFitEngineModal()" class="inline-flex items-center gap-2 bg-charcoal-900 dark:bg-sand-50 text-sand-50 dark:text-charcoal-900 text-xs font-extrabold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">
+            <span data-i18n="cta_size_engine">المقاس</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -253,7 +302,7 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-[#EFECE6] dark:bg-[#141413] border border-sand-200 dark:border-charcoal-800 rounded-[2rem] overflow-hidden">
+      <div class="bg-[#F2EFE9] dark:bg-[#151514] border border-sand-200 dark:border-charcoal-800 rounded-[2rem] overflow-hidden">
         <div class="aspect-[4/5] p-8 flex items-center justify-center">
           <svg class="w-48 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="#FAF8F5" stroke="#1C1B19" stroke-width="2.2" stroke-linejoin="round" />
@@ -303,7 +352,7 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-[#121211] text-white border border-charcoal-800 rounded-[2rem] overflow-hidden">
+      <div class="bg-[#111110] text-white border border-charcoal-800 rounded-[2rem] overflow-hidden">
         <div class="aspect-[4/5] p-8 flex items-center justify-center">
           <svg class="w-48 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="#232220" stroke="#C4AF92" stroke-width="1.8" stroke-linejoin="round" />
@@ -317,7 +366,7 @@
         </div>
       </div>
 
-      <div class="bg-[#EFECE6] dark:bg-[#141413] border border-sand-200 dark:border-charcoal-800 rounded-[2rem] overflow-hidden">
+      <div class="bg-[#F2EFE9] dark:bg-[#151514] border border-sand-200 dark:border-charcoal-800 rounded-[2rem] overflow-hidden">
         <div class="aspect-[4/5] p-8 flex items-center justify-center">
           <svg class="w-48 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="#FAF8F5" stroke="#1C1B19" stroke-width="2.2" stroke-linejoin="round" />
@@ -495,7 +544,9 @@
 
     const I18N = {
       ar: {
-        atelier: 'أتيليه القاهرة', nav_sweatshirts: 'السويتش شيرتات', nav_logo_editions: 'إصدار اللوجو', nav_details: 'التفاصيل', nav_policy: 'الشروط والأحكام', nav_contact: 'تواصل معنا',
+        atelier: 'أتيليه القاهرة', atelier_subtitle: 'قطع مختارة بعناية بخامات ثقيلة وخطوط نظيفة — اضغط على أي قطعة لاستعراض التفاصيل والمقاس.',
+        strip_delivery: 'القاهرة · الجيزة · القليوبية',
+        nav_sweatshirts: 'السويتش شيرتات', nav_logo_editions: 'إصدار اللوجو', nav_details: 'التفاصيل', nav_policy: 'الشروط والأحكام', nav_contact: 'تواصل معنا',
         sweatshirts_page_title: 'سويتش شيرتات وسحابات', drop_status_title: 'تجهيز صفحة السويتش شيرتات',
         drop_status_desc: 'الصفحة مفصولة بالكامل عن الغلاف الثاني. أول ما تجهز صور المقاسات والأسعار، نقدر نضيف أزرار الإضافة للحقيبة هنا مباشرة.',
         go_logo_editions: 'الانتقال لصفحة barsh-black-1 ←', logo_editions_title: 'إصدار barsh-black-1 وbarsh-white-1',
@@ -519,7 +570,9 @@
         }
       },
       en: {
-        atelier: 'Cairo Atelier', nav_sweatshirts: 'Sweatshirts', nav_logo_editions: 'Logo Editions', nav_details: 'Details', nav_policy: 'Terms & Policy', nav_contact: 'Contact Us',
+        atelier: 'Cairo Atelier', atelier_subtitle: 'Heavyweight silhouettes and clean proportions — tap any piece to inspect fit and details.',
+        strip_delivery: 'Cairo · Giza · Qalyubia',
+        nav_sweatshirts: 'Sweatshirts', nav_logo_editions: 'Logo Editions', nav_details: 'Details', nav_policy: 'Terms & Policy', nav_contact: 'Contact Us',
         sweatshirts_page_title: 'Sweatshirts & Zip-Ups', drop_status_title: 'Sweatshirts Page Ready',
         drop_status_desc: 'Separated from Cover 2. Ready for sizing and add-to-bag controls.',
         go_logo_editions: 'Go to barsh-black-1 →', logo_editions_title: 'barsh-black-1 & barsh-white-1 Editions',
