@@ -55,11 +55,12 @@
     .smooth-dropdown > div { overflow: hidden; }
     .chev-icon { transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
     .chev-icon.is-open { transform: rotate(180deg); }
-    .showcase-piece-img {
-      width: 100%; height: 100%; object-fit: contain;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    .editorial-frame img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .showcase-card:hover .showcase-piece-img { transform: scale(1.04); }
+    .editorial-card:hover .editorial-frame img {
+      transform: scale(1.03);
+    }
     .cover-icon-white { filter: brightness(0) invert(1); }
   </style>
 </head>
@@ -67,12 +68,12 @@
 
   <!-- Header -->
   <header class="sticky top-0 z-40 bg-sand-50/92 dark:bg-charcoal-950/92 backdrop-blur-md border-b border-sand-200 dark:border-charcoal-800 transition-colors w-full">
-    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
-      <button type="button" onclick="showStoreView()" aria-label="BARSH" class="inline-flex items-center gap-2 shrink-0 press-anim cursor-pointer text-start">
-        <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-8 sm:h-10 w-auto object-contain block dark:invert dark:opacity-95 shrink-0" />
-        <div class="flex flex-col leading-tight">
-          <span class="font-extrabold text-sm sm:text-lg tracking-widest text-charcoal-900 dark:text-white" dir="ltr">BARSH</span>
-          <span data-i18n="atelier" class="text-[10px] text-charcoal-500 dark:text-sand-300 font-medium tracking-widest uppercase">أتيليه القاهرة</span>
+    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-3">
+      <button type="button" onclick="showStoreView()" aria-label="BARSH" class="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 shrink press-anim cursor-pointer text-start">
+        <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-7 sm:h-10 w-auto object-contain block dark:invert dark:opacity-95 shrink-0" />
+        <div class="flex flex-col leading-tight min-w-0">
+          <span class="font-extrabold text-xs sm:text-lg tracking-widest text-charcoal-900 dark:text-white truncate" dir="ltr">BARSH</span>
+          <span data-i18n="atelier" class="text-[9px] sm:text-[10px] text-charcoal-500 dark:text-sand-300 font-medium tracking-widest uppercase truncate">أتيليه القاهرة</span>
         </div>
       </button>
 
@@ -84,20 +85,20 @@
         <button type="button" onclick="openContactModal()" data-i18n="nav_contact" class="hover:text-charcoal-900 dark:hover:text-white transition-colors press-anim cursor-pointer">تواصل معنا</button>
       </nav>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="auth-btn" type="button" onclick="openAuthModal()" class="h-9 sm:h-10 inline-flex items-center justify-center gap-1.5 bg-sand-100 hover:bg-sand-200 dark:bg-charcoal-800 dark:hover:bg-charcoal-700 text-charcoal-900 dark:text-sand-50 border border-sand-300 dark:border-charcoal-700 px-2.5 sm:px-3.5 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer">
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <button id="auth-btn" type="button" onclick="openAuthModal()" aria-label="Account" class="h-9 sm:h-10 w-9 sm:w-auto inline-flex items-center justify-center gap-1.5 bg-sand-100 hover:bg-sand-200 dark:bg-charcoal-800 dark:hover:bg-charcoal-700 text-charcoal-900 dark:text-sand-50 border border-sand-300 dark:border-charcoal-700 sm:px-3.5 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer shrink-0">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
           <span id="auth-btn-label" class="hidden sm:inline">تسجيل دخول</span>
         </button>
 
-        <button id="theme-toggle-btn" type="button" aria-label="Toggle color theme" class="h-9 sm:h-10 inline-flex items-center justify-center gap-1.5 bg-sand-100 hover:bg-sand-200 dark:bg-charcoal-800 dark:hover:bg-charcoal-700 text-charcoal-900 dark:text-sand-50 border border-sand-300 dark:border-charcoal-700 px-2.5 sm:px-3 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer">
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle color theme" class="h-9 sm:h-10 w-9 sm:w-auto inline-flex items-center justify-center gap-1.5 bg-sand-100 hover:bg-sand-200 dark:bg-charcoal-800 dark:hover:bg-charcoal-700 text-charcoal-900 dark:text-sand-50 border border-sand-300 dark:border-charcoal-700 sm:px-3 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer shrink-0">
           <svg class="w-4 h-4 hidden dark:block text-sand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
           <svg class="w-4 h-4 block dark:hidden text-charcoal-900 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
           <span id="theme-label" class="hidden lg:inline">داكن</span>
         </button>
 
-        <div id="lang-dropdown-wrap" class="relative">
-          <button id="lang-btn" type="button" onclick="toggleLangMenu()" aria-label="Language" class="h-9 sm:h-10 inline-flex items-center gap-1.5 bg-sand-100 hover:bg-sand-200 dark:bg-charcoal-800 dark:hover:bg-charcoal-700 text-charcoal-900 dark:text-sand-50 border border-sand-300 dark:border-charcoal-700 px-2.5 sm:px-3 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
+        <div id="lang-dropdown-wrap" class="relative shrink-0">
+          <button id="lang-btn" type="button" onclick="toggleLangMenu()" aria-label="Language" class="h-9 sm:h-10 inline-flex items-center justify-center gap-1 bg-sand-100 hover:bg-sand-200 dark:bg-charcoal-800 dark:hover:bg-charcoal-700 text-charcoal-900 dark:text-sand-50 border border-sand-300 dark:border-charcoal-700 px-2 sm:px-3 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer shrink-0">
             <span id="lang-btn-flag" class="inline-flex items-center shrink-0"></span>
             <span id="lang-btn-label" class="whitespace-nowrap hidden sm:inline">العربية · AR</span>
             <span class="text-[10px] opacity-70">▾</span>
@@ -105,10 +106,10 @@
           <div id="lang-menu" class="hidden absolute end-0 mt-2 w-56 bg-sand-50 dark:bg-charcoal-900 border border-sand-300 dark:border-charcoal-700 rounded-3xl shadow-xl p-2 z-50 space-y-1"></div>
         </div>
 
-        <button id="open-cart-btn" type="button" onclick="openBagPage()" class="h-9 sm:h-10 relative inline-flex items-center gap-1.5 bg-charcoal-900 hover:bg-charcoal-800 dark:bg-sand-50 dark:hover:bg-sand-100 text-sand-50 dark:text-charcoal-900 px-3 sm:px-4 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer">
+        <button id="open-cart-btn" type="button" onclick="openBagPage()" aria-label="Bag" class="h-9 sm:h-10 relative inline-flex items-center justify-center gap-1.5 bg-charcoal-900 hover:bg-charcoal-800 dark:bg-sand-50 dark:hover:bg-sand-100 text-sand-50 dark:text-charcoal-900 px-2.5 sm:px-4 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer shrink-0">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
           <span data-i18n="bag" class="hidden sm:inline">الحقيبة</span>
-          <span id="cart-badge" class="bg-sand-400 text-charcoal-900 font-extrabold text-[11px] min-w-[20px] h-[20px] px-1 rounded-full inline-flex items-center justify-center">0</span>
+          <span id="cart-badge" class="bg-sand-400 text-charcoal-900 font-extrabold text-[10px] sm:text-[11px] min-w-[18px] sm:min-w-[20px] h-[18px] sm:h-[20px] px-1 rounded-full inline-flex items-center justify-center shrink-0">0</span>
         </button>
       </div>
     </div>
@@ -116,62 +117,44 @@
 
   <!-- Main Storefront View -->
   <main id="store-view" class="w-full fade-in">
-    <!-- Logo Strip -->
-    <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col items-center justify-center text-center gap-1.5">
+    <!-- Brand Header Strip -->
+    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 flex flex-col items-center justify-center text-center gap-2">
       <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-12 sm:h-16 w-auto object-contain dark:invert dark:opacity-95" />
-      <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.28em] text-charcoal-500 dark:text-sand-300 uppercase" dir="ltr">ADAPT. MOVE. COMMAND.</span>
+      <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.32em] text-charcoal-500 dark:text-sand-300 uppercase" dir="ltr">ADAPT. MOVE. COMMAND.</span>
     </section>
 
-    <!-- Stacked Covers Showcase: Cover 1 (White) on Top, Cover 2 (Black) Below -->
-    <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-      <!-- Cover 1 (Top): imagesbarsh-white-1.jpg -->
-      <button type="button" onclick="openSweatshirtsPage()" aria-label="barsh-white-1" class="showcase-card w-full relative overflow-hidden rounded-3xl border border-charcoal-700 bg-charcoal-900 text-white min-h-[400px] sm:min-h-[480px] flex flex-col justify-between p-6 sm:p-8 text-start press-anim cursor-pointer shadow-sm">
-        <div class="flex items-center justify-between text-white" dir="ltr">
-          <span class="text-[11px] font-extrabold uppercase tracking-widest bg-white/15 border border-white/25 text-white px-3 py-1 rounded-full">COVER 1 · WHITE</span>
-          <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-6 w-auto object-contain cover-icon-white" />
-        </div>
-        <div class="flex-1 flex items-center justify-center py-6">
-          <img id="cover-1-white-img" alt="barsh-white-1" class="showcase-piece-img max-h-[330px] sm:max-h-[380px]" />
-        </div>
-        <div class="flex items-end justify-between gap-3 pt-4 border-t border-white/15 text-white">
-          <div>
-            <span data-i18n="cover_1_tag" class="text-[11px] font-bold uppercase tracking-widest text-white/80">الغلاف رقم 1</span>
-            <div data-i18n="cover_1_title" class="text-lg sm:text-2xl font-extrabold mt-0.5 text-white" dir="ltr">barsh-white-1</div>
+    <!-- Luxury Editorial Gallery (Clean, Minimal, Museum-Grade) -->
+    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+        <!-- Piece 01 -->
+        <button type="button" onclick="openSweatshirtsPage()" class="editorial-card group text-start press-anim cursor-pointer focus:outline-none">
+          <div class="editorial-frame relative aspect-[4/5] w-full rounded-[2rem] bg-[#EFECE6] dark:bg-[#141413] border border-sand-200/80 dark:border-charcoal-800 overflow-hidden flex items-center justify-center p-8 sm:p-10 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.22)]">
+            <img id="cover-1-white-img" alt="barsh-white-1" class="w-full h-full object-contain" />
+            <span class="absolute top-5 start-5 text-[10px] font-bold tracking-[0.22em] uppercase text-charcoal-500 dark:text-sand-300/80" dir="ltr">01 / WHITE</span>
           </div>
-          <span class="w-10 h-10 rounded-2xl bg-white text-charcoal-900 flex items-center justify-center text-base font-extrabold shrink-0">↗</span>
-        </div>
-      </button>
+          <div class="mt-4 px-1 flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold tracking-wide text-charcoal-900 dark:text-sand-50" dir="ltr">barsh-white-1</h2>
+              <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-charcoal-500 dark:text-sand-300">قطن ميلتون بوليستر</p>
+            </div>
+            <span class="text-xs font-bold text-charcoal-500 dark:text-sand-300 group-hover:translate-x-[-3px] transition-transform">←</span>
+          </div>
+        </button>
 
-      <!-- Cover 2 (Bottom): imagesbarsh-black-1.jpg -->
-      <button type="button" onclick="openLogoEditionsPage()" aria-label="barsh-black-1" class="showcase-card w-full relative overflow-hidden rounded-3xl border border-charcoal-700 bg-black text-white min-h-[400px] sm:min-h-[480px] flex flex-col justify-between p-6 sm:p-8 text-start press-anim cursor-pointer shadow-sm">
-        <div class="flex items-center justify-between text-white" dir="ltr">
-          <span class="text-[11px] font-extrabold uppercase tracking-widest bg-white/15 border border-white/25 text-white px-3 py-1 rounded-full">COVER 2 · BLACK</span>
-          <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-6 w-auto object-contain cover-icon-white" />
-        </div>
-        <div class="flex-1 flex items-center justify-center py-6">
-          <img id="cover-2-black-img" alt="barsh-black-1" class="showcase-piece-img max-h-[330px] sm:max-h-[380px]" />
-        </div>
-        <div class="flex items-end justify-between gap-3 pt-4 border-t border-white/15 text-white">
-          <div>
-            <span data-i18n="cover_2_tag" class="text-[11px] font-bold uppercase tracking-widest text-white/80">الغلاف رقم 2</span>
-            <div data-i18n="cover_2_title" class="text-lg sm:text-2xl font-extrabold mt-0.5 text-white" dir="ltr">barsh-black-1</div>
+        <!-- Piece 02 -->
+        <button type="button" onclick="openLogoEditionsPage()" class="editorial-card group text-start press-anim cursor-pointer focus:outline-none">
+          <div class="editorial-frame relative aspect-[4/5] w-full rounded-[2rem] bg-[#121211] dark:bg-[#0D0D0C] border border-charcoal-800 overflow-hidden flex items-center justify-center p-8 sm:p-10 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.45)]">
+            <img id="cover-2-black-img" alt="barsh-black-1" class="w-full h-full object-contain" />
+            <span class="absolute top-5 start-5 text-[10px] font-bold tracking-[0.22em] uppercase text-sand-300/80" dir="ltr">02 / BLACK</span>
           </div>
-          <span class="w-10 h-10 rounded-2xl bg-white text-charcoal-900 flex items-center justify-center text-base font-extrabold shrink-0">↗</span>
-        </div>
-      </button>
-    </section>
-
-    <!-- Local Folder Photos Gallery -->
-    <section id="folder-gallery-section" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-12 sm:pb-16">
-      <div class="bg-sand-100 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl p-5 sm:p-7 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-widest text-sand-600 dark:text-sand-400">FOLDER MEDIA</span>
-            <h2 data-i18n="folder_gallery_title" class="text-lg sm:text-2xl font-extrabold">صور الفولدر</h2>
+          <div class="mt-4 px-1 flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold tracking-wide text-charcoal-900 dark:text-sand-50" dir="ltr">barsh-black-1</h2>
+              <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-charcoal-500 dark:text-sand-300">قطن ميلتون بوليستر</p>
+            </div>
+            <span class="text-xs font-bold text-charcoal-500 dark:text-sand-300 group-hover:translate-x-[-3px] transition-transform">←</span>
           </div>
-          <span id="folder-gallery-count" class="text-xs font-bold px-3 py-1 rounded-full bg-sand-200 dark:bg-charcoal-800">0</span>
-        </div>
-        <div id="folder-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </button>
       </div>
     </section>
 
@@ -210,17 +193,13 @@
       </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Footer (Only Details + Policy + Socials) -->
     <footer class="border-t border-sand-200 dark:border-charcoal-800 bg-sand-100/70 dark:bg-charcoal-950 w-full">
-      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="text-center md:text-start space-y-1">
           <div class="font-extrabold text-lg tracking-widest" dir="ltr">BARSH</div>
           <p class="text-xs text-charcoal-500 dark:text-sand-300" dir="ltr">ADAPT. MOVE. COMMAND.</p>
           <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs font-semibold pt-1">
-            <button type="button" onclick="openSweatshirtsPage()" data-i18n="nav_sweatshirts" class="underline underline-offset-4 cursor-pointer press-anim">السويتش شيرتات</button>
-            <span class="text-sand-300 dark:text-charcoal-700">•</span>
-            <button type="button" onclick="openLogoEditionsPage()" data-i18n="nav_logo_editions" class="underline underline-offset-4 cursor-pointer press-anim">إصدار اللوجو</button>
-            <span class="text-sand-300 dark:text-charcoal-700">•</span>
             <button type="button" onclick="openDetailsPage()" data-i18n="nav_details" class="underline underline-offset-4 cursor-pointer press-anim">التفاصيل</button>
             <span class="text-sand-300 dark:text-charcoal-700">•</span>
             <button type="button" onclick="openPolicyModal()" data-i18n="nav_policy" class="underline underline-offset-4 cursor-pointer press-anim">الشروط والأحكام</button>
@@ -228,10 +207,10 @@
         </div>
         <div id="contact-footer" class="flex flex-col items-center md:items-end gap-2">
           <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
-            <button type="button" onclick="openSocialPlaceholder('whatsapp')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white press-anim cursor-pointer">
+            <button type="button" onclick="openSocialPlaceholder('whatsapp')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white press-anim cursor-pointer">
               <span>💬</span><span data-i18n="ch_whatsapp">واتساب</span>
             </button>
-            <button type="button" onclick="openSocialPlaceholder('instagram')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white hover:opacity-95 press-anim cursor-pointer">
+            <button type="button" onclick="openSocialPlaceholder('instagram')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white hover:opacity-95 press-anim cursor-pointer">
               <span>📷</span><span data-i18n="ch_instagram">إنستجرام</span>
             </button>
           </div>
@@ -240,13 +219,12 @@
     </footer>
   </main>
 
-  <!-- Dedicated Page 1: Sweatshirts / Zip-ups (Cover 1 Target) -->
+  <!-- Dedicated Page 1: Sweatshirts / Zip-ups -->
   <section id="sweatshirts-page" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
       <div>
         <span class="text-[11px] font-bold uppercase tracking-widest text-sand-600 dark:text-sand-400">BARSH DROP</span>
         <h1 data-i18n="sweatshirts_page_title" class="text-2xl sm:text-3xl font-extrabold mt-0.5">سويتش شيرتات وسحابات</h1>
-        <p data-i18n="sweatshirts_page_sub" class="text-xs sm:text-sm text-charcoal-500 dark:text-sand-300 mt-1">صفحة مخصصة لقطع السويتش شيرت والزونتات — جاهزة لإضافة الدروب عند فتح البيع.</p>
       </div>
       <button type="button" onclick="showStoreView()" class="inline-flex items-center gap-2 bg-sand-100 dark:bg-charcoal-800 border border-sand-300 dark:border-charcoal-700 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
         <span>←</span><span data-i18n="back_to_store">العودة للتشكيلة</span>
@@ -254,25 +232,25 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-charcoal-900 text-white border border-charcoal-700 rounded-3xl overflow-hidden shadow-sm">
-        <div class="aspect-[4/3] bg-charcoal-900 p-6 flex items-center justify-center overflow-hidden">
+      <div class="bg-[#EFECE6] dark:bg-[#141413] border border-sand-200 dark:border-charcoal-800 rounded-[2rem] overflow-hidden">
+        <div class="aspect-[4/5] p-8 flex items-center justify-center">
           <img id="page-sweatshirt-img" alt="barsh-white-1" class="w-full h-full object-contain" />
         </div>
-        <div class="p-5 space-y-2 border-t border-white/15">
-          <h2 data-i18n="cover_1_title" class="text-lg font-extrabold text-white" dir="ltr">barsh-white-1</h2>
-          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-white/80 font-semibold">قطن ميلتون بوليستر</p>
+        <div class="p-5 space-y-2 border-t border-sand-200 dark:border-charcoal-800">
+          <h2 class="text-lg font-extrabold" dir="ltr">barsh-white-1</h2>
+          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-charcoal-500 dark:text-sand-300 font-semibold">قطن ميلتون بوليستر</p>
           <div class="pt-2 flex items-center gap-2">
-            <button type="button" onclick="openFitEngineModal()" class="bg-white text-charcoal-900 text-xs font-extrabold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">
+            <button type="button" onclick="openFitEngineModal()" class="bg-charcoal-900 dark:bg-sand-50 text-sand-50 dark:text-charcoal-900 text-xs font-extrabold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">
               <span data-i18n="cta_size_engine">المقاس</span>
             </button>
-            <button type="button" onclick="openContactModal()" class="bg-white/15 text-white border border-white/25 text-xs font-bold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">
+            <button type="button" onclick="openContactModal()" class="bg-sand-200 dark:bg-charcoal-800 text-xs font-bold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">
               <span data-i18n="nav_contact">تواصل معنا</span>
             </button>
           </div>
         </div>
       </div>
 
-      <div class="bg-sand-100 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl p-6 flex flex-col justify-between space-y-4">
+      <div class="bg-sand-100 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-[2rem] p-6 flex flex-col justify-between space-y-4">
         <div class="space-y-2">
           <span class="text-xs font-extrabold text-sand-600 dark:text-sand-400">Preview Ready</span>
           <h3 data-i18n="drop_status_title" class="text-xl font-extrabold">تجهيز صفحة السويتش شيرتات</h3>
@@ -287,13 +265,12 @@
     </div>
   </section>
 
-  <!-- Dedicated Page 2: barsh-black-1 & barsh-white-1 (Cover 2 Target) -->
+  <!-- Dedicated Page 2: Logo Editions -->
   <section id="logo-editions-page" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
       <div>
         <span class="text-[11px] font-bold uppercase tracking-widest text-sand-600 dark:text-sand-400">SIGNATURE EDITION</span>
         <h1 data-i18n="logo_editions_title" class="text-2xl sm:text-3xl font-extrabold mt-0.5">إصدار barsh-black-1 وbarsh-white-1</h1>
-        <p data-i18n="logo_editions_sub" class="text-xs sm:text-sm text-charcoal-500 dark:text-sand-300 mt-1">barsh-white-1 وbarsh-black-1 — كل قطعة في كارت مستقل.</p>
       </div>
       <button type="button" onclick="showStoreView()" class="inline-flex items-center gap-2 bg-sand-100 dark:bg-charcoal-800 border border-sand-300 dark:border-charcoal-700 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
         <span>←</span><span data-i18n="back_to_store">العودة للتشكيلة</span>
@@ -301,25 +278,23 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-black text-white border border-charcoal-700 rounded-3xl overflow-hidden shadow-sm">
-        <div class="aspect-[4/3] bg-black p-6 flex items-center justify-center overflow-hidden">
+      <div class="bg-[#121211] text-white border border-charcoal-800 rounded-[2rem] overflow-hidden">
+        <div class="aspect-[4/5] p-8 flex items-center justify-center">
           <img id="black-sweatshirt-img" alt="barsh-black-1" class="w-full h-full object-contain" />
         </div>
-        <div class="p-5 space-y-2 border-t border-white/15">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-white/80">BARSH-BLACK-1</span>
-          <h2 data-i18n="cover_2_title" class="text-lg font-extrabold text-white" dir="ltr">barsh-black-1</h2>
-          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-white/80 font-semibold">قطن ميلتون بوليستر</p>
+        <div class="p-5 space-y-1 border-t border-white/10">
+          <h2 class="text-lg font-extrabold text-white" dir="ltr">barsh-black-1</h2>
+          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-white/75 font-semibold">قطن ميلتون بوليستر</p>
         </div>
       </div>
 
-      <div class="bg-charcoal-900 text-white border border-charcoal-700 rounded-3xl overflow-hidden shadow-sm">
-        <div class="aspect-[4/3] bg-charcoal-900 p-6 flex items-center justify-center overflow-hidden">
+      <div class="bg-[#EFECE6] dark:bg-[#141413] border border-sand-200 dark:border-charcoal-800 rounded-[2rem] overflow-hidden">
+        <div class="aspect-[4/5] p-8 flex items-center justify-center">
           <img id="white-sweatshirt-img" alt="barsh-white-1" class="w-full h-full object-contain" />
         </div>
-        <div class="p-5 space-y-2 border-t border-white/15">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-white/80">BARSH-WHITE-1</span>
-          <h2 data-i18n="cover_1_title" class="text-lg font-extrabold text-white" dir="ltr">barsh-white-1</h2>
-          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-white/80 font-semibold">قطن ميلتون بوليستر</p>
+        <div class="p-5 space-y-1 border-t border-sand-200 dark:border-charcoal-800">
+          <h2 class="text-lg font-extrabold" dir="ltr">barsh-white-1</h2>
+          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-charcoal-500 dark:text-sand-300 font-semibold">قطن ميلتون بوليستر</p>
         </div>
       </div>
     </div>
@@ -458,10 +433,6 @@
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 start-5 z-50 hidden bg-charcoal-900 dark:bg-sand-50 text-sand-50 dark:text-charcoal-900 text-sm font-semibold px-4 py-3 rounded-2xl shadow-lg items-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-sand-400"></span><span id="toast-msg"></span>
-  </div>
-
   <script>
     const SOCIAL_LINKS = {
       whatsapp: 'https://wa.me/201095516068',
@@ -498,24 +469,20 @@
       it: { code: 'IT', native: 'Italiano' }, ru: { code: 'RU', native: 'Русский' }
     };
     const FLAGS = {
-      ar: `<svg class="w-5 h-3.5 rounded-[3px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#CE1126"/><rect y="5.33" width="24" height="5.33" fill="#FFF"/><rect y="10.66" width="24" height="5.34" fill="#000"/></svg>`,
-      en: `<svg class="w-5 h-3.5 rounded-[3px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><rect width="10" height="8.6" fill="#3C3B6E"/></svg>`,
-      fr: `<svg class="w-5 h-3.5 rounded-[3px] border border-black/15" viewBox="0 0 24 16"><rect width="8" height="16" fill="#0055A4"/><rect x="8" width="8" height="16" fill="#FFF"/><rect x="16" width="8" height="16" fill="#EF4135"/></svg>`,
-      es: `<svg class="w-5 h-3.5 rounded-[3px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#AA151B"/><rect y="5.33" width="24" height="5.33" fill="#F1BF00"/><rect y="10.66" width="24" height="5.34" fill="#AA151B"/></svg>`,
-      it: `<svg class="w-5 h-3.5 rounded-[3px] border border-black/15" viewBox="0 0 24 16"><rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#FFF"/><rect x="16" width="8" height="16" fill="#CE2B37"/></svg>`,
-      ru: `<svg class="w-5 h-3.5 rounded-[3px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#FFF"/><rect y="5.33" width="24" height="5.33" fill="#0039A6"/><rect y="10.66" width="24" height="5.34" fill="#D52B1E"/></svg>`
+      ar: `<svg class="w-4 h-3 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#CE1126"/><rect y="5.33" width="24" height="5.33" fill="#FFF"/><rect y="10.66" width="24" height="5.34" fill="#000"/></svg>`,
+      en: `<svg class="w-4 h-3 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="16" fill="#B22234"/><rect width="10" height="8.6" fill="#3C3B6E"/></svg>`,
+      fr: `<svg class="w-4 h-3 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="8" height="16" fill="#0055A4"/><rect x="8" width="8" height="16" fill="#FFF"/><rect x="16" width="8" height="16" fill="#EF4135"/></svg>`,
+      es: `<svg class="w-4 h-3 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#AA151B"/><rect y="5.33" width="24" height="5.33" fill="#F1BF00"/><rect y="10.66" width="24" height="5.34" fill="#AA151B"/></svg>`,
+      it: `<svg class="w-4 h-3 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="8" height="16" fill="#009246"/><rect x="8" width="8" height="16" fill="#FFF"/><rect x="16" width="8" height="16" fill="#CE2B37"/></svg>`,
+      ru: `<svg class="w-4 h-3 rounded-[2px] border border-black/15" viewBox="0 0 24 16"><rect width="24" height="5.33" fill="#FFF"/><rect y="5.33" width="24" height="5.33" fill="#0039A6"/><rect y="10.66" width="24" height="5.34" fill="#D52B1E"/></svg>`
     };
 
     const I18N = {
       ar: {
         atelier: 'أتيليه القاهرة', nav_sweatshirts: 'السويتش شيرتات', nav_logo_editions: 'إصدار اللوجو', nav_details: 'التفاصيل', nav_policy: 'الشروط والأحكام', nav_contact: 'تواصل معنا',
-        cover_1_tag: 'الغلاف رقم 1', cover_1_title: 'barsh-white-1', cover_2_tag: 'الغلاف رقم 2', cover_2_title: 'barsh-black-1',
-        folder_gallery_title: 'صور الفولدر',
-        sweatshirts_page_title: 'سويتش شيرتات وسحابات', sweatshirts_page_sub: 'صفحة مخصصة لقطع السويتش شيرت والزونتات — جاهزة لإضافة الدروب عند فتح البيع.',
-        drop_status_title: 'تجهيز صفحة السويتش شيرتات',
+        sweatshirts_page_title: 'سويتش شيرتات وسحابات', drop_status_title: 'تجهيز صفحة السويتش شيرتات',
         drop_status_desc: 'الصفحة مفصولة بالكامل عن الغلاف الثاني. أول ما تجهز صور المقاسات والأسعار، نقدر نضيف أزرار الإضافة للحقيبة هنا مباشرة.',
-        go_logo_editions: 'الانتقال لصفحة barsh-black-1 ←',
-        logo_editions_title: 'إصدار barsh-black-1 وbarsh-white-1', logo_editions_sub: 'barsh-white-1 وbarsh-black-1 — كل قطعة في كارت مستقل.',
+        go_logo_editions: 'الانتقال لصفحة barsh-black-1 ←', logo_editions_title: 'إصدار barsh-black-1 وbarsh-white-1',
         contact_note: 'واتساب وإنستجرام مفعّلان حالياً؛ باقي القنوات قيد الإضافة', ch_whatsapp: 'واتساب', ch_instagram: 'إنستجرام',
         theme_dark: 'داكن', theme_light: 'فاتح', bag: 'الحقيبة', bag_page_title: 'الحقيبة وخدمات الدفع', bag_sub: 'الدفع عند الاستلام مع إمكانية المعاينة', back_to_store: 'العودة للتشكيلة',
         hero_line1: 'إشراقة جديدة', hero_sub: 'نعيد بناء التجربة لنعود بدروبات وأكشنات مختلفة', cta_size_engine: 'المقاس',
@@ -537,13 +504,9 @@
       },
       en: {
         atelier: 'Cairo Atelier', nav_sweatshirts: 'Sweatshirts', nav_logo_editions: 'Logo Editions', nav_details: 'Details', nav_policy: 'Terms & Policy', nav_contact: 'Contact Us',
-        cover_1_tag: 'Cover 1', cover_1_title: 'barsh-white-1', cover_2_tag: 'Cover 2', cover_2_title: 'barsh-black-1',
-        folder_gallery_title: 'Folder Photos',
-        sweatshirts_page_title: 'Sweatshirts & Zip-Ups', sweatshirts_page_sub: 'Dedicated page for sweatshirts and zip pieces — ready for drop products.',
-        drop_status_title: 'Sweatshirts Page Ready',
+        sweatshirts_page_title: 'Sweatshirts & Zip-Ups', drop_status_title: 'Sweatshirts Page Ready',
         drop_status_desc: 'Separated from Cover 2. Ready for sizing and add-to-bag controls.',
-        go_logo_editions: 'Go to barsh-black-1 →',
-        logo_editions_title: 'barsh-black-1 & barsh-white-1 Editions', logo_editions_sub: 'barsh-white-1 and barsh-black-1 in separate cards.',
+        go_logo_editions: 'Go to barsh-black-1 →', logo_editions_title: 'barsh-black-1 & barsh-white-1 Editions',
         contact_note: 'WhatsApp & Instagram are active now; other channels coming soon', ch_whatsapp: 'WhatsApp', ch_instagram: 'Instagram',
         theme_dark: 'Dark', theme_light: 'Light', bag: 'Bag', bag_page_title: 'Bag & Payment Services', bag_sub: 'Cash on delivery with inspection', back_to_store: 'Back to Store',
         hero_line1: 'A New Dawn', hero_sub: 'Rebuilding the experience for upcoming drops and auctions', cta_size_engine: 'Size',
@@ -600,50 +563,15 @@
       };
       tryNext();
     }
-    function renderFolderGallery() {
-      const grid = document.getElementById('folder-gallery-grid');
-      const countEl = document.getElementById('folder-gallery-count');
-      if (!grid || !countEl) return;
-      const files = FOLDER_MEDIA_CONFIG.files || [];
-      countEl.textContent = String(files.length);
-      grid.innerHTML = files.map((fileName, i) => `
-        <div class="bg-charcoal-900 text-white border border-charcoal-700 rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-square bg-charcoal-950 p-4 flex items-center justify-center">
-            <img id="folder-img-${i}" alt="${fileName}" class="w-full h-full object-contain" />
-          </div>
-          <div class="px-3 py-2 text-[11px] font-bold truncate border-t border-white/15 text-white" dir="ltr">${fileName}</div>
-        </div>
-      `).join('');
-      files.forEach((fileName, i) => {
-        const img = document.getElementById(`folder-img-${i}`);
-        applyImageWithFallback(img, [fileName], 'https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png');
-      });
-    }
     function hideAllPages() {
       ['store-view', 'sweatshirts-page', 'logo-editions-page', 'details-page', 'bag-page'].forEach(id => {
         document.getElementById(id)?.classList.add('hidden');
       });
     }
-    function showStoreView() {
-      hideAllPages();
-      document.getElementById('store-view').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function openSweatshirtsPage() {
-      hideAllPages();
-      document.getElementById('sweatshirts-page').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function openLogoEditionsPage() {
-      hideAllPages();
-      document.getElementById('logo-editions-page').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function openDetailsPage() {
-      hideAllPages();
-      document.getElementById('details-page').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    function showStoreView() { hideAllPages(); document.getElementById('store-view').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function openSweatshirtsPage() { hideAllPages(); document.getElementById('sweatshirts-page').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function openLogoEditionsPage() { hideAllPages(); document.getElementById('logo-editions-page').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function openDetailsPage() { hideAllPages(); document.getElementById('details-page').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function openBagPage() {
       hideAllPages();
       document.getElementById('bag-page').classList.remove('hidden');
@@ -656,19 +584,10 @@
       applyImageWithFallback(document.getElementById('page-sweatshirt-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback);
       applyImageWithFallback(document.getElementById('white-sweatshirt-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback);
       applyImageWithFallback(document.getElementById('black-sweatshirt-img'), SHOWCASE_MEDIA.cover2Black.candidates, SHOWCASE_MEDIA.cover2Black.fallback);
-      renderFolderGallery();
     }
-    function toggleSmoothCard(ddId, chevId) {
-      document.getElementById(ddId).classList.toggle('is-open');
-      document.getElementById(chevId).classList.toggle('is-open');
-    }
+    function toggleSmoothCard(ddId, chevId) { document.getElementById(ddId).classList.toggle('is-open'); document.getElementById(chevId).classList.toggle('is-open'); }
     function toggleLangMenu() { document.getElementById('lang-menu').classList.toggle('hidden'); }
-    function selectLang(lang) {
-      currentLang = I18N[lang] ? lang : 'ar';
-      localStorage.setItem('barsh-lang', currentLang);
-      document.getElementById('lang-menu').classList.add('hidden');
-      applyTranslations();
-    }
+    function selectLang(lang) { currentLang = I18N[lang] ? lang : 'ar'; localStorage.setItem('barsh-lang', currentLang); document.getElementById('lang-menu').classList.add('hidden'); applyTranslations(); }
     function renderLangMenu() {
       const m = LANG_META[currentLang] || LANG_META.ar;
       document.getElementById('lang-btn-flag').innerHTML = FLAGS[currentLang] || FLAGS.ar;
