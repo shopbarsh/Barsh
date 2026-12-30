@@ -50,35 +50,49 @@
     .atelier-canvas { background-image: var(--barsh-glow-light); }
     html.dark .atelier-canvas { background-image: var(--barsh-glow-dark); }
 
-    /* Large Stage Box: only swaps A <-> BARSH logo */
+    /* Seamless Full-Bleed Center Stage (same background as page) */
     .stage-box {
       min-height: 88vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 2rem;
     }
-    .swap-slot {
-      position: relative;
-      width: min(520px, 84vw);
-      height: min(360px, 52vh);
-      display: flex;
+
+    /* Coordinated green wave across B-A-R-S-H back and forth */
+    .barsh-wordmark {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: clamp(0.45rem, 2vw, 1.4rem);
+      font-size: clamp(3.4rem, 11vw, 8.5rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      user-select: none;
     }
-    .swap-item {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transform: scale(0.94);
-      transition: opacity 0.65s var(--barsh-ease), transform 0.65s var(--barsh-ease);
-      pointer-events: none;
+    .barsh-letter {
+      display: inline-block;
+      color: currentColor;
+      animation: barshGreenWave 2.8s ease-in-out infinite;
     }
-    .swap-item.is-active {
-      opacity: 1;
-      transform: scale(1);
+    .barsh-letter:nth-child(1) { animation-delay: 0s; }
+    .barsh-letter:nth-child(2) { animation-delay: 0.18s; }
+    .barsh-letter:nth-child(3) { animation-delay: 0.36s; }
+    .barsh-letter:nth-child(4) { animation-delay: 0.54s; }
+    .barsh-letter:nth-child(5) { animation-delay: 0.72s; }
+
+    @keyframes barshGreenWave {
+      0%, 100% {
+        color: currentColor;
+        text-shadow: none;
+        transform: translateY(0);
+      }
+      50% {
+        color: #22c55e;
+        text-shadow: 0 0 26px rgba(34, 197, 94, 0.55);
+        transform: translateY(-4px);
+      }
     }
 
     .tilt-scene { perspective: 1100px; }
@@ -119,7 +133,7 @@
 </head>
 <body id="top" class="atelier-canvas bg-sand-50 text-charcoal-900 dark:bg-charcoal-950 dark:text-sand-50 transition-colors duration-300 w-full min-h-screen flex flex-col">
 
-  <!-- Header (Sweatshirts & Logo Editions removed) -->
+  <!-- Header -->
   <header class="sticky top-0 z-40 bg-sand-50/90 dark:bg-charcoal-950/90 backdrop-blur-md border-b border-sand-200/90 dark:border-charcoal-800/90 transition-colors w-full">
     <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-3">
       <button type="button" onclick="showStoreView()" aria-label="BARSH" class="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 shrink press-anim cursor-pointer text-start">
@@ -169,18 +183,14 @@
   <!-- Main Storefront View -->
   <main id="store-view" class="w-full flex-1">
 
-    <!-- Large Box: ONLY swaps A <-> BARSH logo (requires scrolling down to see products) -->
-    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="stage-box w-full rounded-[2.5rem] border border-sand-200 dark:border-charcoal-800 bg-sand-100/75 dark:bg-charcoal-900/65 p-6">
-        <div class="swap-slot">
-          <div id="swap-a" class="swap-item is-active">
-            <span id="swap-a-text" class="text-[11rem] sm:text-[15rem] font-extrabold leading-none tracking-tight select-none" dir="ltr">A</span>
-            <img id="swap-a-img" src="" alt="A" class="hidden max-h-full max-w-full object-contain dark:invert" />
-          </div>
-          <div id="swap-barsh" class="swap-item">
-            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="max-h-44 sm:max-h-60 w-auto object-contain dark:invert dark:opacity-95" />
-          </div>
-        </div>
+    <!-- Center BARSH on exact page background with coordinated green wave -->
+    <section class="stage-box w-full px-4">
+      <div class="barsh-wordmark" dir="ltr" aria-label="BARSH">
+        <span class="barsh-letter">B</span>
+        <span class="barsh-letter">A</span>
+        <span class="barsh-letter">R</span>
+        <span class="barsh-letter">S</span>
+        <span class="barsh-letter">H</span>
       </div>
     </section>
 
@@ -399,9 +409,6 @@
   </div>
 
   <script>
-    // Put your designed A image URL here once you send it:
-    const CUSTOM_A_LOGO_URL = '';
-
     const SOCIAL_LINKS = { whatsapp: 'https://wa.me/201095516068', instagram: 'https://www.instagram.com/barsh.eg/' };
     const OWNER_ACCOUNT = { email: 'ownerzidane@brash.eg', pin: 'Zidan#1' };
     const SUPABASE_URL = 'https://xcctlvzabexbzvwgzicb.supabase.co';
@@ -497,23 +504,6 @@
     let customersStore = JSON.parse(localStorage.getItem('barsh-customers') || '[]');
     let ownerTab = 'orders';
     let showLastOrdersRegistry = true;
-
-    // Apply custom A image if provided
-    if (CUSTOM_A_LOGO_URL) {
-      const img = document.getElementById('swap-a-img');
-      const txt = document.getElementById('swap-a-text');
-      img.src = CUSTOM_A_LOGO_URL;
-      img.classList.remove('hidden');
-      txt.classList.add('hidden');
-    }
-
-    // Swap continuously between A and BARSH logo only
-    let showA = true;
-    setInterval(() => {
-      showA = !showA;
-      document.getElementById('swap-a')?.classList.toggle('is-active', showA);
-      document.getElementById('swap-barsh')?.classList.toggle('is-active', !showA);
-    }, 2200);
 
     function t() { return I18N[currentLang] || I18N.ar; }
     function updateBadge() { document.getElementById('cart-badge').textContent = String(bagItems.reduce((s, i) => s + i.qty, 0)); }
