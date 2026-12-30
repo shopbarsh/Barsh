@@ -42,26 +42,65 @@
     :root {
       --barsh-glow-light: radial-gradient(circle at 50% 18%, rgba(196, 175, 146, 0.28), transparent 62%);
       --barsh-glow-dark: radial-gradient(circle at 50% 15%, rgba(196, 175, 146, 0.14), transparent 65%);
+      --barsh-card-shadow-light: 0 18px 40px -24px rgba(0, 0, 0, 0.35);
+      --barsh-card-shadow-dark: 0 24px 55px -28px rgba(0, 0, 0, 0.65);
+      --barsh-radius-card: 2rem;
+      --barsh-radius-panel: 1.5rem;
+      --barsh-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    html, body { max-width: 100%; overflow-x: hidden; }
-    body { font-family: 'Inter', 'Cairo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-size: clamp(14px, 1vw, 16px); }
-    html[lang="ar"] body { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
-    .atelier-canvas { background-image: var(--barsh-glow-light); }
-    html.dark .atelier-canvas { background-image: var(--barsh-glow-dark); }
-    .fade-in { animation: fadeIn 0.26s ease-out forwards; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .press-anim { transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; }
-    .press-anim:active { transform: scale(0.96); }
 
-    /* True 3D Tilt Cards */
-    .tilt-scene { perspective: 1100px; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: clamp(14px, 1vw, 16px);
+    }
+
+    html[lang="ar"] body {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+    }
+
+    .atelier-canvas {
+      background-image: var(--barsh-glow-light);
+    }
+
+    html.dark .atelier-canvas {
+      background-image: var(--barsh-glow-dark);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.26s var(--barsh-ease) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .press-anim {
+      transition: transform 0.16s var(--barsh-ease), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .press-anim:active {
+      transform: scale(0.96);
+    }
+
+    .tilt-scene {
+      perspective: 1100px;
+    }
+
     .tilt-card {
       transform-style: preserve-3d;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      transition: transform 0.18s var(--barsh-ease), box-shadow 0.25s ease;
       will-change: transform;
       --mx: 50%;
       --my: 50%;
     }
+
     .tilt-card::after {
       content: "";
       position: absolute;
@@ -72,20 +111,85 @@
       opacity: 0;
       transition: opacity 0.2s ease;
     }
-    .tilt-card:hover::after { opacity: 1; }
-    .tilt-layer-back { transform: translateZ(14px); }
-    .tilt-layer-mid { transform: translateZ(34px); }
-    .tilt-layer-front { transform: translateZ(52px); }
+
+    .tilt-card:hover::after {
+      opacity: 1;
+    }
+
+    .tilt-layer-back {
+      transform: translateZ(14px);
+    }
+
+    .tilt-layer-mid {
+      transform: translateZ(34px);
+    }
+
+    .tilt-layer-front {
+      transform: translateZ(52px);
+    }
 
     .smooth-dropdown {
-      display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(-6px);
-      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: grid-template-rows 0.32s var(--barsh-ease), opacity 0.26s ease, transform 0.32s var(--barsh-ease);
       pointer-events: none;
     }
-    .smooth-dropdown.is-open { grid-template-rows: 1fr; opacity: 1; transform: translateY(0); pointer-events: auto; }
-    .smooth-dropdown > div { overflow: hidden; }
-    .chev-icon { transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
-    .chev-icon.is-open { transform: rotate(180deg); }
+
+    .smooth-dropdown.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .smooth-dropdown > div {
+      overflow: hidden;
+    }
+
+    .chev-icon {
+      transition: transform 0.26s var(--barsh-ease);
+    }
+
+    .chev-icon.is-open {
+      transform: rotate(180deg);
+    }
+
+    .barsh-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(166, 142, 111, 0.35), transparent);
+    }
+
+    .barsh-badge-pill {
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .barsh-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .barsh-scroll::-webkit-scrollbar-thumb {
+      background: rgba(166, 142, 111, 0.45);
+      border-radius: 999px;
+    }
+
+    .barsh-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tilt-card,
+      .press-anim,
+      .fade-in,
+      .smooth-dropdown,
+      .chev-icon {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body id="top" class="atelier-canvas bg-sand-50 text-charcoal-900 dark:bg-charcoal-950 dark:text-sand-50 transition-colors duration-300 w-full min-h-screen flex flex-col">
@@ -391,18 +495,18 @@
       : null;
 
     const PRODUCTS_3D = [
-      { id: 'barsh-white-1', code: '01', cat: 'editions', tone: 'light', price: 1150, tag: 'BONE' },
-      { id: 'barsh-black-1', code: '02', cat: 'editions', tone: 'dark', price: 1150, tag: 'OBSIDIAN' },
-      { id: 'barsh-zip-bone', code: '03', cat: 'zip', tone: 'light', price: 1350, tag: 'ZIP 01' },
-      { id: 'barsh-zip-noir', code: '04', cat: 'zip', tone: 'dark', price: 1350, tag: 'ZIP 02' },
-      { id: 'barsh-crew-sand', code: '05', cat: 'hoodies', tone: 'sand', price: 1100, tag: 'SAND' },
-      { id: 'barsh-crew-graphite', code: '06', cat: 'hoodies', tone: 'dark', price: 1100, tag: 'GRAPHITE' },
-      { id: 'barsh-hood-ivory', code: '07', cat: 'hoodies', tone: 'light', price: 1250, tag: 'IVORY' },
-      { id: 'barsh-hood-onyx', code: '08', cat: 'hoodies', tone: 'dark', price: 1250, tag: 'ONYX' },
-      { id: 'barsh-tee-chalk', code: '09', cat: 'tees', tone: 'light', price: 750, tag: 'CHALK' },
-      { id: 'barsh-tee-coal', code: '10', cat: 'tees', tone: 'dark', price: 750, tag: 'COAL' },
-      { id: 'barsh-polo-dune', code: '11', cat: 'tees', tone: 'sand', price: 850, tag: 'DUNE' },
-      { id: 'barsh-vault-01', code: '12', cat: 'zip', tone: 'dark', price: 1450, tag: 'VAULT' },
+      { id: 'barsh-white-1', code: '01', cat: 'editions', tone: 'light', price: 1150, tag: 'BONE', fabric: 'قطن ميلتون بوليستر', fit: 'Boxy Fit', noteAr: 'إصدار أساسي بلون عاجي هادئ وخياطة معززة.', noteEn: 'Core bone edition with structured shoulders.' },
+      { id: 'barsh-black-1', code: '02', cat: 'editions', tone: 'dark', price: 1150, tag: 'OBSIDIAN', fabric: 'قطن ميلتون بوليستر', fit: 'Boxy Fit', noteAr: 'إصدار أسود مطفي بتفاصيل بارش الكلاسيكية.', noteEn: 'Matte obsidian edition with signature emblem.' },
+      { id: 'barsh-zip-bone', code: '03', cat: 'zip', tone: 'light', price: 1350, tag: 'ZIP 01', fabric: 'قطن ميلتون بوليستر', fit: 'Relaxed Fit', noteAr: 'سحاب معدني ثقيل مناسب للطبقات اليومية.', noteEn: 'Heavyweight zip silhouette for daily layering.' },
+      { id: 'barsh-zip-noir', code: '04', cat: 'zip', tone: 'dark', price: 1350, tag: 'ZIP 02', fabric: 'قطن ميلتون بوليستر', fit: 'Relaxed Fit', noteAr: 'سحاب داكن بلمسة معمارية متوازنة.', noteEn: 'Dark zip piece with architectural drape.' },
+      { id: 'barsh-crew-sand', code: '05', cat: 'hoodies', tone: 'sand', price: 1100, tag: 'SAND', fabric: 'قطن ميلتون بوليستر', fit: 'Oversized Fit', noteAr: 'درجة رملية دافئة مستوحاة من أتيليه القاهرة.', noteEn: 'Warm sand tone inspired by Cairo Atelier.' },
+      { id: 'barsh-crew-graphite', code: '06', cat: 'hoodies', tone: 'dark', price: 1100, tag: 'GRAPHITE', fabric: 'قطن ميلتون بوليستر', fit: 'Oversized Fit', noteAr: 'جرافيت متين مع أساور ثابتة لا تتمدد.', noteEn: 'Graphite crew with high-recovery cuffs.' },
+      { id: 'barsh-hood-ivory', code: '07', cat: 'hoodies', tone: 'light', price: 1250, tag: 'IVORY', fabric: 'قطن ميلتون بوليستر', fit: 'Boxy Cropped', noteAr: 'هودي عاجي بطول متوازن وقبعة مزدوجة.', noteEn: 'Ivory hoodie with balanced crop and double hood.' },
+      { id: 'barsh-hood-onyx', code: '08', cat: 'hoodies', tone: 'dark', price: 1250, tag: 'ONYX', fabric: 'قطن ميلتون بوليستر', fit: 'Boxy Cropped', noteAr: 'هودي أونيكس عميق للتنقل اليومي والمناسبات.', noteEn: 'Deep onyx hoodie built for everyday command.' },
+      { id: 'barsh-tee-chalk', code: '09', cat: 'tees', tone: 'light', price: 750, tag: 'CHALK', fabric: 'قطن ميلتون بوليستر', fit: 'Boxy Fit', noteAr: 'تيشيرت طباشيري خفيف ومريح للحركة.', noteEn: 'Chalk tee with crisp neckline and mobility.' },
+      { id: 'barsh-tee-coal', code: '10', cat: 'tees', tone: 'dark', price: 750, tag: 'COAL', fabric: 'قطن ميلتون بوليستر', fit: 'Boxy Fit', noteAr: 'تيشيرت فحمي بسيط وسهل التنسيق.', noteEn: 'Minimal coal tee for effortless pairing.' },
+      { id: 'barsh-polo-dune', code: '11', cat: 'tees', tone: 'sand', price: 850, tag: 'DUNE', fabric: 'قطن ميلتون بوليستر', fit: 'Classic Fit', noteAr: 'بولو رملي بلمسة رسمية وعصرية في آن واحد.', noteEn: 'Dune polo balancing formal and street cues.' },
+      { id: 'barsh-vault-01', code: '12', cat: 'zip', tone: 'dark', price: 1450, tag: 'VAULT', fabric: 'قطن ميلتون بوليستر', fit: 'Oversized Fit', noteAr: 'قطعة محدودة من أرشيف بارش الأول.', noteEn: 'Limited vault piece from the first archive.' },
     ];
 
     const SUPPORTED_LANGS = ['ar', 'en', 'fr', 'es', 'it', 'ru'];
@@ -570,13 +674,15 @@
       const prod = PRODUCTS_3D.find(x => x.id === id);
       if (!prod) return;
       const dict = t();
+      const note = currentLang === 'ar' ? prod.noteAr : prod.noteEn;
       document.getElementById('preview-3d-body').innerHTML = `
         <div class="flex flex-col sm:flex-row items-center gap-6">
           <div class="w-48 h-56 rounded-3xl bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center shrink-0">${garmentSvg(prod.tone)}</div>
           <div class="space-y-3 text-center sm:text-start flex-1">
-            <div class="text-[11px] font-extrabold tracking-widest uppercase text-sand-600 dark:text-sand-400" dir="ltr">${prod.code} · ${prod.tag}</div>
+            <div class="text-[11px] font-extrabold tracking-widest uppercase text-sand-600 dark:text-sand-400" dir="ltr">${prod.code} · ${prod.tag} · ${prod.fit}</div>
             <h3 class="text-2xl font-extrabold" dir="ltr">${prod.id}</h3>
-            <p class="text-xs text-charcoal-500 dark:text-sand-300">${dict.fabric_cotton_melton_poly}</p>
+            <p class="text-xs text-charcoal-500 dark:text-sand-300 leading-relaxed">${note}</p>
+            <p class="text-[11px] font-bold text-sand-600 dark:text-sand-400">${prod.fabric}</p>
             <div class="text-lg font-extrabold">${prod.price} ${dict.egp}</div>
             <div class="flex flex-wrap gap-2 pt-2 justify-center sm:justify-start">
               <button type="button" onclick="addToBag('${prod.id}'); closePreviewModal();" class="bg-charcoal-900 dark:bg-sand-50 text-sand-50 dark:text-charcoal-900 text-xs font-extrabold px-5 py-2.5 rounded-2xl press-anim cursor-pointer">${dict.add_to_bag}</button>
