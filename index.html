@@ -55,13 +55,8 @@
     .smooth-dropdown > div { overflow: hidden; }
     .chev-icon { transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
     .chev-icon.is-open { transform: rotate(180deg); }
-    .editorial-frame img {
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .editorial-card:hover .editorial-frame img {
-      transform: scale(1.03);
-    }
-    .cover-icon-white { filter: brightness(0) invert(1); }
+    .editorial-art { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .editorial-card:hover .editorial-art { transform: translateY(-4px) scale(1.025); }
   </style>
 </head>
 <body id="top" class="bg-sand-50 text-charcoal-900 dark:bg-charcoal-950 dark:text-sand-50 transition-colors duration-300 w-full">
@@ -123,13 +118,26 @@
       <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.32em] text-charcoal-500 dark:text-sand-300 uppercase" dir="ltr">ADAPT. MOVE. COMMAND.</span>
     </section>
 
-    <!-- Luxury Editorial Gallery (Clean, Minimal, Museum-Grade) -->
+    <!-- Luxury Minimalist SVG Product Icons Showcase -->
     <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-        <!-- Piece 01 -->
+        <!-- Piece 01: Sweatshirt Icon -->
         <button type="button" onclick="openSweatshirtsPage()" class="editorial-card group text-start press-anim cursor-pointer focus:outline-none">
-          <div class="editorial-frame relative aspect-[4/5] w-full rounded-[2rem] bg-[#EFECE6] dark:bg-[#141413] border border-sand-200/80 dark:border-charcoal-800 overflow-hidden flex items-center justify-center p-8 sm:p-10 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.22)]">
-            <img id="cover-1-white-img" alt="barsh-white-1" class="w-full h-full object-contain" />
+          <div class="relative aspect-[4/5] w-full rounded-[2rem] bg-[#EFECE6] dark:bg-[#141413] border border-sand-200/80 dark:border-charcoal-800 overflow-hidden flex items-center justify-center p-8 sm:p-10 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.22)]">
+            <div class="absolute inset-x-10 top-10 h-px bg-charcoal-900/10 dark:bg-white/10"></div>
+            <svg class="editorial-art w-56 sm:w-64 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="boneGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FAF8F5" />
+                  <stop offset="100%" stop-color="#DFD6C7" />
+                </linearGradient>
+              </defs>
+              <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="url(#boneGrad)" stroke="#1C1B19" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M96 42C112 64 148 64 164 42" stroke="#1C1B19" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M74 226H186" stroke="#8A7356" stroke-width="1.5" stroke-dasharray="4 4" />
+              <rect x="98" y="114" width="64" height="24" rx="12" fill="#141413" />
+              <text x="130" y="130" text-anchor="middle" fill="#FAF8F5" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="3.5">BARSH</text>
+            </svg>
             <span class="absolute top-5 start-5 text-[10px] font-bold tracking-[0.22em] uppercase text-charcoal-500 dark:text-sand-300/80" dir="ltr">01 / WHITE</span>
           </div>
           <div class="mt-4 px-1 flex items-center justify-between gap-3">
@@ -141,10 +149,23 @@
           </div>
         </button>
 
-        <!-- Piece 02 -->
+        <!-- Piece 02: Obsidian Edition Icon -->
         <button type="button" onclick="openLogoEditionsPage()" class="editorial-card group text-start press-anim cursor-pointer focus:outline-none">
-          <div class="editorial-frame relative aspect-[4/5] w-full rounded-[2rem] bg-[#121211] dark:bg-[#0D0D0C] border border-charcoal-800 overflow-hidden flex items-center justify-center p-8 sm:p-10 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.45)]">
-            <img id="cover-2-black-img" alt="barsh-black-1" class="w-full h-full object-contain" />
+          <div class="relative aspect-[4/5] w-full rounded-[2rem] bg-[#121211] dark:bg-[#0D0D0C] border border-charcoal-800 overflow-hidden flex items-center justify-center p-8 sm:p-10 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.45)]">
+            <div class="absolute inset-x-10 top-10 h-px bg-white/10"></div>
+            <svg class="editorial-art w-56 sm:w-64 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="noirGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2B2A27" />
+                  <stop offset="100%" stop-color="#141413" />
+                </linearGradient>
+              </defs>
+              <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="url(#noirGrad)" stroke="#C4AF92" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M96 42C112 64 148 64 164 42" stroke="#C4AF92" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M74 226H186" stroke="#C4AF92" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4" />
+              <rect x="98" y="114" width="64" height="24" rx="12" fill="#FAF8F5" />
+              <text x="130" y="130" text-anchor="middle" fill="#121211" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="3.5">BARSH</text>
+            </svg>
             <span class="absolute top-5 start-5 text-[10px] font-bold tracking-[0.22em] uppercase text-sand-300/80" dir="ltr">02 / BLACK</span>
           </div>
           <div class="mt-4 px-1 flex items-center justify-between gap-3">
@@ -234,7 +255,11 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="bg-[#EFECE6] dark:bg-[#141413] border border-sand-200 dark:border-charcoal-800 rounded-[2rem] overflow-hidden">
         <div class="aspect-[4/5] p-8 flex items-center justify-center">
-          <img id="page-sweatshirt-img" alt="barsh-white-1" class="w-full h-full object-contain" />
+          <svg class="w-48 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="#FAF8F5" stroke="#1C1B19" stroke-width="2.2" stroke-linejoin="round" />
+            <rect x="98" y="114" width="64" height="24" rx="12" fill="#141413" />
+            <text x="130" y="130" text-anchor="middle" fill="#FAF8F5" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="3.5">BARSH</text>
+          </svg>
         </div>
         <div class="p-5 space-y-2 border-t border-sand-200 dark:border-charcoal-800">
           <h2 class="text-lg font-extrabold" dir="ltr">barsh-white-1</h2>
@@ -280,7 +305,11 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="bg-[#121211] text-white border border-charcoal-800 rounded-[2rem] overflow-hidden">
         <div class="aspect-[4/5] p-8 flex items-center justify-center">
-          <img id="black-sweatshirt-img" alt="barsh-black-1" class="w-full h-full object-contain" />
+          <svg class="w-48 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="#232220" stroke="#C4AF92" stroke-width="1.8" stroke-linejoin="round" />
+            <rect x="98" y="114" width="64" height="24" rx="12" fill="#FAF8F5" />
+            <text x="130" y="130" text-anchor="middle" fill="#121211" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="3.5">BARSH</text>
+          </svg>
         </div>
         <div class="p-5 space-y-1 border-t border-white/10">
           <h2 class="text-lg font-extrabold text-white" dir="ltr">barsh-black-1</h2>
@@ -290,7 +319,11 @@
 
       <div class="bg-[#EFECE6] dark:bg-[#141413] border border-sand-200 dark:border-charcoal-800 rounded-[2rem] overflow-hidden">
         <div class="aspect-[4/5] p-8 flex items-center justify-center">
-          <img id="white-sweatshirt-img" alt="barsh-white-1" class="w-full h-full object-contain" />
+          <svg class="w-48 h-auto" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M92 38C105 56 155 56 168 38L216 58L244 138L204 152L186 106V242H74V106L56 152L16 138L44 58L92 38Z" fill="#FAF8F5" stroke="#1C1B19" stroke-width="2.2" stroke-linejoin="round" />
+            <rect x="98" y="114" width="64" height="24" rx="12" fill="#141413" />
+            <text x="130" y="130" text-anchor="middle" fill="#FAF8F5" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="3.5">BARSH</text>
+          </svg>
         </div>
         <div class="p-5 space-y-1 border-t border-sand-200 dark:border-charcoal-800">
           <h2 class="text-lg font-extrabold" dir="ltr">barsh-white-1</h2>
@@ -438,23 +471,6 @@
       whatsapp: 'https://wa.me/201095516068',
       instagram: 'https://www.instagram.com/barsh.eg/'
     };
-    const FOLDER_MEDIA_CONFIG = {
-      baseFolders: ['images'],
-      files: [
-        'imagesbarsh-white-1.jpg',
-        'imagesbarsh-black-1.jpg'
-      ]
-    };
-    const SHOWCASE_MEDIA = {
-      cover1White: {
-        candidates: ['imagesbarsh-white-1.jpg'],
-        fallback: 'https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png'
-      },
-      cover2Black: {
-        candidates: ['imagesbarsh-black-1.jpg'],
-        fallback: 'https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png'
-      }
-    };
     const OWNER_ACCOUNT = { email: 'ownerzidane@brash.eg', pin: 'Zidan#1' };
     const SUPABASE_URL = 'https://xcctlvzabexbzvwgzicb.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_F1gR7LmGofwyKLKZWz9GjQ_51bdTQeq';
@@ -536,33 +552,6 @@
     let showLastOrdersRegistry = true;
 
     function t() { return I18N[currentLang] || I18N.ar; }
-    function buildCandidatePaths(fileOrCandidates) {
-      const names = Array.isArray(fileOrCandidates) ? fileOrCandidates : [fileOrCandidates];
-      const paths = [];
-      for (const folder of FOLDER_MEDIA_CONFIG.baseFolders) {
-        for (const raw of names) {
-          const clean = String(raw).replace(/^\/+/, '');
-          const cleanFolder = folder.replace(/^\/+|\/+$/g, '');
-          const rel = cleanFolder ? `./${cleanFolder}/${clean}` : `./${clean}`;
-          const encoded = encodeURI(rel);
-          if (!paths.includes(encoded)) paths.push(encoded);
-        }
-      }
-      return paths;
-    }
-    function applyImageWithFallback(imgEl, candidates, fallbackSrc = '') {
-      if (!imgEl) return;
-      const queue = buildCandidatePaths(candidates);
-      if (fallbackSrc) queue.push(fallbackSrc);
-      let idx = 0;
-      const tryNext = () => {
-        if (idx >= queue.length) return;
-        const nextSrc = queue[idx++];
-        imgEl.onerror = tryNext;
-        imgEl.src = nextSrc;
-      };
-      tryNext();
-    }
     function hideAllPages() {
       ['store-view', 'sweatshirts-page', 'logo-editions-page', 'details-page', 'bag-page'].forEach(id => {
         document.getElementById(id)?.classList.add('hidden');
@@ -577,13 +566,6 @@
       document.getElementById('bag-page').classList.remove('hidden');
       document.getElementById('bag-page-body').innerHTML = `<div class="bg-sand-100 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl text-center py-14 px-6 space-y-3"><div class="text-base font-extrabold">${t().empty_title}</div><p class="text-xs text-charcoal-500 dark:text-sand-300">${t().empty_sub}</p></div>`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function syncShowcaseMedia() {
-      applyImageWithFallback(document.getElementById('cover-1-white-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback);
-      applyImageWithFallback(document.getElementById('cover-2-black-img'), SHOWCASE_MEDIA.cover2Black.candidates, SHOWCASE_MEDIA.cover2Black.fallback);
-      applyImageWithFallback(document.getElementById('page-sweatshirt-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback);
-      applyImageWithFallback(document.getElementById('white-sweatshirt-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback);
-      applyImageWithFallback(document.getElementById('black-sweatshirt-img'), SHOWCASE_MEDIA.cover2Black.candidates, SHOWCASE_MEDIA.cover2Black.fallback);
     }
     function toggleSmoothCard(ddId, chevId) { document.getElementById(ddId).classList.toggle('is-open'); document.getElementById(chevId).classList.toggle('is-open'); }
     function toggleLangMenu() { document.getElementById('lang-menu').classList.toggle('hidden'); }
@@ -671,7 +653,6 @@
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k]) el.textContent = dict[k]; });
       document.getElementById('theme-label').textContent = document.documentElement.classList.contains('dark') ? dict.theme_light : dict.theme_dark;
-      syncShowcaseMedia();
       renderLangMenu(); syncFitOptions(); syncAuthUI();
     }
     document.getElementById('theme-toggle-btn').addEventListener('click', () => {
