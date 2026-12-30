@@ -122,16 +122,17 @@
       <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.28em] text-charcoal-500 dark:text-sand-300 uppercase" dir="ltr">ADAPT. MOVE. COMMAND.</span>
     </section>
 
-    <!-- Stacked Covers Showcase: Cover 1 (barsh-white-1.jpg) on Top, Cover 2 (barsh-black-1.jpg) Below -->
+    <!-- Stacked Covers Showcase: Cover 1 (barsh-white-1) on Top, Cover 2 (barsh-black-1) Below -->
     <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-      <!-- Cover 1 (Top): barsh-white-1.jpg -->
+      <!-- Cover 1 (Top): barsh-white-1 -->
       <button type="button" onclick="openSweatshirtsPage()" aria-label="barsh-white-1" class="showcase-card w-full relative overflow-hidden rounded-3xl border border-charcoal-700 bg-charcoal-900 text-white min-h-[400px] sm:min-h-[480px] flex flex-col justify-between p-6 sm:p-8 text-start press-anim cursor-pointer shadow-sm">
         <div class="flex items-center justify-between text-white" dir="ltr">
           <span class="text-[11px] font-extrabold uppercase tracking-widest bg-white/15 border border-white/25 text-white px-3 py-1 rounded-full">COVER 1 · BARSH-WHITE-1</span>
           <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-6 w-auto object-contain cover-icon-white" />
         </div>
-        <div class="flex-1 flex items-center justify-center py-6">
+        <div class="flex-1 flex flex-col items-center justify-center py-6 gap-2">
           <img id="cover-1-white-img" alt="barsh-white-1" class="showcase-piece-img max-h-[330px] sm:max-h-[380px]" />
+          <span id="cover-1-white-status" class="text-[11px] font-mono text-amber-300 break-all" dir="ltr"></span>
         </div>
         <div class="flex items-end justify-between gap-3 pt-4 border-t border-white/15 text-white">
           <div>
@@ -142,14 +143,15 @@
         </div>
       </button>
 
-      <!-- Cover 2 (Bottom): barsh-black-1.jpg -->
+      <!-- Cover 2 (Bottom): barsh-black-1 -->
       <button type="button" onclick="openLogoEditionsPage()" aria-label="barsh-black-1" class="showcase-card w-full relative overflow-hidden rounded-3xl border border-charcoal-700 bg-black text-white min-h-[400px] sm:min-h-[480px] flex flex-col justify-between p-6 sm:p-8 text-start press-anim cursor-pointer shadow-sm">
         <div class="flex items-center justify-between text-white" dir="ltr">
           <span class="text-[11px] font-extrabold uppercase tracking-widest bg-white/15 border border-white/25 text-white px-3 py-1 rounded-full">COVER 2 · BARSH-BLACK-1</span>
           <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-6 w-auto object-contain cover-icon-white" />
         </div>
-        <div class="flex-1 flex items-center justify-center py-6">
+        <div class="flex-1 flex flex-col items-center justify-center py-6 gap-2">
           <img id="cover-2-black-img" alt="barsh-black-1" class="showcase-piece-img max-h-[330px] sm:max-h-[380px]" />
+          <span id="cover-2-black-status" class="text-[11px] font-mono text-amber-300 break-all" dir="ltr"></span>
         </div>
         <div class="flex items-end justify-between gap-3 pt-4 border-t border-white/15 text-white">
           <div>
@@ -255,8 +257,9 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="bg-charcoal-900 text-white border border-charcoal-700 rounded-3xl overflow-hidden shadow-sm">
-        <div class="aspect-[4/3] bg-charcoal-900 p-6 flex items-center justify-center overflow-hidden">
+        <div class="aspect-[4/3] bg-charcoal-900 p-6 flex flex-col items-center justify-center overflow-hidden gap-2">
           <img id="page-sweatshirt-img" alt="barsh-white-1" class="w-full h-full object-contain" />
+          <span id="page-sweatshirt-status" class="text-[11px] font-mono text-amber-300 break-all" dir="ltr"></span>
         </div>
         <div class="p-5 space-y-2 border-t border-white/15">
           <h2 data-i18n="cover_1_title" class="text-lg font-extrabold text-white" dir="ltr">barsh-white-1</h2>
@@ -302,8 +305,9 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="bg-black text-white border border-charcoal-700 rounded-3xl overflow-hidden shadow-sm">
-        <div class="aspect-[4/3] bg-black p-6 flex items-center justify-center overflow-hidden">
+        <div class="aspect-[4/3] bg-black p-6 flex flex-col items-center justify-center overflow-hidden gap-2">
           <img id="black-sweatshirt-img" alt="barsh-black-1" class="w-full h-full object-contain" />
+          <span id="black-sweatshirt-status" class="text-[11px] font-mono text-amber-300 break-all" dir="ltr"></span>
         </div>
         <div class="p-5 space-y-2 border-t border-white/15">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-white/80">BARSH-BLACK-1</span>
@@ -313,8 +317,9 @@
       </div>
 
       <div class="bg-charcoal-900 text-white border border-charcoal-700 rounded-3xl overflow-hidden shadow-sm">
-        <div class="aspect-[4/3] bg-charcoal-900 p-6 flex items-center justify-center overflow-hidden">
+        <div class="aspect-[4/3] bg-charcoal-900 p-6 flex flex-col items-center justify-center overflow-hidden gap-2">
           <img id="white-sweatshirt-img" alt="barsh-white-1" class="w-full h-full object-contain" />
+          <span id="white-sweatshirt-status" class="text-[11px] font-mono text-amber-300 break-all" dir="ltr"></span>
         </div>
         <div class="p-5 space-y-2 border-t border-white/15">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-white/80">BARSH-WHITE-1</span>
@@ -468,7 +473,7 @@
       instagram: 'https://www.instagram.com/barsh.eg/'
     };
     const FOLDER_MEDIA_CONFIG = {
-      baseFolders: ['images'],
+      baseFolders: ['images', 'Images', 'assets', ''],
       files: [
         'barsh-white-1.jpg',
         'barsh-black-1.jpg'
@@ -476,12 +481,12 @@
     };
     const SHOWCASE_MEDIA = {
       cover1White: {
-        candidates: ['barsh-white-1.jpg', 'barsh-white-1.png', 'barsh-white-1.webp'],
-        fallback: 'https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png'
+        candidates: ['barsh-white-1.jpg', 'barsh-white-1.png', 'barsh-white-1.jpeg', 'barsh-white-1.webp'],
+        fallback: ''
       },
       cover2Black: {
-        candidates: ['barsh-black-1.jpg', 'barsh-black-1.png', 'barsh-black-1.webp'],
-        fallback: 'https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png'
+        candidates: ['barsh-black-1.jpg', 'barsh-black-1.png', 'barsh-black-1.jpeg', 'barsh-black-1.webp'],
+        fallback: ''
       }
     };
     const OWNER_ACCOUNT = { email: 'ownerzidane@brash.eg', pin: 'Zidan#1' };
@@ -600,14 +605,20 @@
       }
       return paths;
     }
-    function applyImageWithFallback(imgEl, candidates, fallbackSrc = '') {
+    function applyImageWithFallback(imgEl, candidates, fallbackSrc = '', statusEl = null) {
       if (!imgEl) return;
       const queue = buildCandidatePaths(candidates);
       if (fallbackSrc) queue.push(fallbackSrc);
       let idx = 0;
       const tryNext = () => {
-        if (idx >= queue.length) return;
+        if (idx >= queue.length) {
+          if (statusEl) statusEl.textContent = `NOT FOUND: ${queue.join(' | ')}`;
+          return;
+        }
         const nextSrc = queue[idx++];
+        imgEl.onload = () => {
+          if (statusEl) statusEl.textContent = `LOADED: ${nextSrc}`;
+        };
         imgEl.onerror = tryNext;
         imgEl.src = nextSrc;
       };
@@ -624,12 +635,16 @@
           <div class="aspect-square bg-charcoal-950 p-4 flex items-center justify-center">
             <img id="folder-img-${i}" alt="${fileName}" class="w-full h-full object-contain" />
           </div>
-          <div class="px-3 py-2 text-[11px] font-bold truncate border-t border-white/15 text-white" dir="ltr">${fileName}</div>
+          <div class="px-3 py-2 text-[11px] font-bold truncate border-t border-white/15 text-white space-y-1" dir="ltr">
+            <div>${fileName}</div>
+            <div id="folder-status-${i}" class="text-[10px] font-mono text-amber-300 break-all"></div>
+          </div>
         </div>
       `).join('');
       files.forEach((fileName, i) => {
         const img = document.getElementById(`folder-img-${i}`);
-        applyImageWithFallback(img, [fileName], 'https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png');
+        const status = document.getElementById(`folder-status-${i}`);
+        applyImageWithFallback(img, [fileName], '', status);
       });
     }
     function hideAllPages() {
@@ -664,11 +679,11 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function syncShowcaseMedia() {
-      applyImageWithFallback(document.getElementById('cover-1-white-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback);
-      applyImageWithFallback(document.getElementById('cover-2-black-img'), SHOWCASE_MEDIA.cover2Black.candidates, SHOWCASE_MEDIA.cover2Black.fallback);
-      applyImageWithFallback(document.getElementById('page-sweatshirt-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback);
-      applyImageWithFallback(document.getElementById('white-sweatshirt-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback);
-      applyImageWithFallback(document.getElementById('black-sweatshirt-img'), SHOWCASE_MEDIA.cover2Black.candidates, SHOWCASE_MEDIA.cover2Black.fallback);
+      applyImageWithFallback(document.getElementById('cover-1-white-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback, document.getElementById('cover-1-white-status'));
+      applyImageWithFallback(document.getElementById('cover-2-black-img'), SHOWCASE_MEDIA.cover2Black.candidates, SHOWCASE_MEDIA.cover2Black.fallback, document.getElementById('cover-2-black-status'));
+      applyImageWithFallback(document.getElementById('page-sweatshirt-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback, document.getElementById('page-sweatshirt-status'));
+      applyImageWithFallback(document.getElementById('white-sweatshirt-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback, document.getElementById('white-sweatshirt-status'));
+      applyImageWithFallback(document.getElementById('black-sweatshirt-img'), SHOWCASE_MEDIA.cover2Black.candidates, SHOWCASE_MEDIA.cover2Black.fallback, document.getElementById('black-sweatshirt-status'));
       renderFolderGallery();
     }
     function toggleSmoothCard(ddId, chevId) {
