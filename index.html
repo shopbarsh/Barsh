@@ -43,8 +43,6 @@
       --barsh-glow-light: radial-gradient(circle at 50% 18%, rgba(196, 175, 146, 0.3), transparent 62%);
       --barsh-glow-dark: radial-gradient(circle at 50% 15%, rgba(196, 175, 146, 0.16), transparent 65%);
       --barsh-ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --cube-size: clamp(150px, 24vw, 220px);
-      --cube-half: calc(var(--cube-size) / 2);
     }
     html, body { max-width: 100%; overflow-x: hidden; }
     body { font-family: 'Inter', 'Cairo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-size: clamp(14px, 1vw, 16px); }
@@ -52,37 +50,16 @@
     .atelier-canvas { background-image: var(--barsh-glow-light); }
     html.dark .atelier-canvas { background-image: var(--barsh-glow-dark); }
 
-    /* Static Palestine-colored letters next to logo */
-    .header-free-palestine {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.08em;
-      font-size: clamp(0.76rem, 1.5vw, 1.05rem);
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      line-height: 1;
-      user-select: none;
-      white-space: nowrap;
-    }
-    .fp-black { color: #111111; -webkit-text-stroke: 0.4px rgba(255, 255, 255, 0.45); }
-    .fp-red { color: #EE2A35; -webkit-text-stroke: 0.35px rgba(20, 20, 19, 0.25); }
-    .fp-green { color: #009736; -webkit-text-stroke: 0.35px rgba(20, 20, 19, 0.22); }
-    .fp-white { color: #FFFFFF; -webkit-text-stroke: 0.9px #141413; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
-    html.dark .fp-black { color: #1A1A18; -webkit-text-stroke: 0.9px rgba(250, 248, 245, 0.65); }
-    html.dark .fp-red { color: #FF3B47; -webkit-text-stroke: 0.3px rgba(0, 0, 0, 0.4); }
-    html.dark .fp-green { color: #22C55E; -webkit-text-stroke: 0.3px rgba(0, 0, 0, 0.4); }
-    html.dark .fp-white { color: #FAF8F5; -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.55); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65); }
-
     /* Seamless Full-Bleed Center Stage (same background as page) */
     .stage-box {
-      min-height: 92vh;
+      min-height: 78vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
       padding-top: clamp(3rem, 8vh, 6rem);
       padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
-      gap: clamp(3.2rem, 7.5vh, 6rem);
+      gap: clamp(2.5rem, 6vh, 4.5rem);
     }
 
     /* Egypt flag wave across B-A-R-S-H back and forth */
@@ -90,7 +67,7 @@
       display: inline-flex;
       align-items: center;
       gap: clamp(0.45rem, 2vw, 1.4rem);
-      font-size: clamp(3.2rem, 10vw, 7.8rem);
+      font-size: clamp(3.4rem, 10.5vw, 8.2rem);
       font-weight: 800;
       line-height: 1;
       letter-spacing: 0.04em;
@@ -123,52 +100,6 @@
       66% { color: #4B4943; text-shadow: 0 0 16px rgba(0, 0, 0, 0.5); transform: translateY(0); }
     }
 
-    /* Continuous 3D Cube using the two uploaded logos */
-    .logo-cube-scene {
-      width: var(--cube-size);
-      height: var(--cube-size);
-      perspective: 1100px;
-      user-select: none;
-    }
-    .logo-cube {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-style: preserve-3d;
-      animation: barshCubeSpin 11s linear infinite;
-    }
-    @keyframes barshCubeSpin {
-      0% { transform: rotateX(-18deg) rotateY(0deg); }
-      50% { transform: rotateX(18deg) rotateY(180deg); }
-      100% { transform: rotateX(-18deg) rotateY(360deg); }
-    }
-    .logo-cube-face {
-      position: absolute;
-      inset: 0;
-      border-radius: 1.5rem;
-      border: 1px solid rgba(20, 20, 19, 0.16);
-      background: rgba(244, 240, 232, 0.78);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.1rem;
-      backface-visibility: visible;
-    }
-    html.dark .logo-cube-face {
-      border-color: rgba(250, 248, 245, 0.16);
-      background: rgba(20, 20, 19, 0.78);
-    }
-    .logo-cube-face img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .face-front  { transform: translateZ(var(--cube-half)); }
-    .face-back   { transform: rotateY(180deg) translateZ(var(--cube-half)); }
-    .face-right  { transform: rotateY(90deg) translateZ(var(--cube-half)); }
-    .face-left   { transform: rotateY(-90deg) translateZ(var(--cube-half)); }
-    .face-top    { transform: rotateX(90deg) translateZ(var(--cube-half)); }
-    .face-bottom { transform: rotateX(-90deg) translateZ(var(--cube-half)); }
-    .emblem-barsh { filter: none; }
-    html.dark .emblem-barsh { filter: invert(1) contrast(1.1); }
-
     /* Compact Pyramid Slogan with 3D Directional Palestine Flags */
     .pyramid-wrap {
       position: relative;
@@ -177,7 +108,7 @@
       align-items: center;
       gap: 0.12rem;
       padding: 0.25rem clamp(2.5rem, 6.5vw, 4.4rem);
-      margin-top: 1.4rem;
+      margin-top: 0.6rem;
       user-select: none;
     }
     .pyramid-row {
@@ -358,13 +289,8 @@
   <!-- Header -->
   <header class="sticky top-0 z-40 bg-sand-50/90 dark:bg-charcoal-950/90 backdrop-blur-md border-b border-sand-200/90 dark:border-charcoal-800/90 transition-colors w-full">
     <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-3">
-      <button type="button" onclick="showStoreView()" aria-label="BARSH Free Palestine" class="inline-flex items-center gap-2.5 sm:gap-3.5 min-w-0 shrink press-anim cursor-pointer text-start">
+      <button type="button" onclick="showStoreView()" aria-label="BARSH" class="inline-flex items-center gap-2 min-w-0 shrink press-anim cursor-pointer text-start">
         <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-7 sm:h-10 w-auto object-contain block dark:invert dark:opacity-95 shrink-0" />
-        <span class="header-free-palestine" dir="ltr" aria-label="Free Palestine">
-          <span class="fp-black">F</span><span class="fp-red">r</span><span class="fp-green">e</span><span class="fp-white">e</span>
-          <span class="mx-0.5"></span>
-          <span class="fp-black">P</span><span class="fp-red">a</span><span class="fp-green">l</span><span class="fp-white">e</span><span class="fp-black">s</span><span class="fp-red">t</span><span class="fp-green">i</span><span class="fp-white">n</span><span class="fp-red">e</span>
-        </span>
       </button>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-charcoal-700 dark:text-sand-200">
@@ -406,7 +332,7 @@
   <!-- Main Storefront View -->
   <main id="store-view" class="w-full flex-1">
 
-    <!-- Center BARSH (Egypt flag wave) + Spinning 3D Cube + Compact Pyramid Slogan with 3D Directional Palestine Flags -->
+    <!-- Center BARSH (Egypt flag wave) + Compact Pyramid Slogan with 3D Directional Palestine Flags -->
     <section class="stage-box w-full px-4">
       <div class="barsh-wordmark" dir="ltr" aria-label="BARSH">
         <span class="barsh-letter">B</span>
@@ -414,29 +340,6 @@
         <span class="barsh-letter">R</span>
         <span class="barsh-letter">S</span>
         <span class="barsh-letter">H</span>
-      </div>
-
-      <div class="logo-cube-scene" aria-label="BARSH Emblem Cube">
-        <div class="logo-cube">
-          <div class="logo-cube-face face-front">
-            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="emblem-barsh" />
-          </div>
-          <div class="logo-cube-face face-back">
-            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="emblem-barsh" />
-          </div>
-          <div class="logo-cube-face face-right">
-            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="emblem-barsh" />
-          </div>
-          <div class="logo-cube-face face-left">
-            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="emblem-barsh" />
-          </div>
-          <div class="logo-cube-face face-top">
-            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="emblem-barsh" />
-          </div>
-          <div class="logo-cube-face face-bottom">
-            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="emblem-barsh" />
-          </div>
-        </div>
       </div>
 
       <div class="pyramid-wrap" dir="ltr" aria-label="MOVE ADAPT COMMAND">
