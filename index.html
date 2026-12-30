@@ -135,7 +135,7 @@
             <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-6 w-auto object-contain" />
           </div>
           <div class="flex-1 flex items-center justify-center py-6">
-            <img id="showcase-left-img" src="./assets/over-black-1.jpg" alt="BARSH Black Sweatshirt" class="showcase-piece-img max-h-[360px] sm:max-h-[440px]" />
+            <img id="showcase-left-img" src="./Brahs World/assets/over-black-1.jpg" alt="BARSH Black Sweatshirt" class="showcase-piece-img max-h-[360px] sm:max-h-[440px]" />
           </div>
           <div class="flex items-end justify-between gap-3 pt-4 border-t border-sand-200 text-charcoal-900" dir="rtl">
             <div>
@@ -153,7 +153,7 @@
             <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-6 w-auto object-contain invert opacity-95" />
           </div>
           <div class="flex-1 flex items-center justify-center py-6">
-            <img id="showcase-right-img" src="./assets/barsh-white-hoodie.jpg" alt="BARSH White Sweatshirt" class="showcase-piece-img max-h-[360px] sm:max-h-[440px]" />
+            <img id="showcase-right-img" src="./Brahs World/assets/barsh-white-hoodie.jpg" alt="BARSH White Sweatshirt" class="showcase-piece-img max-h-[360px] sm:max-h-[440px]" />
           </div>
           <div class="flex items-end justify-between gap-3 pt-4 border-t border-charcoal-800 text-white" dir="rtl">
             <div>
@@ -163,6 +163,20 @@
             <span class="w-10 h-10 rounded-2xl bg-white text-charcoal-900 flex items-center justify-center text-base font-extrabold shrink-0">↗</span>
           </div>
         </button>
+      </div>
+    </section>
+
+    <!-- Local Folder Photos Gallery -->
+    <section id="folder-gallery-section" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
+      <div class="bg-sand-100 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-sand-600 dark:text-sand-400">FOLDER MEDIA</span>
+            <h2 data-i18n="folder_gallery_title" class="text-lg sm:text-2xl font-extrabold">صور الفولدر</h2>
+          </div>
+          <span id="folder-gallery-count" class="text-xs font-bold px-3 py-1 rounded-full bg-sand-200 dark:bg-charcoal-800">0</span>
+        </div>
+        <div id="folder-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
@@ -271,7 +285,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="bg-white text-charcoal-900 border border-sand-300 rounded-3xl overflow-hidden shadow-sm">
         <div class="aspect-[4/3] bg-white p-6 flex items-center justify-center overflow-hidden">
-          <img id="page-sweatshirt-img" src="./assets/over-black-1.jpg" alt="BARSH Black Sweatshirt" class="w-full h-full object-contain" />
+          <img id="page-sweatshirt-img" src="./Brahs World/assets/over-black-1.jpg" alt="BARSH Black Sweatshirt" class="w-full h-full object-contain" />
         </div>
         <div class="p-5 space-y-2 border-t border-sand-200">
           <h2 data-i18n="zip_sweatshirt_title" class="text-lg font-extrabold">سويتش شيرت أسود · لوجو أبيض</h2>
@@ -318,7 +332,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="bg-black text-white border border-charcoal-700 rounded-3xl overflow-hidden shadow-sm">
         <div class="aspect-[4/3] bg-black p-6 flex items-center justify-center overflow-hidden">
-          <img id="white-sweatshirt-img" src="./assets/barsh-white-hoodie.jpg" alt="BARSH White Sweatshirt" class="w-full h-full object-contain" />
+          <img id="white-sweatshirt-img" src="./Brahs World/assets/barsh-white-hoodie.jpg" alt="BARSH White Sweatshirt" class="w-full h-full object-contain" />
         </div>
         <div class="p-5 space-y-2 border-t border-charcoal-800">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-sand-300">WHITE / BLACK LOGO</span>
@@ -329,7 +343,7 @@
 
       <div class="bg-white text-charcoal-900 border border-sand-300 rounded-3xl overflow-hidden shadow-sm">
         <div class="aspect-[4/3] bg-white p-6 flex items-center justify-center overflow-hidden">
-          <img id="black-sweatshirt-img" src="./assets/over-black-1.jpg" alt="BARSH Black Sweatshirt" class="w-full h-full object-contain" />
+          <img id="black-sweatshirt-img" src="./Brahs World/assets/over-black-1.jpg" alt="BARSH Black Sweatshirt" class="w-full h-full object-contain" />
         </div>
         <div class="p-5 space-y-2 border-t border-sand-200">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-charcoal-500">BLACK / WHITE LOGO</span>
@@ -482,9 +496,16 @@
       whatsapp: 'https://wa.me/201095516068',
       instagram: 'https://www.instagram.com/barsh.eg/'
     };
+    const FOLDER_MEDIA_CONFIG = {
+      baseFolders: ['Brahs World/assets', 'Brahs World/images', 'Brahs World', 'assets', 'images', ''],
+      files: [
+        'over-black-1.jpg',
+        'barsh-white-hoodie.jpg'
+      ]
+    };
     const SHOWCASE_MEDIA = {
-      blackOnWhite: './assets/over-black-1.jpg',
-      whiteOnBlack: './assets/barsh-white-hoodie.jpg'
+      blackOnWhite: { candidates: ['over-black-1.jpg', 'over-black-1.png', 'over-black-1.webp'], fallback: 'https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png' },
+      whiteOnBlack: { candidates: ['barsh-white-hoodie.jpg', 'barsh-white-hoodie.png', 'barsh-white-hoodie.webp'], fallback: 'https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png' }
     };
     const OWNER_ACCOUNT = { email: 'ownerzidane@brash.eg', pin: 'Zidan#1' };
     const SUPABASE_URL = 'https://xcctlvzabexbzvwgzicb.supabase.co';
@@ -512,6 +533,7 @@
       ar: {
         atelier: 'أتيليه القاهرة', nav_sweatshirts: 'السويتش شيرتات', nav_logo_editions: 'إصدار اللوجو', nav_details: 'التفاصيل', nav_policy: 'الشروط والأحكام', nav_contact: 'تواصل معنا',
         card_left_tag: 'خط السويتش شيرت', card_left_title: 'سويتش شيرت أسود · لوجو أبيض', card_right_tag: 'إصدار خاص', card_right_title: 'سويتش شيرت أبيض · لوجو أسود',
+        folder_gallery_title: 'صور الفولدر',
         sweatshirts_page_title: 'سويتش شيرتات وسحابات', sweatshirts_page_sub: 'صفحة مخصصة لقطع السويتش شيرت والزونتات — جاهزة لإضافة الدروب عند فتح البيع.',
         zip_sweatshirt_title: 'سويتش شيرت أسود · لوجو أبيض', drop_status_title: 'تجهيز صفحة السويتش شيرتات',
         drop_status_desc: 'الصفحة مفصولة بالكامل عن الكارت اليمين. أول ما تجهز صور المقاسات والأسعار، نقدر نضيف أزرار الإضافة للحقيبة هنا مباشرة.',
@@ -540,6 +562,7 @@
       en: {
         atelier: 'Cairo Atelier', nav_sweatshirts: 'Sweatshirts', nav_logo_editions: 'Logo Editions', nav_details: 'Details', nav_policy: 'Terms & Policy', nav_contact: 'Contact Us',
         card_left_tag: 'Sweatshirt Line', card_left_title: 'Black Sweatshirt · White Logo', card_right_tag: 'Signature Drop', card_right_title: 'White Sweatshirt · Black Logo',
+        folder_gallery_title: 'Folder Photos',
         sweatshirts_page_title: 'Sweatshirts & Zip-Ups', sweatshirts_page_sub: 'Dedicated page for sweatshirts and zip pieces — ready for drop products.',
         zip_sweatshirt_title: 'Black Sweatshirt · White Logo', drop_status_title: 'Sweatshirts Page Ready',
         drop_status_desc: 'Separated from the right showcase card. Ready for sizing and add-to-bag controls.',
@@ -575,6 +598,57 @@
     let showLastOrdersRegistry = true;
 
     function t() { return I18N[currentLang] || I18N.ar; }
+    function buildCandidatePaths(fileOrCandidates) {
+      const names = Array.isArray(fileOrCandidates) ? fileOrCandidates : [fileOrCandidates];
+      const paths = [];
+      for (const folder of FOLDER_MEDIA_CONFIG.baseFolders) {
+        for (const name of names) {
+          const cleanFolder = folder.replace(/^\/+|\/+$/g, '');
+          const cleanName = String(name).replace(/^\/+/, '');
+          const rel = cleanFolder ? `./${cleanFolder}/${cleanName}` : `./${cleanName}`;
+          const encoded = encodeURI(rel);
+          if (!paths.includes(encoded)) paths.push(encoded);
+        }
+      }
+      return paths;
+    }
+    function applyImageWithFallback(imgEl, candidates, fallbackSrc = '') {
+      if (!imgEl) return;
+      const queue = buildCandidatePaths(candidates);
+      if (fallbackSrc) queue.push(fallbackSrc);
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= queue.length) return;
+        const nextSrc = queue[idx++];
+        imgEl.onerror = tryNext;
+        imgEl.src = nextSrc;
+      };
+      tryNext();
+    }
+    function renderFolderGallery() {
+      const grid = document.getElementById('folder-gallery-grid');
+      const countEl = document.getElementById('folder-gallery-count');
+      if (!grid || !countEl) return;
+      const files = FOLDER_MEDIA_CONFIG.files || [];
+      countEl.textContent = String(files.length);
+      grid.innerHTML = files.map((fileName, i) => `
+        <div class="bg-sand-50 dark:bg-charcoal-950 border border-sand-200 dark:border-charcoal-800 rounded-2xl overflow-hidden flex flex-col">
+          <div class="aspect-square bg-white dark:bg-charcoal-900 p-3 flex items-center justify-center">
+            <img id="folder-img-${i}" alt="${fileName}" class="w-full h-full object-contain" />
+          </div>
+          <div class="px-3 py-2 text-[11px] font-bold truncate border-t border-sand-200 dark:border-charcoal-800" dir="ltr">${fileName}</div>
+        </div>
+      `).join('');
+      files.forEach((fileName, i) => {
+        const img = document.getElementById(`folder-img-${i}`);
+        applyImageWithFallback(img, [fileName], '');
+        if (img) {
+          img.addEventListener('error', () => {
+            if (!img.dataset.exhausted) img.dataset.exhausted = '1';
+          });
+        }
+      });
+    }
     function hideAllPages() {
       ['store-view', 'sweatshirts-page', 'logo-editions-page', 'details-page', 'bag-page'].forEach(id => {
         document.getElementById(id)?.classList.add('hidden');
@@ -607,11 +681,12 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function syncShowcaseMedia() {
-      document.getElementById('showcase-left-img').src = SHOWCASE_MEDIA.blackOnWhite;
-      document.getElementById('showcase-right-img').src = SHOWCASE_MEDIA.whiteOnBlack;
-      document.getElementById('page-sweatshirt-img').src = SHOWCASE_MEDIA.blackOnWhite;
-      document.getElementById('white-sweatshirt-img').src = SHOWCASE_MEDIA.whiteOnBlack;
-      document.getElementById('black-sweatshirt-img').src = SHOWCASE_MEDIA.blackOnWhite;
+      applyImageWithFallback(document.getElementById('showcase-left-img'), SHOWCASE_MEDIA.blackOnWhite.candidates, SHOWCASE_MEDIA.blackOnWhite.fallback);
+      applyImageWithFallback(document.getElementById('showcase-right-img'), SHOWCASE_MEDIA.whiteOnBlack.candidates, SHOWCASE_MEDIA.whiteOnBlack.fallback);
+      applyImageWithFallback(document.getElementById('page-sweatshirt-img'), SHOWCASE_MEDIA.blackOnWhite.candidates, SHOWCASE_MEDIA.blackOnWhite.fallback);
+      applyImageWithFallback(document.getElementById('white-sweatshirt-img'), SHOWCASE_MEDIA.whiteOnBlack.candidates, SHOWCASE_MEDIA.whiteOnBlack.fallback);
+      applyImageWithFallback(document.getElementById('black-sweatshirt-img'), SHOWCASE_MEDIA.blackOnWhite.candidates, SHOWCASE_MEDIA.blackOnWhite.fallback);
+      renderFolderGallery();
     }
     function toggleSmoothCard(ddId, chevId) {
       document.getElementById(ddId).classList.toggle('is-open');
