@@ -87,8 +87,6 @@
   <!-- Header -->
   <header class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur-md border-b border-sand-200/90 w-full">
     <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-
-      <!-- Right in RTL: 3-lines Menu + Account + Language -->
       <div class="flex items-center gap-1 sm:gap-2 justify-start min-w-0">
         <button type="button" onclick="openDrawer()" aria-label="Menu" class="h-9 sm:h-10 w-9 sm:w-10 inline-flex items-center justify-center bg-sand-100 hover:bg-sand-200 text-charcoal-900 border border-sand-300 rounded-2xl press-anim cursor-pointer shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -111,14 +109,12 @@
         </div>
       </div>
 
-      <!-- Center BARSH Logo -->
       <div class="flex items-center justify-center">
         <button type="button" onclick="showStoreView(true, true)" aria-label="BARSH" class="inline-flex items-center justify-center press-anim cursor-pointer px-2">
           <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-7 sm:h-10 w-auto object-contain block" />
         </button>
       </div>
 
-      <!-- Left in RTL: Favorites Heart + Bag -->
       <div class="flex items-center justify-end gap-1.5 sm:gap-2">
         <button id="open-fav-btn" type="button" onclick="openFavoritesPage(true, true)" aria-label="Favorites" class="h-9 sm:h-10 relative inline-flex items-center justify-center gap-1.5 bg-sand-100 hover:bg-sand-200 text-charcoal-900 border border-sand-300 px-2.5 sm:px-3.5 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer shrink-0">
           <svg class="w-4 h-4 text-rose-600 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
@@ -134,7 +130,7 @@
     </div>
   </header>
 
-  <!-- Right Slide Drawer (3 lines menu) -->
+  <!-- Right Slide Drawer -->
   <div id="menu-drawer" class="fixed inset-0 z-50 hidden">
     <div onclick="closeDrawer()" class="fixed inset-0 bg-charcoal-950/50 backdrop-blur-xs"></div>
     <aside class="relative z-10 w-72 max-w-[85vw] h-full bg-sand-50 border-e border-sand-300 p-6 flex flex-col justify-between overflow-y-auto">
@@ -469,7 +465,7 @@
     const SUPABASE_CONFIG = {
       url: 'https://agemefhargkskevmxdub.supabase.co',
       anonKey: 'sb_publishable_CtoTXtVG3r0HSv5yD-uH-w_4XnO4frE',
-      otpFunction: '' // اختياري: رابط Edge Function لو عايز إرسال OTP مخصص من السيرفر
+      otpFunction: ''
     };
     const supabaseClient = (window.supabase && SUPABASE_CONFIG.url.startsWith('https://') && SUPABASE_CONFIG.anonKey)
       ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
@@ -534,6 +530,7 @@
         search_order: 'بحث', login_required_msg: 'لازم تسجل دخول بحسابك الأول عشان تكمل الطلب أو تشوف طلباتك.',
         processing_order: 'جاري تسجيل الطلب في قاعدة البيانات...',
         create_account: 'إنشاء حساب', forgot_password: 'هل نسيت كلمة المرور؟', get_code: 'احصل على كود',
+        verify_email_msg: 'برجاء التحقق من بريدك الإلكتروني',
         my_account: 'حسابي', security_privacy: 'الأمان والخصوصية'
       },
       en: {
@@ -566,6 +563,7 @@
         search_order: 'Search', login_required_msg: 'You must sign in to your account to place orders or access My Orders.',
         processing_order: 'Saving order to database...',
         create_account: 'Create Account', forgot_password: 'Forgot Password?', get_code: 'Get Code',
+        verify_email_msg: 'Please verify your email',
         my_account: 'My Account', security_privacy: 'Security & Privacy'
       },
       fr: {
@@ -598,6 +596,7 @@
         search_order: 'Rechercher', login_required_msg: 'Connectez-vous à votre compte pour commander ou voir vos commandes.',
         processing_order: 'Enregistrement de la commande...',
         create_account: 'Créer un compte', forgot_password: 'Mot de passe oublié ?', get_code: 'Obtenir un code',
+        verify_email_msg: 'Veuillez vérifier votre e-mail',
         my_account: 'Mon compte', security_privacy: 'Sécurité et confidentialité'
       }
     };
@@ -616,6 +615,8 @@
     let sentOtpCode = null;
     let sentOtpEmail = '';
     let authTab = 'login';
+    let otpCooldownRemaining = 0;
+    let otpCooldownTimer = null;
 
     function t() { return I18N[currentLang] || I18N.ar; }
     function productName(p) { return (p.name && (p.name[currentLang] || p.name.ar)) || p.id; }
@@ -1207,7 +1208,43 @@
     function openContactModal() { const m = document.getElementById('contact-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeContactModal() { const m = document.getElementById('contact-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
+    function syncOtpCooldownUI() {
+      const btn = document.getElementById('otp-send-btn');
+      const timerEl = document.getElementById('otp-timer-badge');
+      if (!btn || !timerEl) return;
+
+      if (otpCooldownRemaining > 0) {
+        btn.disabled = true;
+        btn.textContent = `${t().get_code} (${otpCooldownRemaining}s)`;
+        btn.className = 'px-2.5 py-2 rounded-xl bg-neutral-300 text-neutral-600 text-[11px] font-extrabold cursor-not-allowed shrink-0';
+        timerEl.textContent = `${otpCooldownRemaining}s`;
+        timerEl.classList.remove('hidden');
+      } else {
+        btn.disabled = false;
+        btn.textContent = t().get_code;
+        btn.className = 'px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold cursor-pointer shrink-0';
+        timerEl.classList.add('hidden');
+      }
+    }
+
+    function startOtpCooldown(seconds = 60) {
+      otpCooldownRemaining = seconds;
+      if (otpCooldownTimer) clearInterval(otpCooldownTimer);
+      syncOtpCooldownUI();
+      otpCooldownTimer = setInterval(() => {
+        otpCooldownRemaining -= 1;
+        if (otpCooldownRemaining <= 0) {
+          otpCooldownRemaining = 0;
+          clearInterval(otpCooldownTimer);
+          otpCooldownTimer = null;
+        }
+        syncOtpCooldownUI();
+      }, 1000);
+    }
+
     async function sendEmailOtp() {
+      if (otpCooldownRemaining > 0) return;
+
       const email = (document.getElementById('reg-email')?.value || '').trim().toLowerCase();
       const notice = document.getElementById('auth-notice');
       if (!email || !email.includes('@')) {
@@ -1215,6 +1252,8 @@
         notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
         return;
       }
+
+      startOtpCooldown(60);
 
       if (SUPABASE_CONFIG.otpFunction) {
         try {
@@ -1226,7 +1265,7 @@
           if (res.ok) {
             sentOtpEmail = email;
             sentOtpCode = '__SERVER_VERIFIED__';
-            notice.textContent = `تم إرسال الكود إلى ${email} عبر السيرفر.`;
+            notice.textContent = t().verify_email_msg;
             notice.className = 'text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl p-3 font-bold';
             return;
           }
@@ -1238,19 +1277,19 @@
         if (!error) {
           sentOtpEmail = email;
           sentOtpCode = '__SUPABASE_OTP__';
-          notice.textContent = `تم إرسال كود/رابط التحقق إلى ${email} عبر Supabase (راجع Inbox وSpam).`;
+          notice.textContent = t().verify_email_msg;
           notice.className = 'text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl p-3 font-bold';
           return;
         }
-        notice.textContent = `تعذر إرسال الكود عبر Supabase: ${error.message}`;
+        notice.textContent = `تعذر إرسال الكود: ${error.message}`;
         notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
         return;
       }
 
       sentOtpCode = String(Math.floor(100000 + Math.random() * 900000));
       sentOtpEmail = email;
-      notice.textContent = `وضع معاينة محلي — الكود: ${sentOtpCode}`;
-      notice.className = 'text-xs bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-3 font-bold';
+      notice.textContent = t().verify_email_msg;
+      notice.className = 'text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl p-3 font-bold';
     }
 
     function openAuthModal(notice = '', tab = 'login') {
@@ -1306,7 +1345,7 @@
               <button type="button" onclick="openAuthModal('', 'login')" class="px-3 py-1.5 rounded-xl bg-sand-100 font-bold cursor-pointer">${dict.sign_in}</button>
               <button type="button" onclick="openAuthModal('', 'register')" class="px-3 py-1.5 rounded-xl bg-charcoal-900 text-sand-50 font-extrabold cursor-pointer">${dict.create_account}</button>
             </div>
-            <div id="auth-notice" class="${notice ? 'text-xs bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-3 font-bold' : 'hidden'}">${notice}</div>
+            <div id="auth-notice" class="${notice ? 'text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl p-3 font-bold' : 'hidden'}">${notice}</div>
             <form onsubmit="handleRegister(event)" class="space-y-2.5">
               <input id="reg-name" required type="text" placeholder="${dict.checkout_name}" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
               <div class="grid grid-cols-[115px_1fr] gap-2">
@@ -1317,9 +1356,10 @@
                 </select>
                 <input id="reg-phone" required type="tel" placeholder="1095516068" dir="ltr" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
               </div>
-              <div class="flex gap-2">
-                <input id="reg-email" required type="email" placeholder="Email" dir="ltr" class="flex-1 bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
-                <button type="button" onclick="sendEmailOtp()" class="px-3 py-2.5 rounded-2xl bg-sand-200 hover:bg-sand-300 font-extrabold cursor-pointer shrink-0">${dict.get_code}</button>
+              <div class="flex items-center gap-1.5">
+                <input id="reg-email" required type="email" placeholder="Email" dir="ltr" class="w-44 sm:w-48 bg-sand-100 border border-sand-300 rounded-xl px-3 py-2 text-xs font-bold" />
+                <button id="otp-send-btn" type="button" onclick="sendEmailOtp()" class="px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold cursor-pointer shrink-0">${dict.get_code}</button>
+                <span id="otp-timer-badge" class="hidden px-2 py-1.5 rounded-lg bg-sand-200 text-charcoal-900 text-[11px] font-black tabular-nums" dir="ltr">60s</span>
               </div>
               <input id="reg-otp" required type="text" inputmode="numeric" maxlength="8" placeholder="OTP Code" dir="ltr" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
               <input id="reg-pass" required type="password" minlength="6" placeholder="Password" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
@@ -1327,6 +1367,7 @@
             </form>
           </div>
         `;
+        syncOtpCooldownUI();
       } else if (tab === 'forgot') {
         body.innerHTML = `
           <div class="space-y-3 text-xs">
@@ -1489,7 +1530,7 @@
       document.documentElement.lang = currentLang;
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k]) el.textContent = dict[k]; });
-      renderLangMenu(); renderFilters(); renderGrid(); syncAuthUI(); updateBadge();
+      renderLangMenu(); renderFilters(); renderGrid(); syncAuthUI(); updateBadge(); syncOtpCooldownUI();
     }
     history.replaceState({ view: 'store' }, '', '#store');
     applyTranslations();
