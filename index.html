@@ -316,16 +316,16 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-bold mb-1" data-i18n="label_height">الطول (سم)</label>
-            <input id="calc-height" type="number" min="140" max="230" value="180" required class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+            <input id="calc-height" type="number" min="140" max="230" value="180" required class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" dir="ltr" />
           </div>
           <div>
             <label class="block font-bold mb-1" data-i18n="label_weight">الوزن (كجم)</label>
-            <input id="calc-weight" type="number" min="35" max="250" value="55" required class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+            <input id="calc-weight" type="number" min="35" max="250" value="55" required class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" dir="ltr" />
           </div>
         </div>
         <button type="submit" class="w-full bg-charcoal-900 text-sand-50 font-extrabold py-3 rounded-2xl text-sm press-anim cursor-pointer" data-i18n="apply_size">تطبيق المقاس</button>
       </form>
-      <div id="calc-result" class="hidden bg-sand-100 border border-sand-300 rounded-2xl p-3 text-xs font-bold"></div>
+      <div id="calc-result" class="hidden bg-sand-100 border border-sand-300 rounded-2xl p-3 text-xs font-bold" dir="ltr"></div>
     </div>
   </div>
 
@@ -371,18 +371,18 @@
     const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
 
     const PRODUCTS_3D = [
-      { id: 'barsh-white-1', code: 'BRSH-01', cat: 'editions', subCat: 'crew', tone: 'light', price: 1150, tag: 'BONE', fit: 'Boxy Fit', cotton: 80, polyester: 0, melton: 20 },
-      { id: 'barsh-black-1', code: 'BRSH-02', cat: 'editions', subCat: 'crew', tone: 'dark', price: 1150, tag: 'OBSIDIAN', fit: 'Boxy Fit', cotton: 80, polyester: 0, melton: 20 },
-      { id: 'barsh-zip-bone', code: 'BRSH-03', cat: 'zip', subCat: 'zip', tone: 'light', price: 1350, tag: 'ZIP 01', fit: 'Relaxed Fit', cotton: 70, polyester: 10, melton: 20 },
-      { id: 'barsh-zip-noir', code: 'BRSH-04', cat: 'zip', subCat: 'zip', tone: 'dark', price: 1350, tag: 'ZIP 02', fit: 'Relaxed Fit', cotton: 70, polyester: 10, melton: 20 },
-      { id: 'barsh-crew-sand', code: 'BRSH-05', cat: 'hoodies', subCat: 'crew', tone: 'sand', price: 1100, tag: 'SAND', fit: 'Oversized Fit', cotton: 80, polyester: 0, melton: 20 },
-      { id: 'barsh-crew-graphite', code: 'BRSH-06', cat: 'hoodies', subCat: 'crew', tone: 'dark', price: 1100, tag: 'GRAPHITE', fit: 'Oversized Fit', cotton: 80, polyester: 0, melton: 20 },
-      { id: 'barsh-hood-ivory', code: 'BRSH-07', cat: 'hoodies', subCat: 'hoodie-hood', tone: 'light', price: 1250, tag: 'IVORY', fit: 'Boxy Cropped', cotton: 75, polyester: 5, melton: 20 },
-      { id: 'barsh-hood-onyx', code: 'BRSH-08', cat: 'hoodies', subCat: 'hoodie-hood', tone: 'dark', price: 1250, tag: 'ONYX', fit: 'Boxy Cropped', cotton: 75, polyester: 5, melton: 20 },
-      { id: 'barsh-tee-chalk', code: 'BRSH-09', cat: 'tees', subCat: 'crew', tone: 'light', price: 750, tag: 'CHALK', fit: 'Boxy Fit', cotton: 100, polyester: 0, melton: 0 },
-      { id: 'barsh-tee-coal', code: 'BRSH-10', cat: 'tees', subCat: 'crew', tone: 'dark', price: 750, tag: 'COAL', fit: 'Boxy Fit', cotton: 100, polyester: 0, melton: 0 },
-      { id: 'barsh-polo-dune', code: 'BRSH-11', cat: 'tees', subCat: 'crew', tone: 'sand', price: 850, tag: 'DUNE', fit: 'Classic Fit', cotton: 90, polyester: 10, melton: 0 },
-      { id: 'barsh-vault-01', code: 'BRSH-12', cat: 'zip', subCat: 'zip', tone: 'dark', price: 1450, tag: 'VAULT', fit: 'Oversized Fit', cotton: 65, polyester: 15, melton: 20 },
+      { id: 'barsh-white-1', name: { ar: 'تيشيرت أبيض بدون ياقة', en: 'Collarless White Tee', fr: 'T-shirt blanc sans col' }, code: 'BRSH-01', cat: 'editions', subCat: 'crew', tone: 'light', price: 600, tag: 'WHITE', fit: 'Boxy Fit', cotton: 100, polyester: 0, melton: 0 },
+      { id: 'barsh-black-1', name: { ar: 'بارش أسود مطفي', en: 'BARSH Matte Black', fr: 'BARSH Noir Mat' }, code: 'BRSH-02', cat: 'editions', subCat: 'crew', tone: 'dark', price: 1150, tag: 'OBSIDIAN', fit: 'Boxy Fit', cotton: 80, polyester: 0, melton: 20 },
+      { id: 'barsh-zip-bone', name: { ar: 'سحاب عاجي 01', en: 'Bone Zip 01', fr: 'Zip Ivoire 01' }, code: 'BRSH-03', cat: 'zip', subCat: 'zip', tone: 'light', price: 1350, tag: 'ZIP 01', fit: 'Relaxed Fit', cotton: 70, polyester: 10, melton: 20 },
+      { id: 'barsh-zip-noir', name: { ar: 'سحاب داكن 02', en: 'Dark Zip 02', fr: 'Zip Sombre 02' }, code: 'BRSH-04', cat: 'zip', subCat: 'zip', tone: 'dark', price: 1350, tag: 'ZIP 02', fit: 'Relaxed Fit', cotton: 70, polyester: 10, melton: 20 },
+      { id: 'barsh-crew-sand', name: { ar: 'سويت شيرت رملي', en: 'Sand Crewneck', fr: 'Sweat Sable' }, code: 'BRSH-05', cat: 'hoodies', subCat: 'crew', tone: 'sand', price: 1100, tag: 'SAND', fit: 'Oversized Fit', cotton: 80, polyester: 0, melton: 20 },
+      { id: 'barsh-crew-graphite', name: { ar: 'سويت شيرت جرافيت', en: 'Graphite Crewneck', fr: 'Sweat Graphite' }, code: 'BRSH-06', cat: 'hoodies', subCat: 'crew', tone: 'dark', price: 1100, tag: 'GRAPHITE', fit: 'Oversized Fit', cotton: 80, polyester: 0, melton: 20 },
+      { id: 'barsh-hood-ivory', name: { ar: 'هودي عاجي', en: 'Ivory Hoodie', fr: 'Hoodie Ivoire' }, code: 'BRSH-07', cat: 'hoodies', subCat: 'hoodie-hood', tone: 'light', price: 1250, tag: 'IVORY', fit: 'Boxy Cropped', cotton: 75, polyester: 5, melton: 20 },
+      { id: 'barsh-hood-onyx', name: { ar: 'هودي أونيكس', en: 'Onyx Hoodie', fr: 'Hoodie Onyx' }, code: 'BRSH-08', cat: 'hoodies', subCat: 'hoodie-hood', tone: 'dark', price: 1250, tag: 'ONYX', fit: 'Boxy Cropped', cotton: 75, polyester: 5, melton: 20 },
+      { id: 'barsh-tee-chalk', name: { ar: 'تيشيرت طباشيري', en: 'Chalk Tee', fr: 'T-shirt Craie' }, code: 'BRSH-09', cat: 'tees', subCat: 'crew', tone: 'light', price: 750, tag: 'CHALK', fit: 'Boxy Fit', cotton: 100, polyester: 0, melton: 0 },
+      { id: 'barsh-tee-coal', name: { ar: 'تيشيرت فحمي', en: 'Coal Tee', fr: 'T-shirt Charbon' }, code: 'BRSH-10', cat: 'tees', subCat: 'crew', tone: 'dark', price: 750, tag: 'COAL', fit: 'Boxy Fit', cotton: 100, polyester: 0, melton: 0 },
+      { id: 'barsh-polo-dune', name: { ar: 'بولو رملي', en: 'Dune Polo', fr: 'Polo Dune' }, code: 'BRSH-11', cat: 'tees', subCat: 'crew', tone: 'sand', price: 850, tag: 'DUNE', fit: 'Classic Fit', cotton: 90, polyester: 10, melton: 0 },
+      { id: 'barsh-vault-01', name: { ar: 'أرشيف بارش 01', en: 'BARSH Vault 01', fr: 'Archive BARSH 01' }, code: 'BRSH-12', cat: 'zip', subCat: 'zip', tone: 'dark', price: 1450, tag: 'VAULT', fit: 'Oversized Fit', cotton: 65, polyester: 15, melton: 20 },
     ];
 
     const SUPPORTED_LANGS = ['ar', 'en', 'fr'];
@@ -415,7 +415,7 @@
         pay_cod: 'الدفع نقداً عند الاستلام', pay_cod_desc: 'ادفع كاش بعد معاينة القطعة مع المندوب.',
         pay_visa: 'الدفع فيزا', pay_visa_desc: 'دفع إلكتروني آمن ببطاقات Visa.',
         fast_delivery: 'توصيل سريع', fast_delivery_desc: 'شحن سريع داخل القاهرة والجيزة والقليوبية.',
-        other_items: 'منتجات أخرى', cod_badge: 'الدفع عند الاستلام 💵', apple_pay: 'Apple Pay', visa_badge: 'Visa'
+        other_items: 'منتجات أخرى', cod_mark: 'نقدية'
       },
       en: {
         hero_3d_sub: '12 pieces — tap any piece to open its page and 3D view.',
@@ -438,7 +438,7 @@
         pay_cod: 'Cash on Delivery', pay_cod_desc: 'Pay cash after inspecting your order.',
         pay_visa: 'Visa Payment', pay_visa_desc: 'Secure card checkout with Visa.',
         fast_delivery: 'Fast Delivery', fast_delivery_desc: 'Express dispatch across Cairo, Giza & Qalyubia.',
-        other_items: 'Other Pieces', cod_badge: 'Cash on Delivery 💵', apple_pay: 'Apple Pay', visa_badge: 'Visa'
+        other_items: 'Other Pieces', cod_mark: 'Cash'
       },
       fr: {
         hero_3d_sub: '12 pièces — touchez une pièce pour ouvrir sa fiche et la vue 3D.',
@@ -461,7 +461,7 @@
         pay_cod: 'Paiement à la livraison', pay_cod_desc: 'Payez en espèces après inspection.',
         pay_visa: 'Paiement Visa', pay_visa_desc: 'Paiement sécurisé par carte Visa.',
         fast_delivery: 'Livraison rapide', fast_delivery_desc: 'Expédition rapide au Caire, Gizeh et Qalyoubia.',
-        other_items: 'Autres pièces', cod_badge: 'Paiement à la livraison 💵', apple_pay: 'Apple Pay', visa_badge: 'Visa'
+        other_items: 'Autres pièces', cod_mark: 'Espèces'
       }
     };
 
@@ -476,6 +476,7 @@
     let sessionUser = JSON.parse(localStorage.getItem('barsh-session') || 'null');
 
     function t() { return I18N[currentLang] || I18N.ar; }
+    function productName(p) { return (p.name && (p.name[currentLang] || p.name.ar)) || p.id; }
     function updateBadge() {
       document.getElementById('cart-badge').textContent = String(bagItems.reduce((s, i) => s + i.qty, 0));
       document.getElementById('fav-badge').textContent = String(favIds.length);
@@ -484,7 +485,7 @@
     function openDrawer() { document.getElementById('menu-drawer').classList.remove('hidden'); }
     function closeDrawer() { document.getElementById('menu-drawer').classList.add('hidden'); }
     function toggleDrawerSub(id, chev) { document.getElementById(id).classList.toggle('is-open'); document.getElementById(chev).classList.toggle('is-open'); }
-    function filterFromDrawer(sub) { activeSubCategory = sub; activeCategory = 'all'; closeDrawer(); showStoreView(true); renderFilters(); renderGrid(); }
+    function filterFromDrawer(sub) { activeSubCategory = sub; activeCategory = 'all'; closeDrawer(); showStoreView(true, false); renderFilters(); renderGrid(); }
 
     function toggleFav(id, ev) {
       if (ev) ev.stopPropagation();
@@ -492,7 +493,7 @@
       localStorage.setItem('barsh-favs', JSON.stringify(favIds));
       updateBadge();
       renderGrid();
-      if (!document.getElementById('favorites-page').classList.contains('hidden')) openFavoritesPage(false);
+      if (!document.getElementById('favorites-page').classList.contains('hidden')) openFavoritesPage(false, false);
     }
 
     function garmentSvg(tone) {
@@ -528,7 +529,7 @@
       const isFav = favIds.includes(p.id);
       const surface = p.tone === 'dark' ? 'bg-[#121211] text-white border-charcoal-800' : p.tone === 'sand' ? 'bg-[#EAE2D5] text-charcoal-900 border-sand-300' : 'bg-[#F4F0E8] text-charcoal-900 border-sand-200';
       return `
-        <div role="button" tabindex="0" onclick="openProductPage('${p.id}', true)" onkeydown="if(event.key==='Enter'||event.key===' ')openProductPage('${p.id}', true)" class="relative rounded-[2rem] border p-5 flex flex-col justify-between gap-4 shadow-[0_14px_30px_-24px_rgba(0,0,0,0.3)] cursor-pointer ${surface}">
+        <div role="button" tabindex="0" onclick="openProductPage('${p.id}', true, true)" onkeydown="if(event.key==='Enter'||event.key===' ')openProductPage('${p.id}', true, true)" class="relative rounded-[2rem] border p-5 flex flex-col justify-between gap-4 shadow-[0_14px_30px_-24px_rgba(0,0,0,0.3)] cursor-pointer ${surface}">
           <div class="flex items-center justify-between text-[10px] font-extrabold tracking-[0.2em] uppercase opacity-75" dir="ltr">
             <span>${p.code} / ${p.tag}</span>
           </div>
@@ -537,7 +538,7 @@
           </div>
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-current/10">
             <div class="min-w-0">
-              <div class="text-sm font-extrabold truncate" dir="ltr">${p.id}</div>
+              <div class="text-sm font-extrabold truncate">${productName(p)}</div>
               <div class="text-[11px] opacity-75">${p.price} ${dict.egp}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -572,12 +573,12 @@
 
     function selectSize(sz) {
       selectedSize = sz;
-      if (currentProductId) openProductPage(currentProductId, false);
+      if (currentProductId) openProductPage(currentProductId, false, false);
     }
 
     function selectPayment(method) {
       selectedPayment = method;
-      if (currentProductId) openProductPage(currentProductId, false);
+      if (currentProductId) openProductPage(currentProductId, false, false);
     }
 
     function openFitModal() {
@@ -595,10 +596,10 @@
       const box = document.getElementById('calc-result');
       box.classList.remove('hidden');
       box.textContent = `${h} cm · ${w} kg → ${selectedSize}`;
-      if (currentProductId) openProductPage(currentProductId, false);
+      if (currentProductId) openProductPage(currentProductId, false, false);
     }
 
-    function openProductPage(id, pushState = true) {
+    function openProductPage(id, pushState = true, shouldScroll = false) {
       const prod = PRODUCTS_3D.find(x => x.id === id);
       if (!prod) return;
       currentProductId = id;
@@ -610,7 +611,6 @@
       hideAllPages();
       document.getElementById('product-page').classList.remove('hidden');
       document.getElementById('product-page-body').innerHTML = `
-        <!-- Product Card Box -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start bg-sand-100/85 border border-sand-200 rounded-[2rem] p-6 sm:p-10">
           <div class="space-y-2 text-center">
             <div onmousemove="handleDetailTilt(event, this)" onmouseleave="resetDetailTilt(this)" class="detail-tilt-card h-72 rounded-3xl bg-sand-50 border border-sand-200 flex items-center justify-center cursor-grab">
@@ -621,18 +621,16 @@
 
           <div class="space-y-4">
             <div>
-              <h1 class="text-3xl font-extrabold" dir="ltr">${prod.id}</h1>
+              <h1 class="text-3xl font-extrabold">${productName(prod)}</h1>
               <div class="text-2xl font-extrabold text-charcoal-700 mt-1">${prod.price} ${dict.egp}</div>
             </div>
 
-            <!-- Fabric Bars -->
             <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2.5">
               ${materialBar(dict.mat_cotton, prod.cotton, 'bg-charcoal-900')}
               ${materialBar(dict.mat_polyester, prod.polyester, 'bg-sand-500')}
               ${materialBar(dict.mat_melton, prod.melton, 'bg-amber-700')}
             </div>
 
-            <!-- Product Code + Sizes + Calculate Size -->
             <div class="space-y-2.5 text-xs">
               <div class="flex items-center justify-between bg-sand-50 border border-sand-200 rounded-2xl px-4 py-2.5 font-bold">
                 <span>${dict.code_label}</span>
@@ -650,7 +648,6 @@
               </div>
             </div>
 
-            <!-- Payment & Fast Delivery Options -->
             <div class="space-y-2 pt-1">
               <button type="button" onclick="selectPayment('cod')" class="w-full text-start p-3 rounded-2xl border cursor-pointer ${selectedPayment === 'cod' ? 'bg-sand-50 border-charcoal-900' : 'bg-sand-50/60 border-sand-200'}">
                 <div class="text-xs font-extrabold">💵 ${dict.pay_cod}</div>
@@ -667,19 +664,23 @@
             </div>
 
             <div class="flex flex-wrap gap-3 pt-1">
-              <button type="button" onclick="addToBag('${prod.id}', selectedSize); openBagPage(true);" class="flex-1 bg-charcoal-900 text-sand-50 text-sm font-extrabold py-3 px-5 rounded-2xl press-anim cursor-pointer">${dict.add_to_bag} (${selectedSize})</button>
-              <button type="button" onclick="toggleFav('${prod.id}'); openProductPage('${prod.id}', false);" class="px-4 py-3 rounded-2xl border border-sand-300 text-sm font-extrabold press-anim cursor-pointer ${isFav ? 'bg-rose-600 text-white border-rose-600' : 'bg-sand-50 text-charcoal-900'}">♥</button>
+              <button type="button" onclick="addToBag('${prod.id}', selectedSize); openBagPage(true, true);" class="flex-1 bg-charcoal-900 text-sand-50 text-sm font-extrabold py-3 px-5 rounded-2xl press-anim cursor-pointer">${dict.add_to_bag} (${selectedSize})</button>
+              <button type="button" onclick="toggleFav('${prod.id}'); openProductPage('${prod.id}', false, false);" class="px-4 py-3 rounded-2xl border border-sand-300 text-sm font-extrabold press-anim cursor-pointer ${isFav ? 'bg-rose-600 text-white border-rose-600' : 'bg-sand-50 text-charcoal-900'}">♥</button>
             </div>
           </div>
         </div>
 
-        <!-- Detached Brand Block Below Card -->
+        <!-- Detached Brand Block + Real Payment Marks (no boxes) -->
         <div class="border-t border-sand-200 pt-8 flex flex-col items-center text-center space-y-4">
           <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-12 w-auto object-contain" />
-          <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-extrabold">
-            <span class="px-3.5 py-2 rounded-2xl bg-sand-100 border border-sand-300">${dict.cod_badge}</span>
-            <span class="px-3.5 py-2 rounded-2xl bg-sand-100 border border-sand-300"> ${dict.apple_pay}</span>
-            <span class="px-3.5 py-2 rounded-2xl bg-sand-100 border border-sand-300">💳 ${dict.visa_badge}</span>
+          <div class="flex flex-wrap items-center justify-center gap-6 text-charcoal-900 select-none" dir="ltr">
+            <span class="inline-flex items-center gap-1.5 text-sm font-extrabold">
+              <span aria-hidden="true">💵</span><span>${dict.cod_mark}</span>
+            </span>
+            <span class="inline-flex items-center gap-1 text-base font-extrabold tracking-tight">
+              <span class="text-lg leading-none"></span><span>Pay</span>
+            </span>
+            <span class="text-xl font-black italic tracking-widest text-[#1A1F71]">VISA</span>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-bold">
             <button type="button" onclick="openPolicyModal()" class="underline underline-offset-4 cursor-pointer">${dict.policy_exchange_return}</button>
@@ -687,7 +688,6 @@
           </div>
         </div>
 
-        <!-- Other Products Below -->
         <div class="space-y-4 pt-2">
           <h2 class="text-lg font-extrabold">${dict.other_items}</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -695,7 +695,7 @@
           </div>
         </div>
       `;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function handleDetailTilt(e, el) {
@@ -706,7 +706,7 @@
     }
     function resetDetailTilt(el) { el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)'; }
 
-    function openFavoritesPage(pushState = true) {
+    function openFavoritesPage(pushState = true, shouldScroll = true) {
       if (pushState) history.pushState({ view: 'favorites' }, '', '#favorites');
       const dict = t();
       hideAllPages();
@@ -715,7 +715,7 @@
       document.getElementById('favorites-page-body').innerHTML = items.length
         ? items.map(cardMarkup).join('')
         : `<div class="col-span-full bg-sand-100 border border-sand-200 rounded-3xl text-center py-14 px-6 text-sm font-bold text-charcoal-500">${dict.favorites_empty}</div>`;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function addToBag(id, size = 'L') {
@@ -728,20 +728,20 @@
     }
 
     function hideAllPages() { ['store-view', 'product-page', 'favorites-page', 'details-page', 'bag-page'].forEach(id => document.getElementById(id)?.classList.add('hidden')); }
-    function showStoreView(pushState = true) {
+    function showStoreView(pushState = true, shouldScroll = true) {
       currentProductId = null;
       if (pushState) history.pushState({ view: 'store' }, '', '#store');
       hideAllPages();
       document.getElementById('store-view').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     }
-    function openDetailsPage(pushState = true) {
+    function openDetailsPage(pushState = true, shouldScroll = true) {
       if (pushState) history.pushState({ view: 'details' }, '', '#details');
       hideAllPages();
       document.getElementById('details-page').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     }
-    function openBagPage(pushState = true) {
+    function openBagPage(pushState = true, shouldScroll = true) {
       if (pushState) history.pushState({ view: 'bag' }, '', '#bag');
       hideAllPages();
       document.getElementById('bag-page').classList.remove('hidden');
@@ -749,21 +749,21 @@
       document.getElementById('bag-page-body').innerHTML = bagItems.length
         ? bagItems.map(i => `<div class="bg-sand-100 border border-sand-200 rounded-2xl p-4 flex items-center justify-between text-sm font-bold"><span dir="ltr">${i.id} (${i.size || 'L'}) × ${i.qty}</span><span>${i.price * i.qty} ${dict.egp}</span></div>`).join('')
         : `<div class="bg-sand-100 border border-sand-200 rounded-3xl text-center py-14 px-6 space-y-2"><div class="text-base font-extrabold">${dict.empty_title}</div><p class="text-xs text-charcoal-500">${dict.empty_sub}</p></div>`;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     window.addEventListener('popstate', (e) => {
       const state = e.state;
-      if (!state || state.view === 'store') showStoreView(false);
-      else if (state.view === 'product' && state.id) openProductPage(state.id, false);
-      else if (state.view === 'favorites') openFavoritesPage(false);
-      else if (state.view === 'details') openDetailsPage(false);
-      else if (state.view === 'bag') openBagPage(false);
+      if (!state || state.view === 'store') showStoreView(false, false);
+      else if (state.view === 'product' && state.id) openProductPage(state.id, false, false);
+      else if (state.view === 'favorites') openFavoritesPage(false, false);
+      else if (state.view === 'details') openDetailsPage(false, false);
+      else if (state.view === 'bag') openBagPage(false, false);
     });
 
     function toggleSmoothCard(ddId, chevId) { document.getElementById(ddId).classList.toggle('is-open'); document.getElementById(chevId).classList.toggle('is-open'); }
     function toggleLangMenu() { document.getElementById('lang-menu').classList.toggle('hidden'); }
-    function selectLang(lang) { currentLang = I18N[lang] ? lang : 'ar'; localStorage.setItem('barsh-lang', currentLang); document.getElementById('lang-menu').classList.add('hidden'); applyTranslations(); if (currentProductId) openProductPage(currentProductId, false); }
+    function selectLang(lang) { currentLang = I18N[lang] ? lang : 'ar'; localStorage.setItem('barsh-lang', currentLang); document.getElementById('lang-menu').classList.add('hidden'); applyTranslations(); if (currentProductId) openProductPage(currentProductId, false, false); }
     function renderLangMenu() {
       const m = LANG_META[currentLang] || LANG_META.ar;
       document.getElementById('lang-btn-flag').innerHTML = FLAGS[currentLang] || FLAGS.ar;
