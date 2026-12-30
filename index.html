@@ -43,6 +43,8 @@
       --barsh-glow-light: radial-gradient(circle at 50% 18%, rgba(196, 175, 146, 0.3), transparent 62%);
       --barsh-glow-dark: radial-gradient(circle at 50% 15%, rgba(196, 175, 146, 0.16), transparent 65%);
       --barsh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --cube-size: clamp(150px, 24vw, 220px);
+      --cube-half: calc(var(--cube-size) / 2);
     }
     html, body { max-width: 100%; overflow-x: hidden; }
     body { font-family: 'Inter', 'Cairo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-size: clamp(14px, 1vw, 16px); }
@@ -52,12 +54,13 @@
 
     /* Seamless Full-Bleed Center Stage (same background as page) */
     .stage-box {
-      min-height: 88vh;
+      min-height: 92vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 2rem;
+      justify-content: flex-start;
+      padding-top: clamp(3.5rem, 9vh, 7rem);
+      gap: clamp(3rem, 7vh, 5.5rem);
     }
 
     /* Coordinated green wave across B-A-R-S-H back and forth */
@@ -65,7 +68,7 @@
       display: inline-flex;
       align-items: center;
       gap: clamp(0.45rem, 2vw, 1.4rem);
-      font-size: clamp(3.4rem, 11vw, 8.5rem);
+      font-size: clamp(3.2rem, 10vw, 7.8rem);
       font-weight: 800;
       line-height: 1;
       letter-spacing: 0.04em;
@@ -94,6 +97,62 @@
         transform: translateY(-4px);
       }
     }
+
+    /* Continuous 3D Cube using the two uploaded logos */
+    .logo-cube-scene {
+      width: var(--cube-size);
+      height: var(--cube-size);
+      perspective: 1100px;
+      user-select: none;
+    }
+    .logo-cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: barshCubeSpin 11s linear infinite;
+    }
+    @keyframes barshCubeSpin {
+      0% { transform: rotateX(-18deg) rotateY(0deg); }
+      50% { transform: rotateX(18deg) rotateY(180deg); }
+      100% { transform: rotateX(-18deg) rotateY(360deg); }
+    }
+    .logo-cube-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(20, 20, 19, 0.16);
+      background: rgba(244, 240, 232, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem;
+      backface-visibility: visible;
+    }
+    html.dark .logo-cube-face {
+      border-color: rgba(250, 248, 245, 0.16);
+      background: rgba(20, 20, 19, 0.78);
+    }
+    .logo-cube-face img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .face-front  { transform: translateZ(var(--cube-half)); }
+    .face-back   { transform: rotateY(180deg) translateZ(var(--cube-half)); }
+    .face-right  { transform: rotateY(90deg) translateZ(var(--cube-half)); }
+    .face-left   { transform: rotateY(-90deg) translateZ(var(--cube-half)); }
+    .face-top    { transform: rotateX(90deg) translateZ(var(--cube-half)); }
+    .face-bottom { transform: rotateX(-90deg) translateZ(var(--cube-half)); }
+
+    /* A-Photoroom.png is white on black -> invert in light mode, keep in dark mode */
+    .emblem-a { filter: invert(1) contrast(1.1); }
+    html.dark .emblem-a { filter: none; }
+
+    /* Dynamic BARSH BLACK-Photoroom.png is black on transparent -> keep in light mode, invert in dark mode */
+    .emblem-barsh { filter: none; }
+    html.dark .emblem-barsh { filter: invert(1) contrast(1.1); }
 
     .tilt-scene { perspective: 1100px; }
     .tilt-card {
@@ -183,7 +242,7 @@
   <!-- Main Storefront View -->
   <main id="store-view" class="w-full flex-1">
 
-    <!-- Center BARSH on exact page background with coordinated green wave -->
+    <!-- Center BARSH (raised) + Spinning 3D Cube below it -->
     <section class="stage-box w-full px-4">
       <div class="barsh-wordmark" dir="ltr" aria-label="BARSH">
         <span class="barsh-letter">B</span>
@@ -191,6 +250,29 @@
         <span class="barsh-letter">R</span>
         <span class="barsh-letter">S</span>
         <span class="barsh-letter">H</span>
+      </div>
+
+      <div class="logo-cube-scene" aria-label="BARSH Emblem Cube">
+        <div class="logo-cube">
+          <div class="logo-cube-face face-front">
+            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="emblem-barsh" />
+          </div>
+          <div class="logo-cube-face face-back">
+            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="emblem-barsh" />
+          </div>
+          <div class="logo-cube-face face-right">
+            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="emblem-barsh" />
+          </div>
+          <div class="logo-cube-face face-left">
+            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="emblem-barsh" />
+          </div>
+          <div class="logo-cube-face face-top">
+            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="emblem-barsh" />
+          </div>
+          <div class="logo-cube-face face-bottom">
+            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="emblem-barsh" />
+          </div>
+        </div>
       </div>
     </section>
 
