@@ -64,6 +64,7 @@
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .showcase-card:hover .showcase-piece-img { transform: scale(1.04); }
+    .cover-icon-white { filter: brightness(0) invert(1); }
   </style>
 </head>
 <body id="top" class="bg-sand-50 text-charcoal-900 dark:bg-charcoal-950 dark:text-sand-50 transition-colors duration-300 w-full">
@@ -125,45 +126,43 @@
       <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.28em] text-charcoal-500 dark:text-sand-300 uppercase" dir="ltr">ADAPT. MOVE. COMMAND.</span>
     </section>
 
-    <!-- Separated Dual Showcase (Right: White Cover = over black 1 | Left: Black Cover = BARSH Hoodie Color Contrast Duo) -->
-    <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" dir="rtl">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 md:gap-8">
-        <!-- Right Card (First in RTL): White Cover -> over black 1 -->
-        <button type="button" onclick="openSweatshirtsPage()" aria-label="over black 1" class="showcase-card relative overflow-hidden rounded-3xl border border-sand-300 bg-white min-h-[420px] sm:min-h-[520px] md:min-h-[600px] flex flex-col justify-between p-6 sm:p-8 text-start press-anim cursor-pointer shadow-sm">
-          <div class="flex items-center justify-between text-charcoal-900" dir="ltr">
-            <span class="text-[11px] font-extrabold uppercase tracking-widest bg-sand-100 px-3 py-1 rounded-full">OVER BLACK 1</span>
-            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-6 w-auto object-contain" />
+    <!-- Stacked Covers Showcase: Cover 1 (white 1) on Top, Cover 2 (black 1) Below -->
+    <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <!-- Cover 1 (Top): white 1 -->
+      <button type="button" onclick="openSweatshirtsPage()" aria-label="white 1" class="showcase-card w-full relative overflow-hidden rounded-3xl border border-charcoal-700 bg-charcoal-900 text-white min-h-[400px] sm:min-h-[480px] flex flex-col justify-between p-6 sm:p-8 text-start press-anim cursor-pointer shadow-sm">
+        <div class="flex items-center justify-between text-white" dir="ltr">
+          <span class="text-[11px] font-extrabold uppercase tracking-widest bg-white/15 border border-white/25 text-white px-3 py-1 rounded-full">COVER 1 · WHITE 1</span>
+          <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-6 w-auto object-contain cover-icon-white" />
+        </div>
+        <div class="flex-1 flex items-center justify-center py-6">
+          <img id="cover-1-white-img" alt="white 1" class="showcase-piece-img max-h-[330px] sm:max-h-[380px]" />
+        </div>
+        <div class="flex items-end justify-between gap-3 pt-4 border-t border-white/15 text-white">
+          <div>
+            <span data-i18n="cover_1_tag" class="text-[11px] font-bold uppercase tracking-widest text-white/80">الغلاف رقم 1</span>
+            <div data-i18n="cover_1_title" class="text-lg sm:text-2xl font-extrabold mt-0.5 text-white" dir="ltr">white 1</div>
           </div>
-          <div class="flex-1 flex items-center justify-center py-6">
-            <img id="showcase-right-white-img" alt="over black 1" class="showcase-piece-img max-h-[360px] sm:max-h-[440px]" />
-          </div>
-          <div class="flex items-end justify-between gap-3 pt-4 border-t border-sand-200 text-charcoal-900">
-            <div>
-              <span data-i18n="card_right_tag" class="text-[11px] font-bold uppercase tracking-widest text-charcoal-500">الغلاف الأبيض</span>
-              <div data-i18n="card_right_title" class="text-lg sm:text-2xl font-extrabold mt-0.5" dir="ltr">over black 1</div>
-            </div>
-            <span class="w-10 h-10 rounded-2xl bg-charcoal-900 text-white flex items-center justify-center text-base font-extrabold shrink-0">↗</span>
-          </div>
-        </button>
+          <span class="w-10 h-10 rounded-2xl bg-white text-charcoal-900 flex items-center justify-center text-base font-extrabold shrink-0">↗</span>
+        </div>
+      </button>
 
-        <!-- Left Card (Second in RTL): Black Cover -> BARSH Hoodie Color Contrast Duo -->
-        <button type="button" onclick="openLogoEditionsPage()" aria-label="BARSH Hoodie Color Contrast Duo" class="showcase-card relative overflow-hidden rounded-3xl border border-charcoal-800 bg-black min-h-[420px] sm:min-h-[520px] md:min-h-[600px] flex flex-col justify-between p-6 sm:p-8 text-start press-anim cursor-pointer shadow-sm">
-          <div class="flex items-center justify-between text-white" dir="ltr">
-            <span class="text-[11px] font-extrabold uppercase tracking-widest bg-charcoal-900 border border-charcoal-700 px-3 py-1 rounded-full">COLOR CONTRAST DUO</span>
-            <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-6 w-auto object-contain invert opacity-95" />
+      <!-- Cover 2 (Bottom): black 1 -->
+      <button type="button" onclick="openLogoEditionsPage()" aria-label="black 1" class="showcase-card w-full relative overflow-hidden rounded-3xl border border-charcoal-700 bg-black text-white min-h-[400px] sm:min-h-[480px] flex flex-col justify-between p-6 sm:p-8 text-start press-anim cursor-pointer shadow-sm">
+        <div class="flex items-center justify-between text-white" dir="ltr">
+          <span class="text-[11px] font-extrabold uppercase tracking-widest bg-white/15 border border-white/25 text-white px-3 py-1 rounded-full">COVER 2 · BLACK 1</span>
+          <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-6 w-auto object-contain cover-icon-white" />
+        </div>
+        <div class="flex-1 flex items-center justify-center py-6">
+          <img id="cover-2-black-img" alt="black 1" class="showcase-piece-img max-h-[330px] sm:max-h-[380px]" />
+        </div>
+        <div class="flex items-end justify-between gap-3 pt-4 border-t border-white/15 text-white">
+          <div>
+            <span data-i18n="cover_2_tag" class="text-[11px] font-bold uppercase tracking-widest text-white/80">الغلاف رقم 2</span>
+            <div data-i18n="cover_2_title" class="text-lg sm:text-2xl font-extrabold mt-0.5 text-white" dir="ltr">black 1</div>
           </div>
-          <div class="flex-1 flex items-center justify-center py-6">
-            <img id="showcase-left-black-img" alt="BARSH Hoodie Color Contrast Duo" class="showcase-piece-img max-h-[360px] sm:max-h-[440px]" />
-          </div>
-          <div class="flex items-end justify-between gap-3 pt-4 border-t border-charcoal-800 text-white">
-            <div>
-              <span data-i18n="card_left_tag" class="text-[11px] font-bold uppercase tracking-widest text-sand-300">الغلاف الأسود</span>
-              <div data-i18n="card_left_title" class="text-lg sm:text-2xl font-extrabold mt-0.5" dir="ltr">BARSH Hoodie Color Contrast Duo</div>
-            </div>
-            <span class="w-10 h-10 rounded-2xl bg-white text-charcoal-900 flex items-center justify-center text-base font-extrabold shrink-0">↗</span>
-          </div>
-        </button>
-      </div>
+          <span class="w-10 h-10 rounded-2xl bg-white text-charcoal-900 flex items-center justify-center text-base font-extrabold shrink-0">↗</span>
+        </div>
+      </button>
     </section>
 
     <!-- Local Folder Photos Gallery -->
@@ -176,7 +175,7 @@
           </div>
           <span id="folder-gallery-count" class="text-xs font-bold px-3 py-1 rounded-full bg-sand-200 dark:bg-charcoal-800">0</span>
         </div>
-        <div id="folder-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+        <div id="folder-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
       </div>
     </section>
 
@@ -269,7 +268,7 @@
     </footer>
   </main>
 
-  <!-- Dedicated Page 1: Sweatshirts / Zip-ups (White Cover Target) -->
+  <!-- Dedicated Page 1: Sweatshirts / Zip-ups (Cover 1 Target) -->
   <section id="sweatshirts-page" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
       <div>
@@ -283,18 +282,18 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-white text-charcoal-900 border border-sand-300 rounded-3xl overflow-hidden shadow-sm">
-        <div class="aspect-[4/3] bg-white p-6 flex items-center justify-center overflow-hidden">
-          <img id="page-sweatshirt-img" alt="over black 1" class="w-full h-full object-contain" />
+      <div class="bg-charcoal-900 text-white border border-charcoal-700 rounded-3xl overflow-hidden shadow-sm">
+        <div class="aspect-[4/3] bg-charcoal-900 p-6 flex items-center justify-center overflow-hidden">
+          <img id="page-sweatshirt-img" alt="white 1" class="w-full h-full object-contain" />
         </div>
-        <div class="p-5 space-y-2 border-t border-sand-200">
-          <h2 data-i18n="zip_sweatshirt_title" class="text-lg font-extrabold" dir="ltr">over black 1</h2>
-          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-charcoal-500 font-semibold">قطن ميلتون بوليستر</p>
+        <div class="p-5 space-y-2 border-t border-white/15">
+          <h2 data-i18n="cover_1_title" class="text-lg font-extrabold text-white" dir="ltr">white 1</h2>
+          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-white/80 font-semibold">قطن ميلتون بوليستر</p>
           <div class="pt-2 flex items-center gap-2">
-            <button type="button" onclick="openFitEngineModal()" class="bg-charcoal-900 text-sand-50 text-xs font-extrabold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">
+            <button type="button" onclick="openFitEngineModal()" class="bg-white text-charcoal-900 text-xs font-extrabold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">
               <span data-i18n="cta_size_engine">المقاس</span>
             </button>
-            <button type="button" onclick="openContactModal()" class="bg-sand-100 text-charcoal-900 border border-sand-300 text-xs font-bold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">
+            <button type="button" onclick="openContactModal()" class="bg-white/15 text-white border border-white/25 text-xs font-bold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">
               <span data-i18n="nav_contact">تواصل معنا</span>
             </button>
           </div>
@@ -306,23 +305,23 @@
           <span class="text-xs font-extrabold text-sand-600 dark:text-sand-400">Preview Ready</span>
           <h3 data-i18n="drop_status_title" class="text-xl font-extrabold">تجهيز صفحة السويتش شيرتات</h3>
           <p data-i18n="drop_status_desc" class="text-xs sm:text-sm text-charcoal-600 dark:text-sand-300 leading-relaxed">
-            الصفحة مفصولة بالكامل عن الكارت الأسود. أول ما تجهز صور المقاسات والأسعار، نقدر نضيف أزرار الإضافة للحقيبة هنا مباشرة.
+            الصفحة مفصولة بالكامل عن الغلاف الثاني. أول ما تجهز صور المقاسات والأسعار، نقدر نضيف أزرار الإضافة للحقيبة هنا مباشرة.
           </p>
         </div>
         <button type="button" onclick="openLogoEditionsPage()" class="w-full bg-sand-200 hover:bg-sand-300 dark:bg-charcoal-800 dark:hover:bg-charcoal-700 text-xs sm:text-sm font-extrabold py-3 rounded-2xl press-anim cursor-pointer">
-          <span data-i18n="go_logo_editions">الانتقال لصفحة Color Contrast Duo ←</span>
+          <span data-i18n="go_logo_editions">الانتقال لصفحة black 1 ←</span>
         </button>
       </div>
     </div>
   </section>
 
-  <!-- Dedicated Page 2: Color Contrast Duo & over black 1 (Black Cover Target) -->
+  <!-- Dedicated Page 2: black 1 & white 1 (Cover 2 Target) -->
   <section id="logo-editions-page" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
       <div>
         <span class="text-[11px] font-bold uppercase tracking-widest text-sand-600 dark:text-sand-400">SIGNATURE EDITION</span>
-        <h1 data-i18n="logo_editions_title" class="text-2xl sm:text-3xl font-extrabold mt-0.5">إصدار Color Contrast Duo</h1>
-        <p data-i18n="logo_editions_sub" class="text-xs sm:text-sm text-charcoal-500 dark:text-sand-300 mt-1">BARSH Hoodie Color Contrast Duo وover black 1 — كل قطعة في كارت مستقل.</p>
+        <h1 data-i18n="logo_editions_title" class="text-2xl sm:text-3xl font-extrabold mt-0.5">إصدار black 1 وwhite 1</h1>
+        <p data-i18n="logo_editions_sub" class="text-xs sm:text-sm text-charcoal-500 dark:text-sand-300 mt-1">white 1 وblack 1 — كل قطعة في كارت مستقل.</p>
       </div>
       <button type="button" onclick="showStoreView()" class="inline-flex items-center gap-2 bg-sand-100 dark:bg-charcoal-800 border border-sand-300 dark:border-charcoal-700 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
         <span>←</span><span data-i18n="back_to_store">العودة للتشكيلة</span>
@@ -332,23 +331,23 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="bg-black text-white border border-charcoal-700 rounded-3xl overflow-hidden shadow-sm">
         <div class="aspect-[4/3] bg-black p-6 flex items-center justify-center overflow-hidden">
-          <img id="white-sweatshirt-img" alt="BARSH Hoodie Color Contrast Duo" class="w-full h-full object-contain" />
+          <img id="black-sweatshirt-img" alt="black 1" class="w-full h-full object-contain" />
         </div>
-        <div class="p-5 space-y-2 border-t border-charcoal-800">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sand-300">COLOR CONTRAST DUO</span>
-          <h2 data-i18n="white_black_logo_title" class="text-lg font-extrabold" dir="ltr">BARSH Hoodie Color Contrast Duo</h2>
-          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-sand-300 font-semibold">قطن ميلتون بوليستر</p>
+        <div class="p-5 space-y-2 border-t border-white/15">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-white/80">BLACK 1</span>
+          <h2 data-i18n="cover_2_title" class="text-lg font-extrabold text-white" dir="ltr">black 1</h2>
+          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-white/80 font-semibold">قطن ميلتون بوليستر</p>
         </div>
       </div>
 
-      <div class="bg-white text-charcoal-900 border border-sand-300 rounded-3xl overflow-hidden shadow-sm">
-        <div class="aspect-[4/3] bg-white p-6 flex items-center justify-center overflow-hidden">
-          <img id="black-sweatshirt-img" alt="over black 1" class="w-full h-full object-contain" />
+      <div class="bg-charcoal-900 text-white border border-charcoal-700 rounded-3xl overflow-hidden shadow-sm">
+        <div class="aspect-[4/3] bg-charcoal-900 p-6 flex items-center justify-center overflow-hidden">
+          <img id="white-sweatshirt-img" alt="white 1" class="w-full h-full object-contain" />
         </div>
-        <div class="p-5 space-y-2 border-t border-sand-200">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-charcoal-500">OVER BLACK 1</span>
-          <h2 data-i18n="black_white_logo_title" class="text-lg font-extrabold" dir="ltr">over black 1</h2>
-          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-charcoal-600 font-semibold">قطن ميلتون بوليستر</p>
+        <div class="p-5 space-y-2 border-t border-white/15">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-white/80">WHITE 1</span>
+          <h2 data-i18n="cover_1_title" class="text-lg font-extrabold text-white" dir="ltr">white 1</h2>
+          <p data-i18n="fabric_cotton_melton_poly" class="text-xs text-white/80 font-semibold">قطن ميلتون بوليستر</p>
         </div>
       </div>
     </div>
@@ -499,17 +498,17 @@
     const FOLDER_MEDIA_CONFIG = {
       baseFolders: ['Brahs World/assets', 'Brahs World/images', 'Brahs World', 'assets', 'images', ''],
       files: [
-        'over black 1',
-        'BARSH Hoodie Color Contrast Duo'
+        'white 1',
+        'black 1'
       ]
     };
     const SHOWCASE_MEDIA = {
-      rightWhiteCover: {
-        candidates: ['over black 1.jpg', 'over black 1.png', 'over black 1.webp', 'over-black-1.jpg', 'over-black-1.png', 'over-black-1.webp'],
+      cover1White: {
+        candidates: ['white 1', 'white-1', 'barsh-white-hoodie'],
         fallback: 'https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png'
       },
-      leftBlackCover: {
-        candidates: ['BARSH Hoodie Color Contrast Duo.jpg', 'BARSH Hoodie Color Contrast Duo.png', 'BARSH Hoodie Color Contrast Duo.webp', 'barsh-white-hoodie.jpg', 'barsh-white-hoodie.png', 'barsh-white-hoodie.webp'],
+      cover2Black: {
+        candidates: ['black 1', 'black-1', 'over black 1', 'over-black-1'],
         fallback: 'https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png'
       }
     };
@@ -538,14 +537,13 @@
     const I18N = {
       ar: {
         atelier: 'أتيليه القاهرة', nav_sweatshirts: 'السويتش شيرتات', nav_logo_editions: 'إصدار اللوجو', nav_details: 'التفاصيل', nav_policy: 'الشروط والأحكام', nav_contact: 'تواصل معنا',
-        card_right_tag: 'الغلاف الأبيض', card_right_title: 'over black 1', card_left_tag: 'الغلاف الأسود', card_left_title: 'BARSH Hoodie Color Contrast Duo',
+        cover_1_tag: 'الغلاف رقم 1', cover_1_title: 'white 1', cover_2_tag: 'الغلاف رقم 2', cover_2_title: 'black 1',
         folder_gallery_title: 'صور الفولدر',
         sweatshirts_page_title: 'سويتش شيرتات وسحابات', sweatshirts_page_sub: 'صفحة مخصصة لقطع السويتش شيرت والزونتات — جاهزة لإضافة الدروب عند فتح البيع.',
-        zip_sweatshirt_title: 'over black 1', drop_status_title: 'تجهيز صفحة السويتش شيرتات',
-        drop_status_desc: 'الصفحة مفصولة بالكامل عن الكارت الأسود. أول ما تجهز صور المقاسات والأسعار، نقدر نضيف أزرار الإضافة للحقيبة هنا مباشرة.',
-        go_logo_editions: 'الانتقال لصفحة Color Contrast Duo ←',
-        logo_editions_title: 'إصدار Color Contrast Duo', logo_editions_sub: 'BARSH Hoodie Color Contrast Duo وover black 1 — كل قطعة في كارت مستقل.',
-        white_black_logo_title: 'BARSH Hoodie Color Contrast Duo', black_white_logo_title: 'over black 1',
+        drop_status_title: 'تجهيز صفحة السويتش شيرتات',
+        drop_status_desc: 'الصفحة مفصولة بالكامل عن الغلاف الثاني. أول ما تجهز صور المقاسات والأسعار، نقدر نضيف أزرار الإضافة للحقيبة هنا مباشرة.',
+        go_logo_editions: 'الانتقال لصفحة black 1 ←',
+        logo_editions_title: 'إصدار black 1 وwhite 1', logo_editions_sub: 'white 1 وblack 1 — كل قطعة في كارت مستقل.',
         contact_note: 'واتساب وإنستجرام مفعّلان حالياً؛ باقي القنوات قيد الإضافة', ch_whatsapp: 'واتساب', ch_instagram: 'إنستجرام',
         theme_dark: 'داكن', theme_light: 'فاتح', bag: 'الحقيبة', bag_page_title: 'الحقيبة وخدمات الدفع', bag_sub: 'الدفع عند الاستلام مع إمكانية المعاينة', back_to_store: 'العودة للتشكيلة',
         hero_line1: 'إشراقة جديدة', hero_sub: 'نعيد بناء التجربة لنعود بدروبات وأكشنات مختلفة', cta_size_engine: 'المقاس',
@@ -567,14 +565,13 @@
       },
       en: {
         atelier: 'Cairo Atelier', nav_sweatshirts: 'Sweatshirts', nav_logo_editions: 'Logo Editions', nav_details: 'Details', nav_policy: 'Terms & Policy', nav_contact: 'Contact Us',
-        card_right_tag: 'White Cover', card_right_title: 'over black 1', card_left_tag: 'Black Cover', card_left_title: 'BARSH Hoodie Color Contrast Duo',
+        cover_1_tag: 'Cover 1', cover_1_title: 'white 1', cover_2_tag: 'Cover 2', cover_2_title: 'black 1',
         folder_gallery_title: 'Folder Photos',
         sweatshirts_page_title: 'Sweatshirts & Zip-Ups', sweatshirts_page_sub: 'Dedicated page for sweatshirts and zip pieces — ready for drop products.',
-        zip_sweatshirt_title: 'over black 1', drop_status_title: 'Sweatshirts Page Ready',
-        drop_status_desc: 'Separated from the black showcase card. Ready for sizing and add-to-bag controls.',
-        go_logo_editions: 'Go to Color Contrast Duo →',
-        logo_editions_title: 'Color Contrast Duo Edition', logo_editions_sub: 'BARSH Hoodie Color Contrast Duo and over black 1 in separate cards.',
-        white_black_logo_title: 'BARSH Hoodie Color Contrast Duo', black_white_logo_title: 'over black 1',
+        drop_status_title: 'Sweatshirts Page Ready',
+        drop_status_desc: 'Separated from Cover 2. Ready for sizing and add-to-bag controls.',
+        go_logo_editions: 'Go to black 1 →',
+        logo_editions_title: 'black 1 & white 1 Editions', logo_editions_sub: 'white 1 and black 1 in separate cards.',
         contact_note: 'WhatsApp & Instagram are active now; other channels coming soon', ch_whatsapp: 'WhatsApp', ch_instagram: 'Instagram',
         theme_dark: 'Dark', theme_light: 'Light', bag: 'Bag', bag_page_title: 'Bag & Payment Services', bag_sub: 'Cash on delivery with inspection', back_to_store: 'Back to Store',
         hero_line1: 'A New Dawn', hero_sub: 'Rebuilding the experience for upcoming drops and auctions', cta_size_engine: 'Size',
@@ -649,11 +646,11 @@
       const files = FOLDER_MEDIA_CONFIG.files || [];
       countEl.textContent = String(files.length);
       grid.innerHTML = files.map((fileName, i) => `
-        <div class="bg-sand-50 dark:bg-charcoal-950 border border-sand-200 dark:border-charcoal-800 rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-square bg-white dark:bg-charcoal-900 p-3 flex items-center justify-center">
+        <div class="bg-charcoal-900 text-white border border-charcoal-700 rounded-2xl overflow-hidden flex flex-col">
+          <div class="aspect-square bg-charcoal-950 p-4 flex items-center justify-center">
             <img id="folder-img-${i}" alt="${fileName}" class="w-full h-full object-contain" />
           </div>
-          <div class="px-3 py-2 text-[11px] font-bold truncate border-t border-sand-200 dark:border-charcoal-800" dir="ltr">${fileName}</div>
+          <div class="px-3 py-2 text-[11px] font-bold truncate border-t border-white/15 text-white" dir="ltr">${fileName}</div>
         </div>
       `).join('');
       files.forEach((fileName, i) => {
@@ -693,11 +690,11 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function syncShowcaseMedia() {
-      applyImageWithFallback(document.getElementById('showcase-right-white-img'), SHOWCASE_MEDIA.rightWhiteCover.candidates, SHOWCASE_MEDIA.rightWhiteCover.fallback);
-      applyImageWithFallback(document.getElementById('showcase-left-black-img'), SHOWCASE_MEDIA.leftBlackCover.candidates, SHOWCASE_MEDIA.leftBlackCover.fallback);
-      applyImageWithFallback(document.getElementById('page-sweatshirt-img'), SHOWCASE_MEDIA.rightWhiteCover.candidates, SHOWCASE_MEDIA.rightWhiteCover.fallback);
-      applyImageWithFallback(document.getElementById('white-sweatshirt-img'), SHOWCASE_MEDIA.leftBlackCover.candidates, SHOWCASE_MEDIA.leftBlackCover.fallback);
-      applyImageWithFallback(document.getElementById('black-sweatshirt-img'), SHOWCASE_MEDIA.rightWhiteCover.candidates, SHOWCASE_MEDIA.rightWhiteCover.fallback);
+      applyImageWithFallback(document.getElementById('cover-1-white-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback);
+      applyImageWithFallback(document.getElementById('cover-2-black-img'), SHOWCASE_MEDIA.cover2Black.candidates, SHOWCASE_MEDIA.cover2Black.fallback);
+      applyImageWithFallback(document.getElementById('page-sweatshirt-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback);
+      applyImageWithFallback(document.getElementById('white-sweatshirt-img'), SHOWCASE_MEDIA.cover1White.candidates, SHOWCASE_MEDIA.cover1White.fallback);
+      applyImageWithFallback(document.getElementById('black-sweatshirt-img'), SHOWCASE_MEDIA.cover2Black.candidates, SHOWCASE_MEDIA.cover2Black.fallback);
       renderFolderGallery();
     }
     function toggleSmoothCard(ddId, chevId) {
