@@ -84,7 +84,7 @@
   <header class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur-md border-b border-sand-200/90 w-full">
     <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
 
-      <!-- Right in RTL: 3-lines Menu + Auth + Language -->
+      <!-- Right in RTL: 3-lines Menu + Account + Language -->
       <div class="flex items-center gap-1 sm:gap-2 justify-start min-w-0">
         <button type="button" onclick="openDrawer()" aria-label="Menu" class="h-9 sm:h-10 w-9 sm:w-10 inline-flex items-center justify-center bg-sand-100 hover:bg-sand-200 text-charcoal-900 border border-sand-300 rounded-2xl press-anim cursor-pointer shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -94,7 +94,7 @@
 
         <button id="auth-btn" type="button" onclick="openAuthModal()" aria-label="Account" class="h-9 sm:h-10 w-9 sm:w-auto inline-flex items-center justify-center gap-1.5 bg-sand-100 hover:bg-sand-200 text-charcoal-900 border border-sand-300 sm:px-3.5 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer shrink-0">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-          <span id="auth-btn-label" class="hidden sm:inline">تسجيل دخول</span>
+          <span id="auth-btn-label" class="hidden sm:inline">الحساب</span>
         </button>
 
         <div id="lang-dropdown-wrap" class="relative shrink-0">
@@ -316,7 +316,7 @@
     <div id="bag-page-body" class="space-y-6"></div>
   </section>
 
-  <!-- My Orders Page (Account-scoped search) -->
+  <!-- My Orders Page -->
   <section id="orders-page" class="hidden w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 pb-4">
       <div>
@@ -442,9 +442,9 @@
     </div>
   </div>
 
-  <!-- Auth Modal -->
+  <!-- Auth / Account Modal -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/65 backdrop-blur-sm p-4">
-    <div class="bg-sand-50 border border-sand-200 rounded-3xl max-w-md w-full p-6 sm:p-7 relative space-y-4">
+    <div class="bg-sand-50 border border-sand-200 rounded-3xl max-w-md w-full p-6 sm:p-7 relative space-y-4 max-h-[90vh] overflow-y-auto">
       <button type="button" onclick="closeAuthModal()" aria-label="Close" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 flex items-center justify-center press-anim cursor-pointer">✕</button>
       <div id="auth-modal-body"></div>
     </div>
@@ -501,7 +501,7 @@
         policy_title: 'سياسة الاستبدال والاسترجاع — BARSH', policy_14_title: '1. الاسترجاع خلال 14 يوماً', policy_14_body: 'يُقبل الاسترجاع خلال 14 يوماً من الاستلام بحالتها الأصلية.',
         policy_30_title: '2. الاستبدال وتغطية 30 يوماً', policy_30_body: 'إمكانية الاستبدال وتغطية 30 يوماً لعيوب التصنيع والخياطة.',
         policy_excl_title: '3. الاستثناءات', policy_excl_body: 'يُستثنى سوء الاستخدام أو الغسيل الخاطئ.', policy_close: 'فهمت',
-        empty_title: 'حقيبة التسوق فارغة', empty_sub: 'لا توجد منتجات مضافة حالياً', sign_in: 'تسجيل دخول', logout: 'تسجيل خروج',
+        empty_title: 'حقيبة التسوق فارغة', empty_sub: 'لا توجد منتجات مضافة حالياً', account_btn: 'الحساب', sign_in: 'تسجيل دخول', logout: 'تسجيل خروج',
         owner_panel_title: 'لوحة الأونر — الطلبات والعملاء', add_to_bag: 'أضف للحقيبة', egp: 'ج.م',
         filter_all: 'الكل (12)', filter_sale: 'الخصومات', filter_editions: 'الإصدارات', filter_hoodies: 'هوديز', filter_zip: 'سحابات', filter_tees: 'تيشيرتات',
         mat_cotton: 'قطن', mat_polyester: 'بوليستر', mat_melton: 'ميلتون', mat_hint: 'حرك الماوس أو المس القطعة لتجربة 3D',
@@ -516,7 +516,9 @@
         map_building: 'رقم/اسم المبنى', map_floor: 'الدور', map_apt: 'الشقة', map_landmark: 'علامة مميزة', map_confirm: 'تأكيد العنوان',
         shipping_label: 'التوصيل', total_label: 'الإجمالي', confirm_order: 'تأكيد الطلب', copy_code: 'نسخ', copied: 'تم النسخ',
         search_order: 'بحث', login_required_msg: 'لازم تسجل دخول بحسابك الأول عشان تكمل الطلب أو تشوف طلباتك.',
-        processing_order: 'جاري تسجيل الطلب في قاعدة البيانات...'
+        processing_order: 'جاري تسجيل الطلب في قاعدة البيانات...',
+        create_account: 'إنشاء حساب', forgot_password: 'هل نسيت كلمة المرور؟', get_code: 'احصل على كود',
+        my_account: 'حسابي', security_privacy: 'الأمان والخصوصية'
       },
       en: {
         hero_3d_sub: '12 pieces — tap any piece to open its page and 3D view.',
@@ -531,7 +533,7 @@
         policy_title: 'BARSH Exchange & Return Policy', policy_14_title: '1. 14-Day Return Policy', policy_14_body: 'Returns accepted within 14 days in original sealed condition.',
         policy_30_title: '2. Exchange & 30-Day Coverage', policy_30_body: 'Exchanges and 30-day manufacturing defect coverage.',
         policy_excl_title: '3. Exclusions', policy_excl_body: 'Excludes improper washing or misuse.', policy_close: 'Got it',
-        empty_title: 'Your bag is empty', empty_sub: 'No items added yet', sign_in: 'Sign In', logout: 'Sign Out',
+        empty_title: 'Your bag is empty', empty_sub: 'No items added yet', account_btn: 'Account', sign_in: 'Sign In', logout: 'Sign Out',
         owner_panel_title: 'Owner Workspace', add_to_bag: 'Add to Bag', egp: 'EGP',
         filter_all: 'All (12)', filter_sale: 'Sale', filter_editions: 'Editions', filter_hoodies: 'Hoodies', filter_zip: 'Zip-Ups', filter_tees: 'Tees',
         mat_cotton: 'Cotton', mat_polyester: 'Polyester', mat_melton: 'Melton', mat_hint: 'Move cursor or drag to inspect in 3D',
@@ -546,7 +548,9 @@
         map_building: 'Building No. / Name', map_floor: 'Floor', map_apt: 'Apartment', map_landmark: 'Landmark', map_confirm: 'Confirm Address',
         shipping_label: 'Delivery', total_label: 'Total', confirm_order: 'Place Order', copy_code: 'Copy', copied: 'Copied',
         search_order: 'Search', login_required_msg: 'You must sign in to your account to place orders or access My Orders.',
-        processing_order: 'Saving order to database...'
+        processing_order: 'Saving order to database...',
+        create_account: 'Create Account', forgot_password: 'Forgot Password?', get_code: 'Get Code',
+        my_account: 'My Account', security_privacy: 'Security & Privacy'
       },
       fr: {
         hero_3d_sub: '12 pièces — touchez une pièce pour ouvrir sa fiche et la vue 3D.',
@@ -561,7 +565,7 @@
         policy_title: 'Politique d’Échange et Retour — BARSH', policy_14_title: '1. Retour sous 14 jours', policy_14_body: 'Retours acceptés sous 14 jours dans l’état d’origine.',
         policy_30_title: '2. Échange et garantie 30 jours', policy_30_body: 'Échanges et couverture 30 jours contre les défauts.',
         policy_excl_title: '3. Exclusions', policy_excl_body: 'Exclut un lavage inadéquat ou un mauvais usage.', policy_close: 'Compris',
-        empty_title: 'Votre panier est vide', empty_sub: 'Aucun article ajouté pour le moment', sign_in: 'Connexion', logout: 'Déconnexion',
+        empty_title: 'Votre panier est vide', empty_sub: 'Aucun article ajouté pour le moment', account_btn: 'Compte', sign_in: 'Connexion', logout: 'Déconnexion',
         owner_panel_title: 'Espace Propriétaire', add_to_bag: 'Ajouter au panier', egp: 'EGP',
         filter_all: 'Tout (12)', filter_sale: 'Promos', filter_editions: 'Éditions', filter_hoodies: 'Hoodies', filter_zip: 'Zipés', filter_tees: 'T-shirts',
         mat_cotton: 'Coton', mat_polyester: 'Polyester', mat_melton: 'Melton', mat_hint: 'Déplacez le curseur pour la vue 3D',
@@ -576,7 +580,9 @@
         map_building: 'Bâtiment', map_floor: 'Étage', map_apt: 'Appartement', map_landmark: 'Repère', map_confirm: 'Confirmer',
         shipping_label: 'Livraison', total_label: 'Total', confirm_order: 'Confirmer', copy_code: 'Copier', copied: 'Copié',
         search_order: 'Rechercher', login_required_msg: 'Connectez-vous à votre compte pour commander ou voir vos commandes.',
-        processing_order: 'Enregistrement de la commande...'
+        processing_order: 'Enregistrement de la commande...',
+        create_account: 'Créer un compte', forgot_password: 'Mot de passe oublié ?', get_code: 'Obtenir un code',
+        my_account: 'Mon compte', security_privacy: 'Sécurité et confidentialité'
       }
     };
 
@@ -591,12 +597,25 @@
     let favIds = JSON.parse(localStorage.getItem('barsh-favs') || '[]');
     let sessionUser = JSON.parse(localStorage.getItem('barsh-session') || 'null');
     let pendingAfterAuth = null;
+    let sentOtpCode = null;
+    let sentOtpEmail = '';
+    let authTab = 'login';
 
     function t() { return I18N[currentLang] || I18N.ar; }
     function productName(p) { return (p.name && (p.name[currentLang] || p.name.ar)) || p.id; }
     function updateBadge() {
       document.getElementById('cart-badge').textContent = String(bagItems.reduce((s, i) => s + i.qty, 0));
       document.getElementById('fav-badge').textContent = String(favIds.length);
+    }
+
+    function getUsersStore() { return JSON.parse(localStorage.getItem('barsh-users-db') || '[]'); }
+    function saveUsersStore(list) { localStorage.setItem('barsh-users-db', JSON.stringify(list)); }
+    function normalizePhone(country, raw) {
+      const digits = (raw || '').replace(/[^\d]/g, '');
+      if (country === 'EG') return digits.replace(/^20/, '').replace(/^0/, '0');
+      if (country === 'US') return digits.replace(/^1/, '');
+      if (country === 'FR') return digits.replace(/^33/, '').replace(/^0/, '0');
+      return digits;
     }
 
     function openDrawer() { document.getElementById('menu-drawer').classList.remove('hidden'); }
@@ -608,7 +627,7 @@
       closeDrawer();
       if (!sessionUser) {
         pendingAfterAuth = () => openOrdersPage(true, true);
-        openAuthModal(t().login_required_msg);
+        openAuthModal(t().login_required_msg, 'login');
         return;
       }
       openOrdersPage(true, true);
@@ -945,7 +964,7 @@
       const dict = t();
       if (!sessionUser) {
         pendingAfterAuth = () => openBagPage(false, false);
-        openAuthModal(dict.login_required_msg);
+        openAuthModal(dict.login_required_msg, 'login');
         return;
       }
 
@@ -1026,7 +1045,7 @@
     function openOrdersPage(pushState = true, shouldScroll = true) {
       if (!sessionUser) {
         pendingAfterAuth = () => openOrdersPage(pushState, shouldScroll);
-        openAuthModal(t().login_required_msg);
+        openAuthModal(t().login_required_msg, 'login');
         return;
       }
       if (pushState) history.pushState({ view: 'orders' }, '', '#orders');
@@ -1091,7 +1110,7 @@
           </div>
 
           <form onsubmit="submitOrder(event)" class="bg-sand-100 border border-sand-200 rounded-3xl p-5 space-y-3.5 text-xs">
-            ${!sessionUser ? `<div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-3 font-bold flex items-center justify-between gap-2"><span>${dict.login_required_msg}</span><button type="button" onclick="openAuthModal()" class="bg-charcoal-900 text-sand-50 px-3 py-1.5 rounded-xl cursor-pointer shrink-0">${dict.sign_in}</button></div>` : ''}
+            ${!sessionUser ? `<div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-3 font-bold flex items-center justify-between gap-2"><span>${dict.login_required_msg}</span><button type="button" onclick="openAuthModal('', 'login')" class="bg-charcoal-900 text-sand-50 px-3 py-1.5 rounded-xl cursor-pointer shrink-0">${dict.account_btn}</button></div>` : ''}
 
             <input id="checkout-name" required type="text" placeholder="${dict.checkout_name}" class="w-full bg-sand-50 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
 
@@ -1171,28 +1190,225 @@
     }
     function openContactModal() { const m = document.getElementById('contact-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeContactModal() { const m = document.getElementById('contact-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function openAuthModal(notice = '') {
+
+    function sendEmailOtp() {
+      const email = (document.getElementById('reg-email')?.value || '').trim().toLowerCase();
+      const notice = document.getElementById('auth-notice');
+      if (!email || !email.includes('@')) {
+        notice.textContent = 'اكتب بريد إلكتروني صحيح أولاً.';
+        notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
+        return;
+      }
+      sentOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+      sentOtpEmail = email;
+      notice.textContent = `تم إرسال كود التحقق إلى ${email}: ${sentOtpCode}`;
+      notice.className = 'text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl p-3 font-bold';
+    }
+
+    function openAuthModal(notice = '', tab = 'login') {
+      authTab = tab;
       const dict = t();
       const body = document.getElementById('auth-modal-body');
-      body.innerHTML = sessionUser
-        ? `<div class="space-y-3"><h3 class="text-xl font-extrabold">${sessionUser.name}</h3><div class="text-xs text-charcoal-500">${sessionUser.email}</div><button type="button" onclick="logoutAccount(); closeAuthModal();" class="w-full bg-charcoal-900 text-sand-50 font-bold py-3 rounded-2xl text-sm cursor-pointer">${dict.logout}</button></div>`
-        : `<form onsubmit="handleLogin(event)" class="space-y-3"><h3 class="text-xl font-extrabold">${dict.sign_in}</h3>${notice ? `<div class="text-xs bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-3 font-bold">${notice}</div>` : ''}<input id="login-email" required type="email" placeholder="Email" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 text-sm" /><input id="login-pin" type="password" placeholder="Password" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 text-sm" /><button type="submit" class="w-full bg-charcoal-900 text-sand-50 font-bold py-3 rounded-2xl text-sm cursor-pointer">${dict.sign_in}</button></form>`;
+
+      if (sessionUser && tab === 'profile') {
+        const orders = getAccountOrders(sessionUser.email);
+        body.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-sand-200 pb-3">
+              <div>
+                <h3 class="text-xl font-extrabold">${dict.my_account}</h3>
+                <div class="text-charcoal-500">${sessionUser.email}</div>
+              </div>
+              <button type="button" onclick="logoutAccount(); closeAuthModal();" class="bg-sand-200 hover:bg-sand-300 font-extrabold px-3 py-1.5 rounded-xl cursor-pointer">${dict.logout}</button>
+            </div>
+
+            <div class="bg-sand-100 border border-sand-200 rounded-2xl p-4 space-y-1.5 font-bold">
+              <div>${dict.checkout_name}: <span class="font-extrabold">${sessionUser.name}</span></div>
+              <div>Phone: <span dir="ltr" class="font-extrabold">${sessionUser.phone || '-'}</span></div>
+              <div>Email: <span dir="ltr" class="font-extrabold">${sessionUser.email}</span></div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="font-extrabold">${dict.menu_my_orders} (${orders.length})</div>
+              <div class="space-y-1.5 max-h-36 overflow-y-auto">
+                ${orders.length ? orders.map(o => `<div class="bg-sand-100 border border-sand-200 rounded-xl px-3 py-2 flex items-center justify-between font-bold"><span dir="ltr">${o.code}</span><span>${o.total} ${dict.egp}</span></div>`).join('') : `<div class="text-charcoal-500">لا توجد طلبات سابقة.</div>`}
+              </div>
+            </div>
+
+            <button type="button" onclick="openAuthModal('', 'privacy')" class="w-full bg-charcoal-900 text-sand-50 font-extrabold py-3 rounded-2xl text-sm cursor-pointer">${dict.security_privacy}</button>
+          </div>
+        `;
+      } else if (sessionUser && tab === 'privacy') {
+        body.innerHTML = `
+          <div class="space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-sand-200 pb-3">
+              <h3 class="text-lg font-extrabold">${dict.security_privacy}</h3>
+              <button type="button" onclick="openAuthModal('', 'profile')" class="underline font-bold cursor-pointer">← ${dict.my_account}</button>
+            </div>
+            <div class="bg-sand-100 border border-sand-200 rounded-2xl p-4 text-charcoal-500 font-bold">
+              مساحة إعدادات الأمان والخصوصية جاهزة للتعديل حسب إضافاتك القادمة.
+            </div>
+          </div>
+        `;
+      } else if (tab === 'register') {
+        body.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <div class="flex items-center gap-2 border-b border-sand-200 pb-3">
+              <button type="button" onclick="openAuthModal('', 'login')" class="px-3 py-1.5 rounded-xl bg-sand-100 font-bold cursor-pointer">${dict.sign_in}</button>
+              <button type="button" onclick="openAuthModal('', 'register')" class="px-3 py-1.5 rounded-xl bg-charcoal-900 text-sand-50 font-extrabold cursor-pointer">${dict.create_account}</button>
+            </div>
+            <div id="auth-notice" class="${notice ? 'text-xs bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-3 font-bold' : 'hidden'}">${notice}</div>
+            <form onsubmit="handleRegister(event)" class="space-y-2.5">
+              <input id="reg-name" required type="text" placeholder="${dict.checkout_name}" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+              <div class="grid grid-cols-[115px_1fr] gap-2">
+                <select id="reg-country" class="bg-sand-100 border border-sand-300 rounded-2xl px-2.5 py-2.5 font-extrabold" dir="ltr">
+                  <option value="EG">🇪🇬 +20</option>
+                  <option value="US">🇺🇸 +1</option>
+                  <option value="FR">🇫🇷 +33</option>
+                </select>
+                <input id="reg-phone" required type="tel" placeholder="1095516068" dir="ltr" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+              </div>
+              <div class="flex gap-2">
+                <input id="reg-email" required type="email" placeholder="Email" dir="ltr" class="flex-1 bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+                <button type="button" onclick="sendEmailOtp()" class="px-3 py-2.5 rounded-2xl bg-sand-200 hover:bg-sand-300 font-extrabold cursor-pointer shrink-0">${dict.get_code}</button>
+              </div>
+              <input id="reg-otp" required type="text" inputmode="numeric" maxlength="6" placeholder="OTP Code (6 digits)" dir="ltr" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+              <input id="reg-pass" required type="password" minlength="6" placeholder="Password" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+              <button type="submit" class="w-full bg-charcoal-900 text-sand-50 font-extrabold py-3 rounded-2xl text-sm cursor-pointer">${dict.create_account}</button>
+            </form>
+          </div>
+        `;
+      } else if (tab === 'forgot') {
+        body.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <h3 class="text-xl font-extrabold">${dict.forgot_password}</h3>
+            <div id="auth-notice" class="hidden"></div>
+            <form onsubmit="handleForgotPassword(event)" class="space-y-2.5">
+              <input id="forgot-email" required type="email" placeholder="Email" dir="ltr" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+              <input id="forgot-new-pass" required type="password" minlength="6" placeholder="New Password" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+              <button type="submit" class="w-full bg-charcoal-900 text-sand-50 font-extrabold py-3 rounded-2xl text-sm cursor-pointer">تحديث كلمة المرور</button>
+            </form>
+            <button type="button" onclick="openAuthModal('', 'login')" class="underline font-bold cursor-pointer">← ${dict.sign_in}</button>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="space-y-3 text-xs">
+            <h3 class="text-xl font-extrabold">${dict.account_btn}</h3>
+            <div id="auth-notice" class="${notice ? 'text-xs bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-3 font-bold' : 'hidden'}">${notice}</div>
+            <form onsubmit="handleLogin(event)" class="space-y-2.5">
+              <input id="login-email" required type="text" placeholder="Email / Username" dir="ltr" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+              <input id="login-pin" required type="password" placeholder="Password" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+              <button type="submit" class="w-full bg-charcoal-900 text-sand-50 font-extrabold py-3 rounded-2xl text-sm cursor-pointer">${dict.sign_in}</button>
+            </form>
+            <div class="flex items-center justify-between pt-1 font-extrabold">
+              <button type="button" onclick="openAuthModal('', 'forgot')" class="underline underline-offset-4 text-charcoal-500 cursor-pointer">${dict.forgot_password}</button>
+              <button type="button" onclick="openAuthModal('', 'register')" class="underline underline-offset-4 cursor-pointer">${dict.create_account}</button>
+            </div>
+          </div>
+        `;
+      }
       const m = document.getElementById('auth-modal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
+
     function closeAuthModal() { const m = document.getElementById('auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const country = document.getElementById('reg-country').value;
+      const phone = document.getElementById('reg-phone').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const otp = document.getElementById('reg-otp').value.trim();
+      const pass = document.getElementById('reg-pass').value;
+      const notice = document.getElementById('auth-notice');
+
+      if (!validateRealName(name)) {
+        notice.textContent = 'اكتب الاسم الثلاثي أو الحقيقي (كلمتين على الأقل بدون أرقام).';
+        notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
+        return;
+      }
+      if (!validatePhoneByCountry(country, phone)) {
+        notice.textContent = 'رقم الموبايل غير مطابق لكود الدولة المختار.';
+        notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
+        return;
+      }
+      if (!sentOtpCode || sentOtpEmail !== email || otp !== sentOtpCode) {
+        notice.textContent = 'كود التحقق غير صحيح. اضغط احصل على كود أولاً.';
+        notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
+        return;
+      }
+
+      const users = getUsersStore();
+      const phoneKey = `${country}:${normalizePhone(country, phone)}`;
+      if (users.some(u => u.email === email)) {
+        notice.textContent = 'هذا البريد الإلكتروني مسجل بالفعل.';
+        notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
+        return;
+      }
+      if (users.some(u => u.phoneKey === phoneKey)) {
+        notice.textContent = 'رقم الموبايل هذا مستخدم بالفعل على حساب آخر.';
+        notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
+        return;
+      }
+
+      const newUser = { email, name, country, phone, phoneKey, pass, role: 'customer' };
+      users.push(newUser);
+      saveUsersStore(users);
+      sessionUser = { email, name, country, phone, role: 'customer' };
+      localStorage.setItem('barsh-session', JSON.stringify(sessionUser));
+      sentOtpCode = null;
+      syncAuthUI();
+      openAuthModal('', 'profile');
+      if (pendingAfterAuth) { const fn = pendingAfterAuth; pendingAfterAuth = null; closeAuthModal(); fn(); }
+    }
+
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      const email = document.getElementById('forgot-email').value.trim().toLowerCase();
+      const newPass = document.getElementById('forgot-new-pass').value;
+      const notice = document.getElementById('auth-notice');
+      const users = getUsersStore();
+      const idx = users.findIndex(u => u.email === email);
+      if (idx === -1) {
+        notice.textContent = 'لا يوجد حساب بهذا البريد الإلكتروني.';
+        notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
+        return;
+      }
+      users[idx].pass = newPass;
+      saveUsersStore(users);
+      openAuthModal('تم تحديث كلمة المرور بنجاح.', 'login');
+    }
+
     function handleLogin(e) {
       e.preventDefault();
-      const email = document.getElementById('login-email').value.trim().toLowerCase();
-      const pin = document.getElementById('login-pin').value.trim();
-      sessionUser = (email === OWNER_ACCOUNT.email && pin === OWNER_ACCOUNT.pin) ? { email, name: 'BARSH Owner', role: 'owner' } : { email, name: email.split('@')[0], role: 'customer' };
+      const rawId = document.getElementById('login-email').value.trim().toLowerCase();
+      const pin = document.getElementById('login-pin').value;
+      const notice = document.getElementById('auth-notice');
+
+      if (rawId === OWNER_ACCOUNT.email && pin === OWNER_ACCOUNT.pin) {
+        sessionUser = { email: OWNER_ACCOUNT.email, name: 'BARSH Owner', phone: '+20 109 551 6068', role: 'owner' };
+      } else {
+        const users = getUsersStore();
+        const found = users.find(u => (u.email === rawId || u.name.toLowerCase() === rawId) && u.pass === pin);
+        if (!found) {
+          notice.textContent = 'بيانات الدخول غير صحيحة.';
+          notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
+          return;
+        }
+        sessionUser = { email: found.email, name: found.name, country: found.country, phone: found.phone, role: 'customer' };
+      }
       localStorage.setItem('barsh-session', JSON.stringify(sessionUser));
-      syncAuthUI(); closeAuthModal();
+      syncAuthUI();
+      closeAuthModal();
       if (pendingAfterAuth) { const fn = pendingAfterAuth; pendingAfterAuth = null; fn(); }
     }
+
     function logoutAccount() { sessionUser = null; localStorage.removeItem('barsh-session'); syncAuthUI(); }
     function syncAuthUI() {
       const sec = document.getElementById('owner-workspace');
-      document.getElementById('auth-btn-label').textContent = sessionUser?.role === 'owner' ? 'Owner' : (sessionUser ? sessionUser.name : t().sign_in);
+      const lbl = sessionUser?.role === 'owner' ? 'Owner' : (sessionUser ? t().my_account : t().account_btn);
+      document.getElementById('auth-btn-label').textContent = lbl;
       sec.classList.toggle('hidden', sessionUser?.role !== 'owner');
     }
     function openPolicyModal() {
