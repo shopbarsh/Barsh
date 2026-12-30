@@ -69,6 +69,13 @@
     .smooth-dropdown > div { overflow: hidden; }
     .chev-icon { transition: transform 0.26s var(--barsh-ease); }
     .chev-icon.is-open { transform: rotate(180deg); }
+
+    @keyframes popCheck {
+      0% { transform: scale(0.4); opacity: 0; }
+      70% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-check { animation: popCheck 0.45s var(--barsh-ease) both; }
   </style>
 </head>
 <body id="top" class="atelier-canvas bg-sand-50 text-charcoal-900 transition-colors duration-300 w-full min-h-screen flex flex-col">
@@ -149,6 +156,7 @@
           </div>
 
           <button type="button" onclick="filterSalesFromDrawer()" class="w-full text-start px-4 py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-sm font-extrabold cursor-pointer" data-i18n="menu_sales">الخصومات</button>
+          <button type="button" onclick="openMyOrdersFromDrawer()" class="w-full text-start px-4 py-3 rounded-2xl bg-charcoal-900 hover:bg-charcoal-800 text-sand-50 text-sm font-extrabold cursor-pointer" data-i18n="menu_my_orders">طلباتي</button>
           <button type="button" onclick="closeDrawer(); openPolicyModal();" class="w-full text-start px-4 py-3 rounded-2xl bg-sand-100 hover:bg-sand-200 text-sm font-bold cursor-pointer" data-i18n="policy_exchange_return">سياسة الاستبدال والاسترجاع</button>
           <button type="button" onclick="closeDrawer(); openContactModal();" class="w-full text-start px-4 py-3 rounded-2xl bg-sand-100 hover:bg-sand-200 text-sm font-bold cursor-pointer" data-i18n="nav_contact">تواصل معنا</button>
         </div>
@@ -308,19 +316,37 @@
     <div id="bag-page-body" class="space-y-6"></div>
   </section>
 
-  <!-- Google Maps Building Picker Modal -->
+  <!-- My Orders Page (Account-scoped search) -->
+  <section id="orders-page" class="hidden w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 pb-4">
+      <div>
+        <h1 data-i18n="menu_my_orders" class="text-2xl sm:text-3xl font-extrabold">طلباتي</h1>
+        <p id="orders-account-label" class="text-xs text-charcoal-500 mt-1"></p>
+      </div>
+      <button type="button" onclick="showStoreView(true, true)" class="inline-flex items-center gap-2 bg-sand-100 border border-sand-300 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
+        <span>←</span><span data-i18n="back_to_store">العودة للتشكيلة</span>
+      </button>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <input id="order-search-input" type="text" dir="ltr" placeholder="BRS-12345678" class="flex-1 min-w-[200px] bg-sand-100 border border-sand-300 rounded-2xl px-4 py-2.5 text-sm font-bold" />
+      <button type="button" onclick="renderOrdersList()" class="bg-charcoal-900 text-sand-50 text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-2xl press-anim cursor-pointer" data-i18n="search_order">بحث</button>
+    </div>
+    <div id="orders-page-body" class="space-y-3"></div>
+  </section>
+
+  <!-- Detailed Google Maps Building Picker Modal -->
   <div id="map-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/65 backdrop-blur-sm p-4">
-    <div class="bg-sand-50 border border-sand-200 rounded-3xl max-w-lg w-full p-6 relative space-y-4">
+    <div class="bg-sand-50 border border-sand-200 rounded-3xl max-w-xl w-full p-6 relative space-y-4 max-h-[90vh] overflow-y-auto">
       <button type="button" onclick="closeMapModal()" aria-label="Close" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 flex items-center justify-center press-anim cursor-pointer">✕</button>
       <div class="space-y-1">
-        <h3 class="text-lg font-extrabold" data-i18n="map_title">تحديد المبنى من الخريطة</h3>
-        <p class="text-xs text-charcoal-500" data-i18n="map_sub">اختر المنطقة ورقم المبنى أو افتح خرائط جوجل ثم اضغط تأكيد</p>
+        <h3 class="text-lg font-extrabold" data-i18n="map_title">تفاصيل الموقع من الخريطة</h3>
+        <p class="text-xs text-charcoal-500" data-i18n="map_sub">حدد كل تفاصيل المبنى أو افتح خرائط جوجل ثم اضغط تأكيد</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         <div>
-          <label class="block font-bold mb-1" data-i18n="map_area">المنطقة</label>
-          <select id="map-area" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold">
+          <label class="block font-bold mb-1" data-i18n="map_area">المحافظة / المنطقة</label>
+          <select id="map-area" onchange="syncMapQuery()" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold">
             <option value="حدائق المعادي، القاهرة">حدائق المعادي، القاهرة</option>
             <option value="المعادي، القاهرة">المعادي، القاهرة</option>
             <option value="مدينة نصر، القاهرة">مدينة نصر، القاهرة</option>
@@ -329,13 +355,32 @@
           </select>
         </div>
         <div>
+          <label class="block font-bold mb-1" data-i18n="map_street">الشارع</label>
+          <input id="map-street" type="text" placeholder="شارع 9" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+        </div>
+        <div>
           <label class="block font-bold mb-1" data-i18n="map_building">رقم/اسم المبنى</label>
-          <input id="map-building" type="text" placeholder="مبنى 14، شارع 9" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+          <input id="map-building" type="text" placeholder="عمارة 14" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold mb-1" data-i18n="map_floor">الدور</label>
+            <input id="map-floor" type="text" placeholder="3" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3 py-2.5 font-bold" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1" data-i18n="map_apt">الشقة</label>
+            <input id="map-apt" type="text" placeholder="12" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3 py-2.5 font-bold" />
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block font-bold mb-1" data-i18n="map_landmark">علامة مميزة</label>
+          <input id="map-landmark" type="text" placeholder="بجوار المترو / الصيدلية" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
         </div>
       </div>
 
       <div class="rounded-2xl overflow-hidden border border-sand-300 bg-sand-100">
         <iframe
+          id="gmaps-embed"
           title="Google Maps"
           class="w-full h-52 border-0"
           loading="lazy"
@@ -448,7 +493,7 @@
         nav_details: 'التفاصيل', policy_exchange_return: 'سياسة الاستبدال والاسترجاع', nav_contact: 'تواصل معنا',
         ch_whatsapp: 'واتساب', ch_instagram: 'إنستجرام', bag: 'الحقيبة', bag_page_title: 'الحقيبة وخدمات الدفع', bag_sub: 'الدفع عند الاستلام مع إمكانية المعاينة', back_to_store: 'العودة للتشكيلة',
         favorites_title: 'المفضلة', favorites_empty: 'لا توجد منتجات في المفضلة بعد',
-        menu_sweatshirts: 'سويت شيرتات', menu_sales: 'الخصومات', sub_hoodie_hood: 'هودي بـ زونت', sub_zip: 'سويت شيرت بسوستة', sub_crew: 'سويت شيرت بدون زونت',
+        menu_sweatshirts: 'سويت شيرتات', menu_sales: 'الخصومات', menu_my_orders: 'طلباتي', sub_hoodie_hood: 'هودي بـ زونت', sub_zip: 'سويت شيرت بسوستة', sub_crew: 'سويت شيرت بدون زونت',
         hero_line1: 'إشراقة جديدة', hero_sub: 'نعيد بناء التجربة لنعود بدروبات وأكشنات مختلفة',
         trust_delivery_title: 'التوصيل المتاح', gov_cairo: 'القاهرة', gov_giza: 'الجيزة', gov_qalyubia: 'القليوبية',
         trust_fabrics_title: 'الخامات المستخدمة', fabric_cotton_melton_poly: 'قطن ميلتون بوليستر',
@@ -465,17 +510,20 @@
         pay_visa: 'الدفع فيزا', pay_visa_desc: 'دفع إلكتروني آمن ببطاقات Visa.',
         fast_delivery: 'توصيل سريع', fast_delivery_desc: 'شحن سريع داخل القاهرة والجيزة والقليوبية.',
         other_items: 'منتجات أخرى', cod_mark: 'نقدية', sale_badge: 'خصم',
-        checkout_name: 'الاسم الكامل', checkout_phone: 'رقم الموبايل', checkout_email_opt: 'البريد الإلكتروني (اختياري)',
-        checkout_address: 'العنوان بالتفصيل', map_pick: 'خريطة 📍', map_title: 'تحديد المبنى من الخريطة',
-        map_sub: 'اختر المنطقة ورقم المبنى أو افتح خرائط جوجل ثم اضغط تأكيد', map_area: 'المنطقة', map_building: 'رقم/اسم المبنى', map_confirm: 'تأكيد العنوان',
-        shipping_label: 'التوصيل', total_label: 'الإجمالي', confirm_order: 'تأكيد الطلب', order_done: 'تم تسجيل طلبك بنجاح!'
+        checkout_name: 'الاسم الحقيقي (الاسم الأول والأخير)', checkout_email_opt: 'البريد الإلكتروني (اختياري)',
+        checkout_address: 'العنوان بالتفصيل', map_pick: 'خريطة 📍', map_title: 'تفاصيل الموقع من الخريطة',
+        map_sub: 'حدد كل تفاصيل المبنى أو افتح خرائط جوجل ثم اضغط تأكيد', map_area: 'المحافظة / المنطقة', map_street: 'الشارع',
+        map_building: 'رقم/اسم المبنى', map_floor: 'الدور', map_apt: 'الشقة', map_landmark: 'علامة مميزة', map_confirm: 'تأكيد العنوان',
+        shipping_label: 'التوصيل', total_label: 'الإجمالي', confirm_order: 'تأكيد الطلب', copy_code: 'نسخ', copied: 'تم النسخ',
+        search_order: 'بحث', login_required_msg: 'لازم تسجل دخول بحسابك الأول عشان تكمل الطلب أو تشوف طلباتك.',
+        processing_order: 'جاري تسجيل الطلب في قاعدة البيانات...'
       },
       en: {
         hero_3d_sub: '12 pieces — tap any piece to open its page and 3D view.',
         nav_details: 'Details', policy_exchange_return: 'Exchange & Return Policy', nav_contact: 'Contact Us',
         ch_whatsapp: 'WhatsApp', ch_instagram: 'Instagram', bag: 'Bag', bag_page_title: 'Bag & Payment Services', bag_sub: 'Cash on delivery with inspection', back_to_store: 'Back to Store',
         favorites_title: 'Favorites', favorites_empty: 'No favorite pieces yet',
-        menu_sweatshirts: 'Sweatshirts', menu_sales: 'Sales', sub_hoodie_hood: 'Hooded Sweatshirt', sub_zip: 'Zip Sweatshirt', sub_crew: 'Crewneck Sweatshirt',
+        menu_sweatshirts: 'Sweatshirts', menu_sales: 'Sales', menu_my_orders: 'My Orders', sub_hoodie_hood: 'Hooded Sweatshirt', sub_zip: 'Zip Sweatshirt', sub_crew: 'Crewneck Sweatshirt',
         hero_line1: 'A New Dawn', hero_sub: 'Rebuilding the experience for upcoming drops and auctions',
         trust_delivery_title: 'Available Delivery', gov_cairo: 'Cairo', gov_giza: 'Giza', gov_qalyubia: 'Qalyubia',
         trust_fabrics_title: 'Used Fabrics', fabric_cotton_melton_poly: 'Cotton Melton Polyester',
@@ -492,17 +540,20 @@
         pay_visa: 'Visa Payment', pay_visa_desc: 'Secure card checkout with Visa.',
         fast_delivery: 'Fast Delivery', fast_delivery_desc: 'Express dispatch across Cairo, Giza & Qalyubia.',
         other_items: 'Other Pieces', cod_mark: 'Cash', sale_badge: 'SALE',
-        checkout_name: 'Full Name', checkout_phone: 'Phone Number', checkout_email_opt: 'Email (Optional)',
-        checkout_address: 'Delivery Address', map_pick: 'Map 📍', map_title: 'Pick Building on Map',
-        map_sub: 'Select area & building or open Google Maps, then confirm', map_area: 'Area', map_building: 'Building No. / Name', map_confirm: 'Confirm Address',
-        shipping_label: 'Delivery', total_label: 'Total', confirm_order: 'Place Order', order_done: 'Order confirmed!'
+        checkout_name: 'Full Real Name (First & Last)', checkout_email_opt: 'Email (Optional)',
+        checkout_address: 'Full Delivery Address', map_pick: 'Map 📍', map_title: 'Full Map Location Details',
+        map_sub: 'Enter building details or open Google Maps, then confirm', map_area: 'Area / Governorate', map_street: 'Street',
+        map_building: 'Building No. / Name', map_floor: 'Floor', map_apt: 'Apartment', map_landmark: 'Landmark', map_confirm: 'Confirm Address',
+        shipping_label: 'Delivery', total_label: 'Total', confirm_order: 'Place Order', copy_code: 'Copy', copied: 'Copied',
+        search_order: 'Search', login_required_msg: 'You must sign in to your account to place orders or access My Orders.',
+        processing_order: 'Saving order to database...'
       },
       fr: {
         hero_3d_sub: '12 pièces — touchez une pièce pour ouvrir sa fiche et la vue 3D.',
         nav_details: 'Détails', policy_exchange_return: 'Échange et Retour', nav_contact: 'Contact',
         ch_whatsapp: 'WhatsApp', ch_instagram: 'Instagram', bag: 'Panier', bag_page_title: 'Panier et Paiement', bag_sub: 'Paiement à la livraison avec inspection', back_to_store: 'Retour à la collection',
         favorites_title: 'Favoris', favorites_empty: 'Aucun favori pour le moment',
-        menu_sweatshirts: 'Sweats', menu_sales: 'Promotions', sub_hoodie_hood: 'Sweat à capuche', sub_zip: 'Sweat zippé', sub_crew: 'Sweat col rond',
+        menu_sweatshirts: 'Sweats', menu_sales: 'Promotions', menu_my_orders: 'Mes Commandes', sub_hoodie_hood: 'Sweat à capuche', sub_zip: 'Sweat zippé', sub_crew: 'Sweat col rond',
         hero_line1: 'Nouvelle Aube', hero_sub: 'Nouvelle expérience pour les prochains drops et ventes',
         trust_delivery_title: 'Livraison disponible', gov_cairo: 'Le Caire', gov_giza: 'Gizeh', gov_qalyubia: 'Qalyoubia',
         trust_fabrics_title: 'Matières utilisées', fabric_cotton_melton_poly: 'Coton Melton Polyester',
@@ -519,10 +570,13 @@
         pay_visa: 'Paiement Visa', pay_visa_desc: 'Paiement sécurisé par carte Visa.',
         fast_delivery: 'Livraison rapide', fast_delivery_desc: 'Expédition rapide au Caire, Gizeh et Qalyoubia.',
         other_items: 'Autres pièces', cod_mark: 'Espèces', sale_badge: 'PROMO',
-        checkout_name: 'Nom complet', checkout_phone: 'Téléphone', checkout_email_opt: 'E-mail (Optionnel)',
-        checkout_address: 'Adresse de livraison', map_pick: 'Carte 📍', map_title: 'Choisir sur la carte',
-        map_sub: 'Choisissez le quartier et le bâtiment puis confirmez', map_area: 'Quartier', map_building: 'N° / Nom bâtiment', map_confirm: 'Confirmer',
-        shipping_label: 'Livraison', total_label: 'Total', confirm_order: 'Confirmer', order_done: 'Commande enregistrée !'
+        checkout_name: 'Nom complet réel', checkout_email_opt: 'E-mail (Optionnel)',
+        checkout_address: 'Adresse complète', map_pick: 'Carte 📍', map_title: 'Détails complets sur la carte',
+        map_sub: 'Renseignez le bâtiment ou ouvrez Google Maps puis confirmez', map_area: 'Zone', map_street: 'Rue',
+        map_building: 'Bâtiment', map_floor: 'Étage', map_apt: 'Appartement', map_landmark: 'Repère', map_confirm: 'Confirmer',
+        shipping_label: 'Livraison', total_label: 'Total', confirm_order: 'Confirmer', copy_code: 'Copier', copied: 'Copié',
+        search_order: 'Rechercher', login_required_msg: 'Connectez-vous à votre compte pour commander ou voir vos commandes.',
+        processing_order: 'Enregistrement de la commande...'
       }
     };
 
@@ -536,6 +590,7 @@
     let bagItems = JSON.parse(localStorage.getItem('barsh-bag') || '[]');
     let favIds = JSON.parse(localStorage.getItem('barsh-favs') || '[]');
     let sessionUser = JSON.parse(localStorage.getItem('barsh-session') || 'null');
+    let pendingAfterAuth = null;
 
     function t() { return I18N[currentLang] || I18N.ar; }
     function productName(p) { return (p.name && (p.name[currentLang] || p.name.ar)) || p.id; }
@@ -549,6 +604,15 @@
     function toggleDrawerSub(id, chev) { document.getElementById(id).classList.toggle('is-open'); document.getElementById(chev).classList.toggle('is-open'); }
     function filterFromDrawer(sub) { activeSubCategory = sub; activeCategory = 'all'; closeDrawer(); showStoreView(true, false); renderFilters(); renderGrid(); }
     function filterSalesFromDrawer() { activeSubCategory = null; activeCategory = 'sale'; closeDrawer(); showStoreView(true, false); renderFilters(); renderGrid(); }
+    function openMyOrdersFromDrawer() {
+      closeDrawer();
+      if (!sessionUser) {
+        pendingAfterAuth = () => openOrdersPage(true, true);
+        openAuthModal(t().login_required_msg);
+        return;
+      }
+      openOrdersPage(true, true);
+    }
 
     function toggleFav(id, ev) {
       if (ev) ev.stopPropagation();
@@ -664,19 +728,75 @@
       if (currentProductId) openProductPage(currentProductId, false, false);
     }
 
-    function openMapModal() {
-      const m = document.getElementById('map-modal');
+    function syncMapQuery() {
       const area = document.getElementById('map-area').value;
-      document.getElementById('gmaps-ext-link').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(area)}`;
+      const street = document.getElementById('map-street').value.trim();
+      const q = `${street ? street + ', ' : ''}${area}, Egypt`;
+      document.getElementById('gmaps-embed').src = `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed`;
+      document.getElementById('gmaps-ext-link').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+    }
+    function openMapModal() {
+      syncMapQuery();
+      const m = document.getElementById('map-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
     }
     function closeMapModal() { const m = document.getElementById('map-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
     function confirmMapAddress() {
       const area = document.getElementById('map-area').value;
+      const street = document.getElementById('map-street').value.trim();
       const bldg = document.getElementById('map-building').value.trim();
+      const floor = document.getElementById('map-floor').value.trim();
+      const apt = document.getElementById('map-apt').value.trim();
+      const land = document.getElementById('map-landmark').value.trim();
+      const parts = [
+        area,
+        street ? `شارع ${street}` : '',
+        bldg ? `مبنى ${bldg}` : '',
+        floor ? `دور ${floor}` : '',
+        apt ? `شقة ${apt}` : '',
+        land ? `علامة: ${land}` : ''
+      ].filter(Boolean);
       const addrInput = document.getElementById('checkout-address');
-      if (addrInput) addrInput.value = bldg ? `${area} - ${bldg}` : area;
+      if (addrInput) addrInput.value = parts.join(' - ');
       closeMapModal();
+    }
+
+    function validateRealName(val) {
+      const clean = val.trim().replace(/\s+/g, ' ');
+      const words = clean.split(' ').filter(w => w.length >= 2);
+      return words.length >= 2 && !/\d/.test(clean);
+    }
+
+    function validatePhoneByCountry(country, rawPhone) {
+      const digits = rawPhone.replace(/[^\d+]/g, '');
+      if (country === 'EG') {
+        const normalized = digits.replace(/^\+20/, '0').replace(/^0020/, '0');
+        return /^01[0125]\d{8}$/.test(normalized);
+      }
+      if (country === 'US') {
+        const normalized = digits.replace(/^\+1/, '').replace(/^001/, '');
+        return /^[2-9]\d{9}$/.test(normalized);
+      }
+      if (country === 'FR') {
+        const normalized = digits.replace(/^\+33/, '0').replace(/^0033/, '0');
+        return /^0[1-9]\d{8}$/.test(normalized);
+      }
+      return false;
+    }
+
+    function getAccountOrders(email) {
+      const all = JSON.parse(localStorage.getItem('barsh-orders-by-account') || '{}');
+      return all[(email || '').toLowerCase()] || [];
+    }
+    function saveAccountOrder(email, order) {
+      const key = (email || '').toLowerCase();
+      const all = JSON.parse(localStorage.getItem('barsh-orders-by-account') || '{}');
+      all[key] = [order, ...(all[key] || [])];
+      localStorage.setItem('barsh-orders-by-account', JSON.stringify(all));
+    }
+    function generateOrderCode() {
+      const num = Math.floor(10000000 + Math.random() * 90000000);
+      return `BRS-${num}`;
     }
 
     function openProductPage(id, pushState = true, shouldScroll = false) {
@@ -756,7 +876,6 @@
           </div>
         </div>
 
-        <!-- Detached Brand Block + Real Payment Marks (no boxes) -->
         <div class="border-t border-sand-200 pt-8 flex flex-col items-center text-center space-y-4">
           <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-12 w-auto object-contain" />
           <div class="flex flex-wrap items-center justify-center gap-6 text-charcoal-900 select-none" dir="ltr">
@@ -812,20 +931,132 @@
     function updateGov(gov) { selectedGov = gov; openBagPage(false, false); }
     function updateBagPayment(pm) { selectedPayment = pm; openBagPage(false, false); }
 
-    function submitOrder(e) {
-      e.preventDefault();
-      bagItems = [];
-      localStorage.setItem('barsh-bag', JSON.stringify(bagItems));
-      updateBadge();
-      document.getElementById('bag-page-body').innerHTML = `
-        <div class="bg-sand-100 border border-sand-200 rounded-3xl text-center py-14 px-6 space-y-3">
-          <div class="text-xl font-extrabold">${t().order_done}</div>
-          <button type="button" onclick="showStoreView(true, true)" class="bg-charcoal-900 text-sand-50 text-xs font-extrabold px-5 py-2.5 rounded-2xl cursor-pointer">${t().back_to_store}</button>
-        </div>
-      `;
+    function copyOrderCode(code, btn) {
+      navigator.clipboard?.writeText(code);
+      if (btn) {
+        const old = btn.textContent;
+        btn.textContent = t().copied;
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      }
     }
 
-    function hideAllPages() { ['store-view', 'product-page', 'favorites-page', 'details-page', 'bag-page'].forEach(id => document.getElementById(id)?.classList.add('hidden')); }
+    function submitOrder(e) {
+      e.preventDefault();
+      const dict = t();
+      if (!sessionUser) {
+        pendingAfterAuth = () => openBagPage(false, false);
+        openAuthModal(dict.login_required_msg);
+        return;
+      }
+
+      const name = document.getElementById('checkout-name').value.trim();
+      const country = document.getElementById('checkout-country').value;
+      const phone = document.getElementById('checkout-phone').value.trim();
+      const email = document.getElementById('checkout-email').value.trim();
+      const address = document.getElementById('checkout-address').value.trim();
+      const errEl = document.getElementById('checkout-error');
+
+      if (!validateRealName(name)) {
+        errEl.textContent = 'اكتب الاسم الحقيقي (الاسم الأول والأخير على الأقل بدون أرقام).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!validatePhoneByCountry(country, phone)) {
+        const hints = { EG: '+20 10XXXXXXXX (11 رقم)', US: '+1 (XXX) XXX-XXXX (10 أرقام)', FR: '+33 06XXXXXXXX (10 أرقام)' };
+        errEl.textContent = `رقم الموبايل غير صحيح لكود الدولة المختار (${hints[country]}).`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const subtotal = bagItems.reduce((s, i) => s + i.price * i.qty, 0);
+      const shipping = SHIPPING_FEES[selectedGov] || 60;
+      const total = subtotal + shipping;
+      const orderCode = generateOrderCode();
+      const itemsSnapshot = [...bagItems];
+
+      const body = document.getElementById('bag-page-body');
+      body.innerHTML = `
+        <div class="bg-sand-100 border border-sand-200 rounded-3xl text-center py-16 px-6 space-y-4">
+          <div class="w-12 h-12 mx-auto rounded-full border-4 border-charcoal-900 border-t-transparent animate-spin"></div>
+          <div class="text-base font-extrabold">${dict.processing_order}</div>
+        </div>
+      `;
+
+      const delayMs = 1500 + Math.floor(Math.random() * 1500);
+      setTimeout(() => {
+        const orderRecord = {
+          code: orderCode,
+          accountEmail: sessionUser.email,
+          customerName: name,
+          country,
+          phone,
+          email: email || '',
+          address,
+          gov: selectedGov,
+          payment: selectedPayment,
+          total,
+          items: itemsSnapshot,
+          createdAt: new Date().toLocaleString()
+        };
+        saveAccountOrder(sessionUser.email, orderRecord);
+        bagItems = [];
+        localStorage.setItem('barsh-bag', JSON.stringify(bagItems));
+        updateBadge();
+
+        body.innerHTML = `
+          <div class="bg-sand-100 border border-sand-200 rounded-3xl text-center py-12 px-6 space-y-5">
+            <div class="pop-check w-16 h-16 mx-auto rounded-full bg-emerald-600 text-white text-3xl flex items-center justify-center font-extrabold">✓</div>
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-charcoal-500">${dict.code_label}</div>
+              <div class="inline-flex items-center gap-2 bg-sand-50 border border-sand-300 rounded-2xl px-4 py-2.5">
+                <span class="text-lg font-black tracking-wider" dir="ltr">${orderCode}</span>
+                <button type="button" onclick="copyOrderCode('${orderCode}', this)" class="bg-charcoal-900 text-sand-50 text-xs font-extrabold px-3 py-1 rounded-xl cursor-pointer">${dict.copy_code}</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button type="button" onclick="openOrdersPage(true, true)" class="bg-charcoal-900 text-sand-50 text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-2xl press-anim cursor-pointer">${dict.menu_my_orders}</button>
+              <button type="button" onclick="showStoreView(true, true)" class="bg-sand-50 border border-sand-300 text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-2xl press-anim cursor-pointer">${dict.back_to_store}</button>
+            </div>
+          </div>
+        `;
+      }, delayMs);
+    }
+
+    function openOrdersPage(pushState = true, shouldScroll = true) {
+      if (!sessionUser) {
+        pendingAfterAuth = () => openOrdersPage(pushState, shouldScroll);
+        openAuthModal(t().login_required_msg);
+        return;
+      }
+      if (pushState) history.pushState({ view: 'orders' }, '', '#orders');
+      hideAllPages();
+      document.getElementById('orders-page').classList.remove('hidden');
+      document.getElementById('orders-account-label').textContent = sessionUser.email;
+      renderOrdersList();
+      if (shouldScroll) window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function renderOrdersList() {
+      if (!sessionUser) return;
+      const query = (document.getElementById('order-search-input')?.value || '').trim().toUpperCase();
+      const orders = getAccountOrders(sessionUser.email).filter(o => !query || o.code.toUpperCase().includes(query));
+      const box = document.getElementById('orders-page-body');
+      box.innerHTML = orders.length ? orders.map(o => `
+        <div class="bg-sand-100 border border-sand-200 rounded-2xl p-4 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-black" dir="ltr">${o.code}</span>
+              <button type="button" onclick="copyOrderCode('${o.code}', this)" class="px-2.5 py-1 rounded-lg bg-charcoal-900 text-sand-50 font-bold cursor-pointer">${t().copy_code}</button>
+            </div>
+            <span class="font-extrabold">${o.total} ${t().egp}</span>
+          </div>
+          <div class="text-charcoal-500">${o.customerName} · <span dir="ltr">${o.phone}</span> · ${o.address}</div>
+        </div>
+      `).join('') : `<div class="bg-sand-100 border border-sand-200 rounded-2xl p-6 text-center text-xs font-bold text-charcoal-500">لا توجد طلبات مطابقة على هذا الحساب.</div>`;
+    }
+
+    function hideAllPages() { ['store-view', 'product-page', 'favorites-page', 'details-page', 'bag-page', 'orders-page'].forEach(id => document.getElementById(id)?.classList.add('hidden')); }
     function showStoreView(pushState = true, shouldScroll = true) {
       currentProductId = null;
       if (pushState) history.pushState({ view: 'store' }, '', '#store');
@@ -859,15 +1090,28 @@
             }).join('')}
           </div>
 
-          <form onsubmit="submitOrder(event)" class="bg-sand-100 border border-sand-200 rounded-3xl p-5 space-y-4 text-xs">
-            <input required type="text" placeholder="${dict.checkout_name}" class="w-full bg-sand-50 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
-            <input required type="tel" placeholder="${dict.checkout_phone}" dir="ltr" class="w-full bg-sand-50 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
-            <input type="email" placeholder="${dict.checkout_email_opt}" dir="ltr" class="w-full bg-sand-50 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+          <form onsubmit="submitOrder(event)" class="bg-sand-100 border border-sand-200 rounded-3xl p-5 space-y-3.5 text-xs">
+            ${!sessionUser ? `<div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-3 font-bold flex items-center justify-between gap-2"><span>${dict.login_required_msg}</span><button type="button" onclick="openAuthModal()" class="bg-charcoal-900 text-sand-50 px-3 py-1.5 rounded-xl cursor-pointer shrink-0">${dict.sign_in}</button></div>` : ''}
+
+            <input id="checkout-name" required type="text" placeholder="${dict.checkout_name}" class="w-full bg-sand-50 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+
+            <div class="grid grid-cols-[120px_1fr] gap-2">
+              <select id="checkout-country" class="bg-sand-50 border border-sand-300 rounded-2xl px-2.5 py-2.5 font-extrabold" dir="ltr">
+                <option value="EG">🇪🇬 +20</option>
+                <option value="US">🇺🇸 +1</option>
+                <option value="FR">🇫🇷 +33</option>
+              </select>
+              <input id="checkout-phone" required type="tel" placeholder="1095516068" dir="ltr" class="w-full bg-sand-50 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+            </div>
+
+            <input id="checkout-email" type="email" placeholder="${dict.checkout_email_opt}" dir="ltr" class="w-full bg-sand-50 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
 
             <div class="flex items-center gap-2">
               <input id="checkout-address" required type="text" placeholder="${dict.checkout_address}" class="flex-1 bg-sand-50 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
               <button type="button" onclick="openMapModal()" class="px-3.5 py-2.5 rounded-2xl bg-charcoal-900 text-sand-50 font-extrabold press-anim cursor-pointer shrink-0">${dict.map_pick}</button>
             </div>
+
+            <div id="checkout-error" class="hidden text-rose-700 bg-rose-50 border border-rose-200 rounded-2xl px-3 py-2 font-bold"></div>
 
             <div class="space-y-1.5">
               <div class="font-bold">${dict.trust_delivery_title}</div>
@@ -906,11 +1150,12 @@
       else if (state.view === 'favorites') openFavoritesPage(false, false);
       else if (state.view === 'details') openDetailsPage(false, false);
       else if (state.view === 'bag') openBagPage(false, false);
+      else if (state.view === 'orders') openOrdersPage(false, false);
     });
 
     function toggleSmoothCard(ddId, chevId) { document.getElementById(ddId).classList.toggle('is-open'); document.getElementById(chevId).classList.toggle('is-open'); }
     function toggleLangMenu() { document.getElementById('lang-menu').classList.toggle('hidden'); }
-    function selectLang(lang) { currentLang = I18N[lang] ? lang : 'ar'; localStorage.setItem('barsh-lang', currentLang); document.getElementById('lang-menu').classList.add('hidden'); applyTranslations(); if (currentProductId) openProductPage(currentProductId, false, false); if (!document.getElementById('bag-page').classList.contains('hidden')) openBagPage(false, false); }
+    function selectLang(lang) { currentLang = I18N[lang] ? lang : 'ar'; localStorage.setItem('barsh-lang', currentLang); document.getElementById('lang-menu').classList.add('hidden'); applyTranslations(); if (currentProductId) openProductPage(currentProductId, false, false); if (!document.getElementById('bag-page').classList.contains('hidden')) openBagPage(false, false); if (!document.getElementById('orders-page').classList.contains('hidden')) renderOrdersList(); }
     function renderLangMenu() {
       const m = LANG_META[currentLang] || LANG_META.ar;
       document.getElementById('lang-btn-flag').innerHTML = FLAGS[currentLang] || FLAGS.ar;
@@ -926,12 +1171,12 @@
     }
     function openContactModal() { const m = document.getElementById('contact-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeContactModal() { const m = document.getElementById('contact-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function openAuthModal() {
+    function openAuthModal(notice = '') {
       const dict = t();
       const body = document.getElementById('auth-modal-body');
       body.innerHTML = sessionUser
-        ? `<div class="space-y-3"><h3 class="text-xl font-extrabold">${sessionUser.name}</h3><button type="button" onclick="logoutAccount(); closeAuthModal();" class="w-full bg-charcoal-900 text-sand-50 font-bold py-3 rounded-2xl text-sm cursor-pointer">${dict.logout}</button></div>`
-        : `<form onsubmit="handleLogin(event)" class="space-y-3"><h3 class="text-xl font-extrabold">${dict.sign_in}</h3><input id="login-email" required type="email" placeholder="Email" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 text-sm" /><input id="login-pin" type="password" placeholder="Password" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 text-sm" /><button type="submit" class="w-full bg-charcoal-900 text-sand-50 font-bold py-3 rounded-2xl text-sm cursor-pointer">${dict.sign_in}</button></form>`;
+        ? `<div class="space-y-3"><h3 class="text-xl font-extrabold">${sessionUser.name}</h3><div class="text-xs text-charcoal-500">${sessionUser.email}</div><button type="button" onclick="logoutAccount(); closeAuthModal();" class="w-full bg-charcoal-900 text-sand-50 font-bold py-3 rounded-2xl text-sm cursor-pointer">${dict.logout}</button></div>`
+        : `<form onsubmit="handleLogin(event)" class="space-y-3"><h3 class="text-xl font-extrabold">${dict.sign_in}</h3>${notice ? `<div class="text-xs bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-3 font-bold">${notice}</div>` : ''}<input id="login-email" required type="email" placeholder="Email" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 text-sm" /><input id="login-pin" type="password" placeholder="Password" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 text-sm" /><button type="submit" class="w-full bg-charcoal-900 text-sand-50 font-bold py-3 rounded-2xl text-sm cursor-pointer">${dict.sign_in}</button></form>`;
       const m = document.getElementById('auth-modal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
     function closeAuthModal() { const m = document.getElementById('auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
@@ -942,6 +1187,7 @@
       sessionUser = (email === OWNER_ACCOUNT.email && pin === OWNER_ACCOUNT.pin) ? { email, name: 'BARSH Owner', role: 'owner' } : { email, name: email.split('@')[0], role: 'customer' };
       localStorage.setItem('barsh-session', JSON.stringify(sessionUser));
       syncAuthUI(); closeAuthModal();
+      if (pendingAfterAuth) { const fn = pendingAfterAuth; pendingAfterAuth = null; fn(); }
     }
     function logoutAccount() { sessionUser = null; localStorage.removeItem('barsh-session'); syncAuthUI(); }
     function syncAuthUI() {
