@@ -467,11 +467,11 @@
 
   <script>
     const SUPABASE_CONFIG = {
-      url: 'https://YOUR-PROJECT-REF.supabase.co',
-      anonKey: 'YOUR-SUPABASE-ANON-KEY',
-      otpFunction: '' // اختياري: رابط Edge Function لو عايز إرسال OTP حقيقي من السيرفر
+      url: 'https://agemefhargkskevmxdub.supabase.co',
+      anonKey: 'sb_publishable_CtoTXtVG3r0HSv5yD-uH-w_4XnO4frE',
+      otpFunction: '' // اختياري: رابط Edge Function لو عايز إرسال OTP مخصص من السيرفر
     };
-    const supabaseClient = (window.supabase && SUPABASE_CONFIG.url.startsWith('https://') && !SUPABASE_CONFIG.url.includes('YOUR-PROJECT-REF'))
+    const supabaseClient = (window.supabase && SUPABASE_CONFIG.url.startsWith('https://') && SUPABASE_CONFIG.anonKey)
       ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
       : null;
 
@@ -1238,15 +1238,18 @@
         if (!error) {
           sentOtpEmail = email;
           sentOtpCode = '__SUPABASE_OTP__';
-          notice.textContent = `تم طلب إرسال كود/رابط التحقق إلى ${email} عبر Supabase.`;
+          notice.textContent = `تم إرسال كود/رابط التحقق إلى ${email} عبر Supabase (راجع Inbox وSpam).`;
           notice.className = 'text-xs bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl p-3 font-bold';
           return;
         }
+        notice.textContent = `تعذر إرسال الكود عبر Supabase: ${error.message}`;
+        notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
+        return;
       }
 
       sentOtpCode = String(Math.floor(100000 + Math.random() * 900000));
       sentOtpEmail = email;
-      notice.textContent = `Supabase غير مربوط بعد (وضع معاينة محلي) — الكود: ${sentOtpCode}`;
+      notice.textContent = `وضع معاينة محلي — الكود: ${sentOtpCode}`;
       notice.className = 'text-xs bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-3 font-bold';
     }
 
@@ -1318,7 +1321,7 @@
                 <input id="reg-email" required type="email" placeholder="Email" dir="ltr" class="flex-1 bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
                 <button type="button" onclick="sendEmailOtp()" class="px-3 py-2.5 rounded-2xl bg-sand-200 hover:bg-sand-300 font-extrabold cursor-pointer shrink-0">${dict.get_code}</button>
               </div>
-              <input id="reg-otp" required type="text" inputmode="numeric" maxlength="6" placeholder="OTP Code (6 digits)" dir="ltr" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+              <input id="reg-otp" required type="text" inputmode="numeric" maxlength="8" placeholder="OTP Code" dir="ltr" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
               <input id="reg-pass" required type="password" minlength="6" placeholder="Password" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
               <button type="submit" class="w-full bg-charcoal-900 text-sand-50 font-extrabold py-3 rounded-2xl text-sm cursor-pointer">${dict.create_account}</button>
             </form>
@@ -1359,7 +1362,7 @@
 
     function closeAuthModal() { const m = document.getElementById('auth-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
-    function handleRegister(e) {
+    async function handleRegister(e) {
       e.preventDefault();
       const name = document.getElementById('reg-name').value.trim();
       const country = document.getElementById('reg-country').value;
@@ -1379,14 +1382,6 @@
         notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
         return;
       }
-      const otpValid = (sentOtpCode === '__SERVER_VERIFIED__' || sentOtpCode === '__SUPABASE_OTP__')
-        ? /^\d{6}$/.test(otp)
-        : (sentOtpCode && sentOtpEmail === email && otp === sentOtpCode);
-      if (!otpValid) {
-        notice.textContent = 'كود التحقق غير صحيح. اضغط احصل على كود أولاً.';
-        notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
-        return;
-      }
 
       const users = getUsersStore();
       const phoneKey = `${country}:${normalizePhone(country, phone)}`;
@@ -1399,6 +1394,25 @@
         notice.textContent = 'رقم الموبايل هذا مستخدم بالفعل على حساب آخر.';
         notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
         return;
+      }
+
+      if (sentOtpCode === '__SUPABASE_OTP__' && supabaseClient) {
+        const { error: otpErr } = await supabaseClient.auth.verifyOtp({ email, token: otp, type: 'email' });
+        if (otpErr) {
+          notice.textContent = `الكود غير صحيح: ${otpErr.message}`;
+          notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
+          return;
+        }
+        await supabaseClient.auth.updateUser({ password: pass, data: { full_name: name, country, phone } });
+      } else {
+        const otpValid = sentOtpCode === '__SERVER_VERIFIED__'
+          ? /^\d{6,8}$/.test(otp)
+          : (sentOtpCode && sentOtpEmail === email && otp === sentOtpCode);
+        if (!otpValid) {
+          notice.textContent = 'كود التحقق غير صحيح. اضغط احصل على كود أولاً.';
+          notice.className = 'text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-2xl p-3 font-bold';
+          return;
+        }
       }
 
       const newUser = { email, name, country, phone, phoneKey, pass, role: 'customer' };
