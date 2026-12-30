@@ -40,156 +40,121 @@
   </script>
   <style>
     :root {
-      --barsh-glow-light: radial-gradient(circle at 50% 18%, rgba(196, 175, 146, 0.28), transparent 62%);
-      --barsh-glow-dark: radial-gradient(circle at 50% 15%, rgba(196, 175, 146, 0.14), transparent 65%);
-      --barsh-card-shadow-light: 0 18px 40px -24px rgba(0, 0, 0, 0.35);
-      --barsh-card-shadow-dark: 0 24px 55px -28px rgba(0, 0, 0, 0.65);
-      --barsh-radius-card: 2rem;
-      --barsh-radius-panel: 1.5rem;
+      --barsh-glow-light: radial-gradient(circle at 50% 18%, rgba(196, 175, 146, 0.3), transparent 62%);
+      --barsh-glow-dark: radial-gradient(circle at 50% 15%, rgba(196, 175, 146, 0.16), transparent 65%);
       --barsh-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { font-family: 'Inter', 'Cairo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-size: clamp(14px, 1vw, 16px); }
+    html[lang="ar"] body { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
+    .atelier-canvas { background-image: var(--barsh-glow-light); }
+    html.dark .atelier-canvas { background-image: var(--barsh-glow-dark); }
 
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
+    /* Intro Shuttle Stage (First screen before scroll) */
+    .intro-stage {
+      min-height: calc(100vh - 5rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      position: relative;
+      overflow: hidden;
+      transition: opacity 0.55s var(--barsh-ease), transform 0.65s var(--barsh-ease);
+    }
+    .intro-stage.is-dismissed {
+      opacity: 0;
+      transform: translateY(-48px) scale(0.96);
+      pointer-events: none;
+      min-height: 0;
+      height: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .shuttle-track {
+      width: min(560px, 92vw);
+      transform-style: preserve-3d;
+      animation: barshShuttle3D 4.8s ease-in-out infinite;
+    }
+    @keyframes barshShuttle3D {
+      0% { transform: translateX(-14%) rotateY(-22deg) rotateX(6deg); }
+      50% { transform: translateX(14%) rotateY(22deg) rotateX(-6deg); }
+      100% { transform: translateX(-14%) rotateY(-22deg) rotateX(6deg); }
     }
 
-    body {
-      font-family: 'Inter', 'Cairo', system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      font-size: clamp(14px, 1vw, 16px);
+    /* 3D Page Transitions */
+    .page-3d-enter {
+      animation: pageEnter3D 0.48s var(--barsh-ease) forwards;
+      transform-origin: center top;
+    }
+    @keyframes pageEnter3D {
+      0% { opacity: 0; transform: perspective(1200px) rotateX(8deg) translateY(28px) scale(0.97); }
+      100% { opacity: 1; transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1); }
     }
 
-    html[lang="ar"] body {
-      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+    /* Free 3D A-Sculpture */
+    .cube-3d-stage { perspective: 1200px; touch-action: none; user-select: none; }
+    .cube-3d-rig {
+      transform-style: preserve-3d;
+      transition: transform 0.08s linear;
+      position: relative;
+      width: 190px;
+      height: 190px;
+    }
+    .cube-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.75rem;
+      border: 1px solid rgba(196, 175, 146, 0.45);
+      background: linear-gradient(145deg, rgba(250, 248, 245, 0.92), rgba(214, 199, 178, 0.65));
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backface-visibility: visible;
+      box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.35);
+    }
+    html.dark .cube-face {
+      background: linear-gradient(145deg, rgba(36, 35, 32, 0.92), rgba(14, 14, 13, 0.94));
+      border-color: rgba(196, 175, 146, 0.35);
+      box-shadow: inset 0 0 24px rgba(196, 175, 146, 0.08);
     }
 
-    .atelier-canvas {
-      background-image: var(--barsh-glow-light);
-    }
-
-    html.dark .atelier-canvas {
-      background-image: var(--barsh-glow-dark);
-    }
-
-    .fade-in {
-      animation: fadeIn 0.26s var(--barsh-ease) forwards;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .press-anim {
-      transition: transform 0.16s var(--barsh-ease), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .press-anim:active {
-      transform: scale(0.96);
-    }
-
-    .tilt-scene {
-      perspective: 1100px;
-    }
-
+    /* Card 3D Tilt */
+    .tilt-scene { perspective: 1100px; }
     .tilt-card {
       transform-style: preserve-3d;
-      transition: transform 0.18s var(--barsh-ease), box-shadow 0.25s ease;
+      transition: transform 0.16s var(--barsh-ease), box-shadow 0.25s ease;
       will-change: transform;
       --mx: 50%;
       --my: 50%;
     }
-
     .tilt-card::after {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22), transparent 55%);
+      background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.24), transparent 55%);
       opacity: 0;
       transition: opacity 0.2s ease;
     }
+    .tilt-card:hover::after { opacity: 1; }
+    .tilt-layer-back { transform: translateZ(14px); }
+    .tilt-layer-mid { transform: translateZ(36px); }
+    .tilt-layer-front { transform: translateZ(54px); }
 
-    .tilt-card:hover::after {
-      opacity: 1;
-    }
-
-    .tilt-layer-back {
-      transform: translateZ(14px);
-    }
-
-    .tilt-layer-mid {
-      transform: translateZ(34px);
-    }
-
-    .tilt-layer-front {
-      transform: translateZ(52px);
-    }
-
+    .press-anim { transition: transform 0.16s var(--barsh-ease), box-shadow 0.2s ease, background-color 0.2s ease; }
+    .press-anim:active { transform: scale(0.96); }
     .smooth-dropdown {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transform: translateY(-6px);
+      display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(-6px);
       transition: grid-template-rows 0.32s var(--barsh-ease), opacity 0.26s ease, transform 0.32s var(--barsh-ease);
       pointer-events: none;
     }
-
-    .smooth-dropdown.is-open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .smooth-dropdown > div {
-      overflow: hidden;
-    }
-
-    .chev-icon {
-      transition: transform 0.26s var(--barsh-ease);
-    }
-
-    .chev-icon.is-open {
-      transform: rotate(180deg);
-    }
-
-    .barsh-divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(166, 142, 111, 0.35), transparent);
-    }
-
-    .barsh-badge-pill {
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
-
-    .barsh-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-
-    .barsh-scroll::-webkit-scrollbar-thumb {
-      background: rgba(166, 142, 111, 0.45);
-      border-radius: 999px;
-    }
-
-    .barsh-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .tilt-card,
-      .press-anim,
-      .fade-in,
-      .smooth-dropdown,
-      .chev-icon {
-        transition: none !important;
-        animation: none !important;
-      }
-    }
+    .smooth-dropdown.is-open { grid-template-rows: 1fr; opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .smooth-dropdown > div { overflow: hidden; }
+    .chev-icon { transition: transform 0.26s var(--barsh-ease); }
+    .chev-icon.is-open { transform: rotate(180deg); }
   </style>
 </head>
 <body id="top" class="atelier-canvas bg-sand-50 text-charcoal-900 dark:bg-charcoal-950 dark:text-sand-50 transition-colors duration-300 w-full min-h-screen flex flex-col">
@@ -197,7 +162,7 @@
   <!-- Header (Preserved Brand & Top Controls) -->
   <header class="sticky top-0 z-40 bg-sand-50/90 dark:bg-charcoal-950/90 backdrop-blur-md border-b border-sand-200/90 dark:border-charcoal-800/90 transition-colors w-full">
     <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-3">
-      <button type="button" onclick="showStoreView()" aria-label="BARSH" class="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 shrink press-anim cursor-pointer text-start">
+      <button type="button" onclick="showStoreView(true)" aria-label="BARSH" class="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 shrink press-anim cursor-pointer text-start">
         <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-7 sm:h-10 w-auto object-contain block dark:invert dark:opacity-95 shrink-0" />
         <div class="flex flex-col leading-tight min-w-0">
           <span class="font-extrabold text-xs sm:text-lg tracking-widest text-charcoal-900 dark:text-white truncate" dir="ltr">BARSH</span>
@@ -244,25 +209,74 @@
   </header>
 
   <!-- Main Storefront View -->
-  <main id="store-view" class="w-full flex-1 fade-in">
-    <!-- Hero + Filter Bar -->
-    <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
-      <div class="space-y-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand-100 dark:bg-charcoal-900 border border-sand-300/80 dark:border-charcoal-700 text-[10px] font-extrabold tracking-[0.22em] uppercase text-sand-600 dark:text-sand-400" dir="ltr">
-          <span>3D CAPSULE</span>
-          <span>•</span>
-          <span>12 PIECES</span>
+  <main id="store-view" class="w-full flex-1 page-3d-enter">
+
+    <!-- 1. Shuttle Intro Stage (Moves back & forth until user scrolls) -->
+    <section id="intro-stage" class="intro-stage px-4 text-center">
+      <div class="shuttle-track flex flex-col items-center gap-4">
+        <div class="px-4 py-1.5 rounded-full border border-sand-300 dark:border-charcoal-700 bg-sand-100/80 dark:bg-charcoal-900/80 text-[10px] font-extrabold tracking-[0.26em] uppercase text-sand-600 dark:text-sand-400" dir="ltr">
+          BARSH SHUTTLE 3D
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight" dir="ltr">ADAPT. MOVE. COMMAND.</h1>
-        <p data-i18n="hero_3d_sub" class="text-xs sm:text-sm text-charcoal-500 dark:text-sand-300 max-w-xl">
-          12 أيقونة ثلاثية الأبعاد تفاعلية — حرّك الماوس أو إصبعك على أي مربع لقياس العمق، واضغط للمعاينة والإضافة.
-        </p>
+        <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-24 sm:h-32 w-auto object-contain dark:invert dark:opacity-95 drop-shadow-[0_24px_45px_rgba(0,0,0,0.28)]" />
+        <div class="text-2xl sm:text-4xl font-extrabold tracking-[0.22em]" dir="ltr">BARSH</div>
       </div>
 
+      <button type="button" onclick="dismissIntroStage()" class="mt-10 inline-flex flex-col items-center gap-1.5 text-xs font-extrabold text-charcoal-600 dark:text-sand-300 press-anim cursor-pointer">
+        <span data-i18n="scroll_to_enter">اسكرول لتحت للدخول للمنتجات</span>
+        <span class="text-base animate-bounce">↓</span>
+      </button>
+    </section>
+
+    <!-- 2. Center 3D "A" Sculpture (Drag in any direction) -->
+    <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 flex flex-col items-center gap-5">
+      <div class="text-center space-y-1">
+        <div class="text-[10px] font-extrabold tracking-[0.25em] uppercase text-sand-600 dark:text-sand-400" dir="ltr">3D / 4D / 5D RIG</div>
+        <h2 data-i18n="a_rig_title" class="text-xl sm:text-2xl font-extrabold">مجسم حرف A — حرّكه في أي اتجاه</h2>
+      </div>
+
+      <div id="a-cube-stage" class="cube-3d-stage py-4 flex items-center justify-center cursor-grab active:cursor-grabbing">
+        <div id="a-cube-rig" class="cube-3d-rig">
+          <div class="cube-face" style="transform: translateZ(95px);">
+            <span class="text-7xl font-extrabold tracking-tight" dir="ltr">A</span>
+          </div>
+          <div class="cube-face" style="transform: rotateY(180deg) translateZ(95px);">
+            <span class="text-xs font-extrabold tracking-[0.28em]" dir="ltr">BARSH</span>
+          </div>
+          <div class="cube-face" style="transform: rotateY(90deg) translateZ(95px);">
+            <span class="text-5xl font-extrabold opacity-80" dir="ltr">A</span>
+          </div>
+          <div class="cube-face" style="transform: rotateY(-90deg) translateZ(95px);">
+            <span class="text-5xl font-extrabold opacity-80" dir="ltr">A</span>
+          </div>
+          <div class="cube-face" style="transform: rotateX(90deg) translateZ(95px);">
+            <span class="text-[11px] font-extrabold tracking-[0.22em]" dir="ltr">TOP</span>
+          </div>
+          <div class="cube-face" style="transform: rotateX(-90deg) translateZ(95px);">
+            <span class="text-[11px] font-extrabold tracking-[0.22em]" dir="ltr">BASE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
+        <button type="button" onclick="nudgeCube(0, 45)" class="px-3.5 py-2 rounded-2xl bg-sand-100 dark:bg-charcoal-900 border border-sand-300 dark:border-charcoal-700 press-anim cursor-pointer">↺ Y</button>
+        <button type="button" onclick="nudgeCube(45, 0)" class="px-3.5 py-2 rounded-2xl bg-sand-100 dark:bg-charcoal-900 border border-sand-300 dark:border-charcoal-700 press-anim cursor-pointer">↻ X</button>
+        <button type="button" onclick="toggleCubeAutoSpin()" id="cube-spin-btn" class="px-3.5 py-2 rounded-2xl bg-sand-200 dark:bg-charcoal-800 press-anim cursor-pointer">Auto 3D</button>
+        <button type="button" onclick="resetCube()" class="px-3.5 py-2 rounded-2xl bg-charcoal-900 dark:bg-sand-50 text-sand-50 dark:text-charcoal-900 press-anim cursor-pointer">Reset</button>
+      </div>
+    </section>
+
+    <!-- 3. Filter Bar -->
+    <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight" dir="ltr">ADAPT. MOVE. COMMAND.</h1>
+        <p data-i18n="hero_3d_sub" class="text-xs sm:text-sm text-charcoal-500 dark:text-sand-300 mt-1">
+          12 أيقونة 3D — جنب كل منتج زر «معاينة 3D» لتحريك القطعة بحرية.
+        </p>
+      </div>
       <div id="category-filters" class="flex flex-wrap items-center gap-2"></div>
     </section>
 
-    <!-- 12 Interactive 3D Product Icons Grid -->
+    <!-- 4. 12 Interactive 3D Product Cards -->
     <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
       <div id="products-3d-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
     </section>
@@ -329,7 +343,7 @@
   </main>
 
   <!-- Secondary Pages -->
-  <section id="sweatshirts-page" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in space-y-6">
+  <section id="sweatshirts-page" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 page-3d-enter space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
       <h1 data-i18n="sweatshirts_page_title" class="text-2xl sm:text-3xl font-extrabold">سويتش شيرتات وسحابات</h1>
       <button type="button" onclick="showStoreView()" class="inline-flex items-center gap-2 bg-sand-100 dark:bg-charcoal-800 border border-sand-300 dark:border-charcoal-700 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
@@ -339,7 +353,7 @@
     <div id="sweatshirts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
-  <section id="logo-editions-page" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in space-y-6">
+  <section id="logo-editions-page" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 page-3d-enter space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
       <h1 data-i18n="logo_editions_title" class="text-2xl sm:text-3xl font-extrabold">إصدار barsh-black-1 وbarsh-white-1</h1>
       <button type="button" onclick="showStoreView()" class="inline-flex items-center gap-2 bg-sand-100 dark:bg-charcoal-800 border border-sand-300 dark:border-charcoal-700 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
@@ -349,7 +363,7 @@
     <div id="editions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
   </section>
 
-  <section id="details-page" class="hidden w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in space-y-6">
+  <section id="details-page" class="hidden w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 page-3d-enter space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
       <div>
         <h1 data-i18n="hero_line1" class="text-2xl sm:text-3xl font-extrabold">إشراقة جديدة</h1>
@@ -399,7 +413,7 @@
     </div>
   </section>
 
-  <section id="bag-page" class="hidden w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in space-y-6">
+  <section id="bag-page" class="hidden w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 page-3d-enter space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 dark:border-charcoal-800 pb-4">
       <div>
         <h1 data-i18n="bag_page_title" class="text-2xl sm:text-3xl font-extrabold">الحقيبة وخدمات الدفع</h1>
@@ -412,9 +426,9 @@
     <div id="bag-page-body" class="space-y-6"></div>
   </section>
 
-  <!-- 3D Quick Preview Modal -->
-  <div id="preview-3d-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-950/75 backdrop-blur-md p-4">
-    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-[2rem] max-w-xl w-full p-6 sm:p-8 relative fade-in space-y-5">
+  <!-- 3D Turntable Product Preview Modal -->
+  <div id="preview-3d-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-950/80 backdrop-blur-md p-4">
+    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-[2rem] max-w-2xl w-full p-6 sm:p-8 relative page-3d-enter space-y-5">
       <button type="button" onclick="closePreviewModal()" aria-label="Close" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center press-anim cursor-pointer">✕</button>
       <div id="preview-3d-body" class="space-y-5"></div>
     </div>
@@ -422,7 +436,7 @@
 
   <!-- Contact Modal -->
   <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/65 backdrop-blur-sm p-4">
-    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-md w-full p-6 relative fade-in space-y-4">
+    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-md w-full p-6 relative page-3d-enter space-y-4">
       <button type="button" onclick="closeContactModal()" aria-label="Close" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center press-anim cursor-pointer">✕</button>
       <h3 data-i18n="nav_contact" class="text-xl font-extrabold">تواصل معنا</h3>
       <p data-i18n="contact_note" class="text-xs text-charcoal-500 dark:text-sand-300">واتساب وإنستجرام مفعّلان حالياً؛ باقي القنوات قيد الإضافة</p>
@@ -439,7 +453,7 @@
 
   <!-- Fit Engine Modal -->
   <div id="fit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/65 backdrop-blur-sm p-4">
-    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-lg w-full p-6 sm:p-7 relative fade-in space-y-5">
+    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-lg w-full p-6 sm:p-7 relative page-3d-enter space-y-5">
       <button type="button" onclick="closeFitEngineModal()" aria-label="Close" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center press-anim cursor-pointer">✕</button>
       <h3 data-i18n="fit_engine_title" class="text-xl font-extrabold">حاسبة المقاس الذكية</h3>
       <form onsubmit="calculateFitEngine(event)" class="space-y-3 text-xs">
@@ -471,7 +485,7 @@
 
   <!-- Auth Modal -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/65 backdrop-blur-sm p-4">
-    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-md w-full p-6 sm:p-7 relative fade-in space-y-4">
+    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-md w-full p-6 sm:p-7 relative page-3d-enter space-y-4">
       <button type="button" onclick="closeAuthModal()" aria-label="Close" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center press-anim cursor-pointer">✕</button>
       <div id="auth-modal-body"></div>
     </div>
@@ -479,7 +493,7 @@
 
   <!-- Policy Modal -->
   <div id="policy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/65 backdrop-blur-sm p-4">
-    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-xl w-full max-h-[85vh] overflow-y-auto shadow-2xl fade-in relative p-6 sm:p-7">
+    <div class="bg-sand-50 dark:bg-charcoal-900 border border-sand-200 dark:border-charcoal-800 rounded-3xl max-w-xl w-full max-h-[85vh] overflow-y-auto shadow-2xl page-3d-enter relative p-6 sm:p-7">
       <button id="close-policy-btn" type="button" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center press-anim cursor-pointer">✕</button>
       <div id="policy-content" class="space-y-4"></div>
     </div>
@@ -526,8 +540,9 @@
 
     const I18N = {
       ar: {
-        atelier: 'أتيليه القاهرة', hero_3d_sub: '12 أيقونة ثلاثية الأبعاد تفاعلية — حرّك الماوس أو إصبعك على أي مربع لقياس العمق، واضغط للمعاينة والإضافة.',
-        nav_sweatshirts: 'السويتش شيرتات', nav_logo_editions: 'إصدار اللوجو', nav_details: 'التفاصيل', nav_policy: 'الشروط والأحكام', nav_contact: 'تواصل معنا',
+        atelier: 'أتيليه القاهرة', scroll_to_enter: 'اسكرول لتحت للدخول للمنتجات', a_rig_title: 'مجسم حرف A — حرّكه في أي اتجاه',
+        hero_3d_sub: '12 أيقونة 3D — جنب كل منتج زر «معاينة 3D» لتحريك القطعة بحرية.',
+        preview_3d_btn: 'معاينة 3D', nav_sweatshirts: 'السويتش شيرتات', nav_logo_editions: 'إصدار اللوجو', nav_details: 'التفاصيل', nav_policy: 'الشروط والأحكام', nav_contact: 'تواصل معنا',
         sweatshirts_page_title: 'سويتش شيرتات وسحابات', logo_editions_title: 'إصدار barsh-black-1 وbarsh-white-1',
         contact_note: 'واتساب وإنستجرام مفعّلان حالياً؛ باقي القنوات قيد الإضافة', ch_whatsapp: 'واتساب', ch_instagram: 'إنستجرام',
         theme_dark: 'داكن', theme_light: 'فاتح', bag: 'الحقيبة', bag_page_title: 'الحقيبة وخدمات الدفع', bag_sub: 'الدفع عند الاستلام مع إمكانية المعاينة', back_to_store: 'العودة للتشكيلة',
@@ -550,8 +565,9 @@
         }
       },
       en: {
-        atelier: 'Cairo Atelier', hero_3d_sub: '12 interactive 3D icons — move pointer to tilt depth, tap to preview and add.',
-        nav_sweatshirts: 'Sweatshirts', nav_logo_editions: 'Logo Editions', nav_details: 'Details', nav_policy: 'Terms & Policy', nav_contact: 'Contact Us',
+        atelier: 'Cairo Atelier', scroll_to_enter: 'Scroll down to enter products', a_rig_title: '3D Letter A — Drag in any direction',
+        hero_3d_sub: '12 3D icons — each piece includes a 3D Preview button for free rotation.',
+        preview_3d_btn: '3D Preview', nav_sweatshirts: 'Sweatshirts', nav_logo_editions: 'Logo Editions', nav_details: 'Details', nav_policy: 'Terms & Policy', nav_contact: 'Contact Us',
         sweatshirts_page_title: 'Sweatshirts & Zip-Ups', logo_editions_title: 'barsh-black-1 & barsh-white-1 Editions',
         contact_note: 'WhatsApp & Instagram are active now; other channels coming soon', ch_whatsapp: 'WhatsApp', ch_instagram: 'Instagram',
         theme_dark: 'Dark', theme_light: 'Light', bag: 'Bag', bag_page_title: 'Bag & Payment Services', bag_sub: 'Cash on delivery with inspection', back_to_store: 'Back to Store',
@@ -583,6 +599,35 @@
     let customersStore = JSON.parse(localStorage.getItem('barsh-customers') || '[]');
     let ownerTab = 'orders';
     let showLastOrdersRegistry = true;
+    let introDismissed = false;
+
+    /* Intro Stage dismiss on scroll */
+    function dismissIntroStage() {
+      if (introDismissed) return;
+      introDismissed = true;
+      document.getElementById('intro-stage')?.classList.add('is-dismissed');
+    }
+    window.addEventListener('scroll', () => { if (window.scrollY > 40) dismissIntroStage(); }, { passive: true });
+
+    /* Center 3D A-Cube Free Drag + Auto Spin */
+    let cubeRx = -14, cubeRy = 26, cubeAutoSpin = true, cubeDragging = false, cubeLastX = 0, cubeLastY = 0;
+    const cubeRig = document.getElementById('a-cube-rig');
+    const cubeStage = document.getElementById('a-cube-stage');
+    function applyCubeTransform() { if (cubeRig) cubeRig.style.transform = `rotateX(${cubeRx}deg) rotateY(${cubeRy}deg)`; }
+    function nudgeCube(dx, dy) { cubeAutoSpin = false; cubeRx += dx; cubeRy += dy; applyCubeTransform(); }
+    function resetCube() { cubeRx = -14; cubeRy = 26; cubeAutoSpin = true; applyCubeTransform(); }
+    function toggleCubeAutoSpin() { cubeAutoSpin = !cubeAutoSpin; }
+
+    cubeStage?.addEventListener('pointerdown', (e) => { cubeDragging = true; cubeAutoSpin = false; cubeLastX = e.clientX; cubeLastY = e.clientY; cubeStage.setPointerCapture(e.pointerId); });
+    cubeStage?.addEventListener('pointermove', (e) => {
+      if (!cubeDragging) return;
+      cubeRy += (e.clientX - cubeLastX) * 0.65;
+      cubeRx -= (e.clientY - cubeLastY) * 0.65;
+      cubeLastX = e.clientX; cubeLastY = e.clientY;
+      applyCubeTransform();
+    });
+    cubeStage?.addEventListener('pointerup', () => { cubeDragging = false; });
+    setInterval(() => { if (cubeAutoSpin && !cubeDragging) { cubeRy = (cubeRy + 0.6) % 360; applyCubeTransform(); } }, 30);
 
     function t() { return I18N[currentLang] || I18N.ar; }
     function updateBadge() { document.getElementById('cart-badge').textContent = String(bagItems.reduce((s, i) => s + i.qty, 0)); }
@@ -620,7 +665,7 @@
       const surface = p.tone === 'dark' ? 'bg-[#121211] text-white border-charcoal-800' : p.tone === 'sand' ? 'bg-[#EAE2D5] text-charcoal-900 border-sand-300' : 'bg-[#F4F0E8] text-charcoal-900 border-sand-200';
       return `
         <div class="tilt-scene">
-          <div role="button" tabindex="0" onclick="openPreviewModal('${p.id}')" onmousemove="handleTilt(event, this)" onmouseleave="resetTilt(this)" class="tilt-card relative rounded-[2rem] border p-5 flex flex-col justify-between gap-4 cursor-pointer shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] ${surface}">
+          <div onmousemove="handleTilt(event, this)" onmouseleave="resetTilt(this)" class="tilt-card relative rounded-[2rem] border p-5 flex flex-col justify-between gap-4 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] ${surface}">
             <div class="tilt-layer-back flex items-center justify-between text-[10px] font-extrabold tracking-[0.2em] uppercase opacity-75" dir="ltr">
               <span>${p.code} / ${p.tag}</span>
               <span>3D</span>
@@ -628,13 +673,16 @@
             <div class="tilt-layer-mid py-3 flex items-center justify-center">
               ${garmentSvg(p.tone)}
             </div>
-            <div class="tilt-layer-front flex items-center justify-between gap-2 pt-2 border-t border-current/10">
-              <div>
-                <div class="text-sm font-extrabold" dir="ltr">${p.id}</div>
-                <div class="text-[11px] opacity-75">${p.price} ${dict.egp}</div>
+            <div class="tilt-layer-front flex flex-col gap-2.5 pt-2 border-t border-current/10">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-extrabold" dir="ltr">${p.id}</div>
+                  <div class="text-[11px] opacity-75">${p.price} ${dict.egp}</div>
+                </div>
+                <button type="button" onclick="addToBag('${p.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-sand-400 text-charcoal-900 press-anim cursor-pointer">+</button>
               </div>
-              <button type="button" onclick="event.stopPropagation(); addToBag('${p.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-sand-400 text-charcoal-900 press-anim cursor-pointer">
-                +
+              <button type="button" onclick="openPreviewModal('${p.id}')" class="w-full py-2 rounded-xl text-xs font-extrabold bg-charcoal-900/10 dark:bg-white/10 hover:bg-charcoal-900/20 dark:hover:bg-white/20 press-anim cursor-pointer">
+                ${dict.preview_3d_btn}
               </button>
             </div>
           </div>
@@ -646,9 +694,7 @@
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
-      const rx = (0.5 - y) * 18;
-      const ry = (x - 0.5) * 18;
-      el.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      el.style.transform = `rotateX(${((0.5 - y) * 18).toFixed(2)}deg) rotateY(${((x - 0.5) * 18).toFixed(2)}deg)`;
       el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
       el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
     }
@@ -670,33 +716,61 @@
       updateBadge();
     }
 
+    /* Interactive 3D Turntable Modal */
+    let modalRx = 0, modalRy = 0, modalScale = 1, modalDragging = false, modalLastX = 0, modalLastY = 0;
     function openPreviewModal(id) {
       const prod = PRODUCTS_3D.find(x => x.id === id);
       if (!prod) return;
       const dict = t();
-      const note = currentLang === 'ar' ? prod.noteAr : prod.noteEn;
+      modalRx = 0; modalRy = 0; modalScale = 1;
       document.getElementById('preview-3d-body').innerHTML = `
-        <div class="flex flex-col sm:flex-row items-center gap-6">
-          <div class="w-48 h-56 rounded-3xl bg-sand-100 dark:bg-charcoal-800 flex items-center justify-center shrink-0">${garmentSvg(prod.tone)}</div>
-          <div class="space-y-3 text-center sm:text-start flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+          <div id="turntable-stage" class="h-64 rounded-3xl bg-sand-100 dark:bg-charcoal-800 border border-sand-300 dark:border-charcoal-700 flex items-center justify-center cursor-grab active:cursor-grabbing select-none" style="perspective:1000px;touch-action:none;">
+            <div id="turntable-piece" style="transform-style:preserve-3d;transition:transform 0.08s linear;">${garmentSvg(prod.tone)}</div>
+          </div>
+          <div class="space-y-3">
             <div class="text-[11px] font-extrabold tracking-widest uppercase text-sand-600 dark:text-sand-400" dir="ltr">${prod.code} · ${prod.tag} · ${prod.fit}</div>
             <h3 class="text-2xl font-extrabold" dir="ltr">${prod.id}</h3>
-            <p class="text-xs text-charcoal-500 dark:text-sand-300 leading-relaxed">${note}</p>
-            <p class="text-[11px] font-bold text-sand-600 dark:text-sand-400">${prod.fabric}</p>
+            <p class="text-xs text-charcoal-500 dark:text-sand-300 leading-relaxed">${currentLang === 'ar' ? prod.noteAr : prod.noteEn}</p>
             <div class="text-lg font-extrabold">${prod.price} ${dict.egp}</div>
-            <div class="flex flex-wrap gap-2 pt-2 justify-center sm:justify-start">
-              <button type="button" onclick="addToBag('${prod.id}'); closePreviewModal();" class="bg-charcoal-900 dark:bg-sand-50 text-sand-50 dark:text-charcoal-900 text-xs font-extrabold px-5 py-2.5 rounded-2xl press-anim cursor-pointer">${dict.add_to_bag}</button>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+              <button type="button" onclick="setTurntable(0, 0)" class="px-2.5 py-1.5 rounded-xl bg-sand-200 dark:bg-charcoal-800 cursor-pointer">Front</button>
+              <button type="button" onclick="setTurntable(0, 180)" class="px-2.5 py-1.5 rounded-xl bg-sand-200 dark:bg-charcoal-800 cursor-pointer">Back</button>
+              <button type="button" onclick="setTurntable(14, 35)" class="px-2.5 py-1.5 rounded-xl bg-sand-200 dark:bg-charcoal-800 cursor-pointer">3/4</button>
+              <button type="button" onclick="zoomTurntable(0.15)" class="px-2.5 py-1.5 rounded-xl bg-sand-200 dark:bg-charcoal-800 cursor-pointer">+</button>
+              <button type="button" onclick="zoomTurntable(-0.15)" class="px-2.5 py-1.5 rounded-xl bg-sand-200 dark:bg-charcoal-800 cursor-pointer">−</button>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="button" onclick="addToBag('${prod.id}'); closePreviewModal();" class="flex-1 bg-charcoal-900 dark:bg-sand-50 text-sand-50 dark:text-charcoal-900 text-xs font-extrabold py-2.5 rounded-2xl press-anim cursor-pointer">${dict.add_to_bag}</button>
               <button type="button" onclick="closePreviewModal(); openFitEngineModal();" class="bg-sand-200 dark:bg-charcoal-800 text-xs font-bold px-4 py-2.5 rounded-2xl press-anim cursor-pointer">${dict.cta_size_engine}</button>
             </div>
           </div>
         </div>
       `;
+      const stage = document.getElementById('turntable-stage');
+      stage.addEventListener('pointerdown', (e) => { modalDragging = true; modalLastX = e.clientX; modalLastY = e.clientY; stage.setPointerCapture(e.pointerId); });
+      stage.addEventListener('pointermove', (e) => {
+        if (!modalDragging) return;
+        modalRy += (e.clientX - modalLastX) * 0.8;
+        modalRx -= (e.clientY - modalLastY) * 0.8;
+        modalLastX = e.clientX; modalLastY = e.clientY;
+        applyTurntable();
+      });
+      stage.addEventListener('pointerup', () => { modalDragging = false; });
       const m = document.getElementById('preview-3d-modal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
+    function applyTurntable() { const el = document.getElementById('turntable-piece'); if (el) el.style.transform = `scale(${modalScale}) rotateX(${modalRx}deg) rotateY(${modalRy}deg)`; }
+    function setTurntable(rx, ry) { modalRx = rx; modalRy = ry; applyTurntable(); }
+    function zoomTurntable(d) { modalScale = Math.min(1.5, Math.max(0.75, modalScale + d)); applyTurntable(); }
     function closePreviewModal() { const m = document.getElementById('preview-3d-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
     function hideAllPages() { ['store-view', 'sweatshirts-page', 'logo-editions-page', 'details-page', 'bag-page'].forEach(id => document.getElementById(id)?.classList.add('hidden')); }
-    function showStoreView() { hideAllPages(); document.getElementById('store-view').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function showStoreView(resetIntro = false) {
+      hideAllPages();
+      if (resetIntro) { introDismissed = false; document.getElementById('intro-stage')?.classList.remove('is-dismissed'); }
+      document.getElementById('store-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     function openSweatshirtsPage() { hideAllPages(); document.getElementById('sweatshirts-page').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function openLogoEditionsPage() { hideAllPages(); document.getElementById('logo-editions-page').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function openDetailsPage() { hideAllPages(); document.getElementById('details-page').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -800,6 +874,7 @@
       localStorage.setItem('barsh-theme', d ? 'dark' : 'light');
       applyTranslations();
     });
+    applyCubeTransform();
     applyTranslations();
   </script>
 </body>
