@@ -102,19 +102,19 @@
 
       <!-- Center BARSH Logo -->
       <div class="flex items-center justify-center">
-        <button type="button" onclick="showStoreView(true)" aria-label="BARSH" class="inline-flex items-center justify-center press-anim cursor-pointer px-2">
+        <button type="button" onclick="showStoreView(true, true)" aria-label="BARSH" class="inline-flex items-center justify-center press-anim cursor-pointer px-2">
           <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-7 sm:h-10 w-auto object-contain block" />
         </button>
       </div>
 
       <!-- Left in RTL: Favorites Heart + Bag -->
       <div class="flex items-center justify-end gap-1.5 sm:gap-2">
-        <button id="open-fav-btn" type="button" onclick="openFavoritesPage(true)" aria-label="Favorites" class="h-9 sm:h-10 relative inline-flex items-center justify-center gap-1.5 bg-sand-100 hover:bg-sand-200 text-charcoal-900 border border-sand-300 px-2.5 sm:px-3.5 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer shrink-0">
+        <button id="open-fav-btn" type="button" onclick="openFavoritesPage(true, true)" aria-label="Favorites" class="h-9 sm:h-10 relative inline-flex items-center justify-center gap-1.5 bg-sand-100 hover:bg-sand-200 text-charcoal-900 border border-sand-300 px-2.5 sm:px-3.5 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer shrink-0">
           <svg class="w-4 h-4 text-rose-600 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           <span id="fav-badge" class="bg-rose-600 text-white font-extrabold text-[10px] sm:text-[11px] min-w-[18px] h-[18px] px-1 rounded-full inline-flex items-center justify-center">0</span>
         </button>
 
-        <button id="open-cart-btn" type="button" onclick="openBagPage(true)" aria-label="Bag" class="h-9 sm:h-10 relative inline-flex items-center justify-center gap-1.5 bg-charcoal-900 hover:bg-charcoal-800 text-sand-50 px-2.5 sm:px-4 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer shrink-0">
+        <button id="open-cart-btn" type="button" onclick="openBagPage(true, true)" aria-label="Bag" class="h-9 sm:h-10 relative inline-flex items-center justify-center gap-1.5 bg-charcoal-900 hover:bg-charcoal-800 text-sand-50 px-2.5 sm:px-4 rounded-2xl text-xs sm:text-sm font-semibold press-anim cursor-pointer shrink-0">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
           <span data-i18n="bag" class="hidden sm:inline">الحقيبة</span>
           <span id="cart-badge" class="bg-sand-400 text-charcoal-900 font-extrabold text-[10px] sm:text-[11px] min-w-[18px] sm:min-w-[20px] h-[18px] sm:h-[20px] px-1 rounded-full inline-flex items-center justify-center shrink-0">0</span>
@@ -148,6 +148,7 @@
             </div>
           </div>
 
+          <button type="button" onclick="filterSalesFromDrawer()" class="w-full text-start px-4 py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-sm font-extrabold cursor-pointer" data-i18n="menu_sales">الخصومات</button>
           <button type="button" onclick="closeDrawer(); openPolicyModal();" class="w-full text-start px-4 py-3 rounded-2xl bg-sand-100 hover:bg-sand-200 text-sm font-bold cursor-pointer" data-i18n="policy_exchange_return">سياسة الاستبدال والاسترجاع</button>
           <button type="button" onclick="closeDrawer(); openContactModal();" class="w-full text-start px-4 py-3 rounded-2xl bg-sand-100 hover:bg-sand-200 text-sm font-bold cursor-pointer" data-i18n="nav_contact">تواصل معنا</button>
         </div>
@@ -202,7 +203,7 @@
           <div class="font-extrabold text-lg tracking-widest" dir="ltr">BARSH</div>
           <p class="text-xs text-charcoal-500" dir="ltr">MOVE. ADAPT. COMMAND.</p>
           <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs font-semibold pt-1">
-            <button type="button" onclick="openDetailsPage(true)" data-i18n="nav_details" class="underline underline-offset-4 cursor-pointer press-anim">التفاصيل</button>
+            <button type="button" onclick="openDetailsPage(true, true)" data-i18n="nav_details" class="underline underline-offset-4 cursor-pointer press-anim">التفاصيل</button>
             <span class="text-sand-300">•</span>
             <button type="button" onclick="openPolicyModal()" data-i18n="policy_exchange_return" class="underline underline-offset-4 cursor-pointer press-anim">سياسة الاستبدال والاسترجاع</button>
             <span class="text-sand-300">•</span>
@@ -235,7 +236,7 @@
   <section id="favorites-page" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 pb-4">
       <h1 data-i18n="favorites_title" class="text-2xl sm:text-3xl font-extrabold">المفضلة</h1>
-      <button type="button" onclick="showStoreView(true)" class="inline-flex items-center gap-2 bg-sand-100 border border-sand-300 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
+      <button type="button" onclick="showStoreView(true, true)" class="inline-flex items-center gap-2 bg-sand-100 border border-sand-300 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
         <span>←</span><span data-i18n="back_to_store">العودة للتشكيلة</span>
       </button>
     </div>
@@ -249,7 +250,7 @@
         <h1 data-i18n="hero_line1" class="text-2xl sm:text-3xl font-extrabold">إشراقة جديدة</h1>
         <p data-i18n="hero_sub" class="text-xs sm:text-sm text-charcoal-500 mt-1">نعيد بناء التجربة لنعود بدروبات وأكشنات مختلفة</p>
       </div>
-      <button type="button" onclick="showStoreView(true)" class="inline-flex items-center gap-2 bg-sand-100 border border-sand-300 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
+      <button type="button" onclick="showStoreView(true, true)" class="inline-flex items-center gap-2 bg-sand-100 border border-sand-300 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
         <span>←</span><span data-i18n="back_to_store">العودة للتشكيلة</span>
       </button>
     </div>
@@ -300,12 +301,59 @@
         <h1 data-i18n="bag_page_title" class="text-2xl sm:text-3xl font-extrabold">الحقيبة وخدمات الدفع</h1>
         <p data-i18n="bag_sub" class="text-xs sm:text-sm text-charcoal-500 mt-1">الدفع عند الاستلام مع إمكانية المعاينة</p>
       </div>
-      <button type="button" onclick="showStoreView(true)" class="inline-flex items-center gap-2 bg-sand-100 border border-sand-300 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
+      <button type="button" onclick="showStoreView(true, true)" class="inline-flex items-center gap-2 bg-sand-100 border border-sand-300 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold press-anim cursor-pointer">
         <span>←</span><span data-i18n="back_to_store">العودة للتشكيلة</span>
       </button>
     </div>
     <div id="bag-page-body" class="space-y-6"></div>
   </section>
+
+  <!-- Google Maps Building Picker Modal -->
+  <div id="map-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/65 backdrop-blur-sm p-4">
+    <div class="bg-sand-50 border border-sand-200 rounded-3xl max-w-lg w-full p-6 relative space-y-4">
+      <button type="button" onclick="closeMapModal()" aria-label="Close" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-sand-100 flex items-center justify-center press-anim cursor-pointer">✕</button>
+      <div class="space-y-1">
+        <h3 class="text-lg font-extrabold" data-i18n="map_title">تحديد المبنى من الخريطة</h3>
+        <p class="text-xs text-charcoal-500" data-i18n="map_sub">اختر المنطقة ورقم المبنى أو افتح خرائط جوجل ثم اضغط تأكيد</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div>
+          <label class="block font-bold mb-1" data-i18n="map_area">المنطقة</label>
+          <select id="map-area" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold">
+            <option value="حدائق المعادي، القاهرة">حدائق المعادي، القاهرة</option>
+            <option value="المعادي، القاهرة">المعادي، القاهرة</option>
+            <option value="مدينة نصر، القاهرة">مدينة نصر، القاهرة</option>
+            <option value="الدقي، الجيزة">الدقي، الجيزة</option>
+            <option value="شبرا الخيمة، القليوبية">شبرا الخيمة، القليوبية</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold mb-1" data-i18n="map_building">رقم/اسم المبنى</label>
+          <input id="map-building" type="text" placeholder="مبنى 14، شارع 9" class="w-full bg-sand-100 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-sand-300 bg-sand-100">
+        <iframe
+          title="Google Maps"
+          class="w-full h-52 border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Maadi,Cairo,Egypt&output=embed">
+        </iframe>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <a id="gmaps-ext-link" href="https://www.google.com/maps/search/?api=1&query=Cairo+Egypt" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold underline underline-offset-4">
+          Google Maps ↗
+        </a>
+        <button type="button" onclick="confirmMapAddress()" class="bg-charcoal-900 text-sand-50 text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-2xl press-anim cursor-pointer" data-i18n="map_confirm">
+          تأكيد العنوان
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Fit Calculator Modal -->
   <div id="fit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/65 backdrop-blur-sm p-4">
@@ -369,20 +417,21 @@
     const SOCIAL_LINKS = { whatsapp: 'https://wa.me/201095516068', instagram: 'https://www.instagram.com/barsh.eg/' };
     const OWNER_ACCOUNT = { email: 'ownerzidane@brash.eg', pin: 'Zidan#1' };
     const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+    const SHIPPING_FEES = { cairo: 60, giza: 75, qalyubia: 85 };
 
     const PRODUCTS_3D = [
-      { id: 'barsh-white-1', name: { ar: 'تيشيرت أبيض بدون ياقة', en: 'Collarless White Tee', fr: 'T-shirt blanc sans col' }, code: 'BRSH-01', cat: 'editions', subCat: 'crew', tone: 'light', price: 600, tag: 'WHITE', fit: 'Boxy Fit', cotton: 100, polyester: 0, melton: 0 },
-      { id: 'barsh-black-1', name: { ar: 'بارش أسود مطفي', en: 'BARSH Matte Black', fr: 'BARSH Noir Mat' }, code: 'BRSH-02', cat: 'editions', subCat: 'crew', tone: 'dark', price: 1150, tag: 'OBSIDIAN', fit: 'Boxy Fit', cotton: 80, polyester: 0, melton: 20 },
-      { id: 'barsh-zip-bone', name: { ar: 'سحاب عاجي 01', en: 'Bone Zip 01', fr: 'Zip Ivoire 01' }, code: 'BRSH-03', cat: 'zip', subCat: 'zip', tone: 'light', price: 1350, tag: 'ZIP 01', fit: 'Relaxed Fit', cotton: 70, polyester: 10, melton: 20 },
-      { id: 'barsh-zip-noir', name: { ar: 'سحاب داكن 02', en: 'Dark Zip 02', fr: 'Zip Sombre 02' }, code: 'BRSH-04', cat: 'zip', subCat: 'zip', tone: 'dark', price: 1350, tag: 'ZIP 02', fit: 'Relaxed Fit', cotton: 70, polyester: 10, melton: 20 },
-      { id: 'barsh-crew-sand', name: { ar: 'سويت شيرت رملي', en: 'Sand Crewneck', fr: 'Sweat Sable' }, code: 'BRSH-05', cat: 'hoodies', subCat: 'crew', tone: 'sand', price: 1100, tag: 'SAND', fit: 'Oversized Fit', cotton: 80, polyester: 0, melton: 20 },
-      { id: 'barsh-crew-graphite', name: { ar: 'سويت شيرت جرافيت', en: 'Graphite Crewneck', fr: 'Sweat Graphite' }, code: 'BRSH-06', cat: 'hoodies', subCat: 'crew', tone: 'dark', price: 1100, tag: 'GRAPHITE', fit: 'Oversized Fit', cotton: 80, polyester: 0, melton: 20 },
-      { id: 'barsh-hood-ivory', name: { ar: 'هودي عاجي', en: 'Ivory Hoodie', fr: 'Hoodie Ivoire' }, code: 'BRSH-07', cat: 'hoodies', subCat: 'hoodie-hood', tone: 'light', price: 1250, tag: 'IVORY', fit: 'Boxy Cropped', cotton: 75, polyester: 5, melton: 20 },
-      { id: 'barsh-hood-onyx', name: { ar: 'هودي أونيكس', en: 'Onyx Hoodie', fr: 'Hoodie Onyx' }, code: 'BRSH-08', cat: 'hoodies', subCat: 'hoodie-hood', tone: 'dark', price: 1250, tag: 'ONYX', fit: 'Boxy Cropped', cotton: 75, polyester: 5, melton: 20 },
-      { id: 'barsh-tee-chalk', name: { ar: 'تيشيرت طباشيري', en: 'Chalk Tee', fr: 'T-shirt Craie' }, code: 'BRSH-09', cat: 'tees', subCat: 'crew', tone: 'light', price: 750, tag: 'CHALK', fit: 'Boxy Fit', cotton: 100, polyester: 0, melton: 0 },
-      { id: 'barsh-tee-coal', name: { ar: 'تيشيرت فحمي', en: 'Coal Tee', fr: 'T-shirt Charbon' }, code: 'BRSH-10', cat: 'tees', subCat: 'crew', tone: 'dark', price: 750, tag: 'COAL', fit: 'Boxy Fit', cotton: 100, polyester: 0, melton: 0 },
-      { id: 'barsh-polo-dune', name: { ar: 'بولو رملي', en: 'Dune Polo', fr: 'Polo Dune' }, code: 'BRSH-11', cat: 'tees', subCat: 'crew', tone: 'sand', price: 850, tag: 'DUNE', fit: 'Classic Fit', cotton: 90, polyester: 10, melton: 0 },
-      { id: 'barsh-vault-01', name: { ar: 'أرشيف بارش 01', en: 'BARSH Vault 01', fr: 'Archive BARSH 01' }, code: 'BRSH-12', cat: 'zip', subCat: 'zip', tone: 'dark', price: 1450, tag: 'VAULT', fit: 'Oversized Fit', cotton: 65, polyester: 15, melton: 20 },
+      { id: 'barsh-white-1', name: { ar: 'تيشيرت أبيض بدون ياقة', en: 'Collarless White Tee', fr: 'T-shirt blanc sans col' }, code: 'BRSH-01', cat: 'editions', subCat: 'crew', tone: 'light', price: 600, oldPrice: null, sale: false, tag: 'WHITE', fit: 'Boxy Fit', cotton: 100, polyester: 0, melton: 0 },
+      { id: 'barsh-black-1', name: { ar: 'بارش أسود مطفي', en: 'BARSH Matte Black', fr: 'BARSH Noir Mat' }, code: 'BRSH-02', cat: 'editions', subCat: 'crew', tone: 'dark', price: 750, oldPrice: 1150, sale: true, tag: 'SALE', fit: 'Boxy Fit', cotton: 80, polyester: 10, melton: 10 },
+      { id: 'barsh-zip-bone', name: { ar: 'سحاب عاجي 01', en: 'Bone Zip 01', fr: 'Zip Ivoire 01' }, code: 'BRSH-03', cat: 'zip', subCat: 'zip', tone: 'light', price: 1350, oldPrice: null, sale: false, tag: 'ZIP 01', fit: 'Relaxed Fit', cotton: 70, polyester: 10, melton: 20 },
+      { id: 'barsh-zip-noir', name: { ar: 'سحاب داكن 02', en: 'Dark Zip 02', fr: 'Zip Sombre 02' }, code: 'BRSH-04', cat: 'zip', subCat: 'zip', tone: 'dark', price: 1350, oldPrice: null, sale: false, tag: 'ZIP 02', fit: 'Relaxed Fit', cotton: 70, polyester: 10, melton: 20 },
+      { id: 'barsh-crew-sand', name: { ar: 'سويت شيرت رملي', en: 'Sand Crewneck', fr: 'Sweat Sable' }, code: 'BRSH-05', cat: 'hoodies', subCat: 'crew', tone: 'sand', price: 1100, oldPrice: null, sale: false, tag: 'SAND', fit: 'Oversized Fit', cotton: 80, polyester: 0, melton: 20 },
+      { id: 'barsh-crew-graphite', name: { ar: 'سويت شيرت جرافيت', en: 'Graphite Crewneck', fr: 'Sweat Graphite' }, code: 'BRSH-06', cat: 'hoodies', subCat: 'crew', tone: 'dark', price: 1100, oldPrice: null, sale: false, tag: 'GRAPHITE', fit: 'Oversized Fit', cotton: 80, polyester: 0, melton: 20 },
+      { id: 'barsh-hood-ivory', name: { ar: 'هودي عاجي', en: 'Ivory Hoodie', fr: 'Hoodie Ivoire' }, code: 'BRSH-07', cat: 'hoodies', subCat: 'hoodie-hood', tone: 'light', price: 1250, oldPrice: null, sale: false, tag: 'IVORY', fit: 'Boxy Cropped', cotton: 75, polyester: 5, melton: 20 },
+      { id: 'barsh-hood-onyx', name: { ar: 'هودي أونيكس', en: 'Onyx Hoodie', fr: 'Hoodie Onyx' }, code: 'BRSH-08', cat: 'hoodies', subCat: 'hoodie-hood', tone: 'dark', price: 1250, oldPrice: null, sale: false, tag: 'ONYX', fit: 'Boxy Cropped', cotton: 75, polyester: 5, melton: 20 },
+      { id: 'barsh-tee-chalk', name: { ar: 'تيشيرت طباشيري', en: 'Chalk Tee', fr: 'T-shirt Craie' }, code: 'BRSH-09', cat: 'tees', subCat: 'crew', tone: 'light', price: 750, oldPrice: null, sale: false, tag: 'CHALK', fit: 'Boxy Fit', cotton: 100, polyester: 0, melton: 0 },
+      { id: 'barsh-tee-coal', name: { ar: 'تيشيرت فحمي', en: 'Coal Tee', fr: 'T-shirt Charbon' }, code: 'BRSH-10', cat: 'tees', subCat: 'crew', tone: 'dark', price: 750, oldPrice: null, sale: false, tag: 'COAL', fit: 'Boxy Fit', cotton: 100, polyester: 0, melton: 0 },
+      { id: 'barsh-polo-dune', name: { ar: 'بولو رملي', en: 'Dune Polo', fr: 'Polo Dune' }, code: 'BRSH-11', cat: 'tees', subCat: 'crew', tone: 'sand', price: 850, oldPrice: null, sale: false, tag: 'DUNE', fit: 'Classic Fit', cotton: 90, polyester: 10, melton: 0 },
+      { id: 'barsh-vault-01', name: { ar: 'أرشيف بارش 01', en: 'BARSH Vault 01', fr: 'Archive BARSH 01' }, code: 'BRSH-12', cat: 'zip', subCat: 'zip', tone: 'dark', price: 1450, oldPrice: null, sale: false, tag: 'VAULT', fit: 'Oversized Fit', cotton: 65, polyester: 15, melton: 20 },
     ];
 
     const SUPPORTED_LANGS = ['ar', 'en', 'fr'];
@@ -399,7 +448,7 @@
         nav_details: 'التفاصيل', policy_exchange_return: 'سياسة الاستبدال والاسترجاع', nav_contact: 'تواصل معنا',
         ch_whatsapp: 'واتساب', ch_instagram: 'إنستجرام', bag: 'الحقيبة', bag_page_title: 'الحقيبة وخدمات الدفع', bag_sub: 'الدفع عند الاستلام مع إمكانية المعاينة', back_to_store: 'العودة للتشكيلة',
         favorites_title: 'المفضلة', favorites_empty: 'لا توجد منتجات في المفضلة بعد',
-        menu_sweatshirts: 'سويت شيرتات', sub_hoodie_hood: 'هودي بـ زونت', sub_zip: 'سويت شيرت بسوستة', sub_crew: 'سويت شيرت بدون زونت',
+        menu_sweatshirts: 'سويت شيرتات', menu_sales: 'الخصومات', sub_hoodie_hood: 'هودي بـ زونت', sub_zip: 'سويت شيرت بسوستة', sub_crew: 'سويت شيرت بدون زونت',
         hero_line1: 'إشراقة جديدة', hero_sub: 'نعيد بناء التجربة لنعود بدروبات وأكشنات مختلفة',
         trust_delivery_title: 'التوصيل المتاح', gov_cairo: 'القاهرة', gov_giza: 'الجيزة', gov_qalyubia: 'القليوبية',
         trust_fabrics_title: 'الخامات المستخدمة', fabric_cotton_melton_poly: 'قطن ميلتون بوليستر',
@@ -409,20 +458,24 @@
         policy_excl_title: '3. الاستثناءات', policy_excl_body: 'يُستثنى سوء الاستخدام أو الغسيل الخاطئ.', policy_close: 'فهمت',
         empty_title: 'حقيبة التسوق فارغة', empty_sub: 'لا توجد منتجات مضافة حالياً', sign_in: 'تسجيل دخول', logout: 'تسجيل خروج',
         owner_panel_title: 'لوحة الأونر — الطلبات والعملاء', add_to_bag: 'أضف للحقيبة', egp: 'ج.م',
-        filter_all: 'الكل (12)', filter_editions: 'الإصدارات', filter_hoodies: 'هوديز', filter_zip: 'سحابات', filter_tees: 'تيشيرتات',
+        filter_all: 'الكل (12)', filter_sale: 'الخصومات', filter_editions: 'الإصدارات', filter_hoodies: 'هوديز', filter_zip: 'سحابات', filter_tees: 'تيشيرتات',
         mat_cotton: 'قطن', mat_polyester: 'بوليستر', mat_melton: 'ميلتون', mat_hint: 'حرك الماوس أو المس القطعة لتجربة 3D',
         code_label: 'كود المنتج', sizes_label: 'المقاسات المتاحة', calc_size: 'احسب مقاسك', label_height: 'الطول (سم)', label_weight: 'الوزن (كجم)', apply_size: 'تطبيق المقاس',
         pay_cod: 'الدفع نقداً عند الاستلام', pay_cod_desc: 'ادفع كاش بعد معاينة القطعة مع المندوب.',
         pay_visa: 'الدفع فيزا', pay_visa_desc: 'دفع إلكتروني آمن ببطاقات Visa.',
         fast_delivery: 'توصيل سريع', fast_delivery_desc: 'شحن سريع داخل القاهرة والجيزة والقليوبية.',
-        other_items: 'منتجات أخرى', cod_mark: 'نقدية'
+        other_items: 'منتجات أخرى', cod_mark: 'نقدية', sale_badge: 'خصم',
+        checkout_name: 'الاسم الكامل', checkout_phone: 'رقم الموبايل', checkout_email_opt: 'البريد الإلكتروني (اختياري)',
+        checkout_address: 'العنوان بالتفصيل', map_pick: 'خريطة 📍', map_title: 'تحديد المبنى من الخريطة',
+        map_sub: 'اختر المنطقة ورقم المبنى أو افتح خرائط جوجل ثم اضغط تأكيد', map_area: 'المنطقة', map_building: 'رقم/اسم المبنى', map_confirm: 'تأكيد العنوان',
+        shipping_label: 'التوصيل', total_label: 'الإجمالي', confirm_order: 'تأكيد الطلب', order_done: 'تم تسجيل طلبك بنجاح!'
       },
       en: {
         hero_3d_sub: '12 pieces — tap any piece to open its page and 3D view.',
         nav_details: 'Details', policy_exchange_return: 'Exchange & Return Policy', nav_contact: 'Contact Us',
         ch_whatsapp: 'WhatsApp', ch_instagram: 'Instagram', bag: 'Bag', bag_page_title: 'Bag & Payment Services', bag_sub: 'Cash on delivery with inspection', back_to_store: 'Back to Store',
         favorites_title: 'Favorites', favorites_empty: 'No favorite pieces yet',
-        menu_sweatshirts: 'Sweatshirts', sub_hoodie_hood: 'Hooded Sweatshirt', sub_zip: 'Zip Sweatshirt', sub_crew: 'Crewneck Sweatshirt',
+        menu_sweatshirts: 'Sweatshirts', menu_sales: 'Sales', sub_hoodie_hood: 'Hooded Sweatshirt', sub_zip: 'Zip Sweatshirt', sub_crew: 'Crewneck Sweatshirt',
         hero_line1: 'A New Dawn', hero_sub: 'Rebuilding the experience for upcoming drops and auctions',
         trust_delivery_title: 'Available Delivery', gov_cairo: 'Cairo', gov_giza: 'Giza', gov_qalyubia: 'Qalyubia',
         trust_fabrics_title: 'Used Fabrics', fabric_cotton_melton_poly: 'Cotton Melton Polyester',
@@ -432,20 +485,24 @@
         policy_excl_title: '3. Exclusions', policy_excl_body: 'Excludes improper washing or misuse.', policy_close: 'Got it',
         empty_title: 'Your bag is empty', empty_sub: 'No items added yet', sign_in: 'Sign In', logout: 'Sign Out',
         owner_panel_title: 'Owner Workspace', add_to_bag: 'Add to Bag', egp: 'EGP',
-        filter_all: 'All (12)', filter_editions: 'Editions', filter_hoodies: 'Hoodies', filter_zip: 'Zip-Ups', filter_tees: 'Tees',
+        filter_all: 'All (12)', filter_sale: 'Sale', filter_editions: 'Editions', filter_hoodies: 'Hoodies', filter_zip: 'Zip-Ups', filter_tees: 'Tees',
         mat_cotton: 'Cotton', mat_polyester: 'Polyester', mat_melton: 'Melton', mat_hint: 'Move cursor or drag to inspect in 3D',
         code_label: 'Product Code', sizes_label: 'Available Sizes', calc_size: 'Calculate Your Size', label_height: 'Height (cm)', label_weight: 'Weight (kg)', apply_size: 'Apply Size',
         pay_cod: 'Cash on Delivery', pay_cod_desc: 'Pay cash after inspecting your order.',
         pay_visa: 'Visa Payment', pay_visa_desc: 'Secure card checkout with Visa.',
         fast_delivery: 'Fast Delivery', fast_delivery_desc: 'Express dispatch across Cairo, Giza & Qalyubia.',
-        other_items: 'Other Pieces', cod_mark: 'Cash'
+        other_items: 'Other Pieces', cod_mark: 'Cash', sale_badge: 'SALE',
+        checkout_name: 'Full Name', checkout_phone: 'Phone Number', checkout_email_opt: 'Email (Optional)',
+        checkout_address: 'Delivery Address', map_pick: 'Map 📍', map_title: 'Pick Building on Map',
+        map_sub: 'Select area & building or open Google Maps, then confirm', map_area: 'Area', map_building: 'Building No. / Name', map_confirm: 'Confirm Address',
+        shipping_label: 'Delivery', total_label: 'Total', confirm_order: 'Place Order', order_done: 'Order confirmed!'
       },
       fr: {
         hero_3d_sub: '12 pièces — touchez une pièce pour ouvrir sa fiche et la vue 3D.',
         nav_details: 'Détails', policy_exchange_return: 'Échange et Retour', nav_contact: 'Contact',
         ch_whatsapp: 'WhatsApp', ch_instagram: 'Instagram', bag: 'Panier', bag_page_title: 'Panier et Paiement', bag_sub: 'Paiement à la livraison avec inspection', back_to_store: 'Retour à la collection',
         favorites_title: 'Favoris', favorites_empty: 'Aucun favori pour le moment',
-        menu_sweatshirts: 'Sweats', sub_hoodie_hood: 'Sweat à capuche', sub_zip: 'Sweat zippé', sub_crew: 'Sweat col rond',
+        menu_sweatshirts: 'Sweats', menu_sales: 'Promotions', sub_hoodie_hood: 'Sweat à capuche', sub_zip: 'Sweat zippé', sub_crew: 'Sweat col rond',
         hero_line1: 'Nouvelle Aube', hero_sub: 'Nouvelle expérience pour les prochains drops et ventes',
         trust_delivery_title: 'Livraison disponible', gov_cairo: 'Le Caire', gov_giza: 'Gizeh', gov_qalyubia: 'Qalyoubia',
         trust_fabrics_title: 'Matières utilisées', fabric_cotton_melton_poly: 'Coton Melton Polyester',
@@ -455,13 +512,17 @@
         policy_excl_title: '3. Exclusions', policy_excl_body: 'Exclut un lavage inadéquat ou un mauvais usage.', policy_close: 'Compris',
         empty_title: 'Votre panier est vide', empty_sub: 'Aucun article ajouté pour le moment', sign_in: 'Connexion', logout: 'Déconnexion',
         owner_panel_title: 'Espace Propriétaire', add_to_bag: 'Ajouter au panier', egp: 'EGP',
-        filter_all: 'Tout (12)', filter_editions: 'Éditions', filter_hoodies: 'Hoodies', filter_zip: 'Zipés', filter_tees: 'T-shirts',
+        filter_all: 'Tout (12)', filter_sale: 'Promos', filter_editions: 'Éditions', filter_hoodies: 'Hoodies', filter_zip: 'Zipés', filter_tees: 'T-shirts',
         mat_cotton: 'Coton', mat_polyester: 'Polyester', mat_melton: 'Melton', mat_hint: 'Déplacez le curseur pour la vue 3D',
         code_label: 'Code produit', sizes_label: 'Tailles disponibles', calc_size: 'Calculer ma taille', label_height: 'Taille (cm)', label_weight: 'Poids (kg)', apply_size: 'Appliquer',
         pay_cod: 'Paiement à la livraison', pay_cod_desc: 'Payez en espèces après inspection.',
         pay_visa: 'Paiement Visa', pay_visa_desc: 'Paiement sécurisé par carte Visa.',
         fast_delivery: 'Livraison rapide', fast_delivery_desc: 'Expédition rapide au Caire, Gizeh et Qalyoubia.',
-        other_items: 'Autres pièces', cod_mark: 'Espèces'
+        other_items: 'Autres pièces', cod_mark: 'Espèces', sale_badge: 'PROMO',
+        checkout_name: 'Nom complet', checkout_phone: 'Téléphone', checkout_email_opt: 'E-mail (Optionnel)',
+        checkout_address: 'Adresse de livraison', map_pick: 'Carte 📍', map_title: 'Choisir sur la carte',
+        map_sub: 'Choisissez le quartier et le bâtiment puis confirmez', map_area: 'Quartier', map_building: 'N° / Nom bâtiment', map_confirm: 'Confirmer',
+        shipping_label: 'Livraison', total_label: 'Total', confirm_order: 'Confirmer', order_done: 'Commande enregistrée !'
       }
     };
 
@@ -471,6 +532,7 @@
     let currentProductId = null;
     let selectedSize = 'L';
     let selectedPayment = 'cod';
+    let selectedGov = 'cairo';
     let bagItems = JSON.parse(localStorage.getItem('barsh-bag') || '[]');
     let favIds = JSON.parse(localStorage.getItem('barsh-favs') || '[]');
     let sessionUser = JSON.parse(localStorage.getItem('barsh-session') || 'null');
@@ -486,6 +548,7 @@
     function closeDrawer() { document.getElementById('menu-drawer').classList.add('hidden'); }
     function toggleDrawerSub(id, chev) { document.getElementById(id).classList.toggle('is-open'); document.getElementById(chev).classList.toggle('is-open'); }
     function filterFromDrawer(sub) { activeSubCategory = sub; activeCategory = 'all'; closeDrawer(); showStoreView(true, false); renderFilters(); renderGrid(); }
+    function filterSalesFromDrawer() { activeSubCategory = null; activeCategory = 'sale'; closeDrawer(); showStoreView(true, false); renderFilters(); renderGrid(); }
 
     function toggleFav(id, ev) {
       if (ev) ev.stopPropagation();
@@ -513,6 +576,7 @@
       const dict = t();
       const cats = [
         ['all', dict.filter_all],
+        ['sale', dict.filter_sale],
         ['editions', dict.filter_editions],
         ['hoodies', dict.filter_hoodies],
         ['zip', dict.filter_zip],
@@ -532,6 +596,7 @@
         <div role="button" tabindex="0" onclick="openProductPage('${p.id}', true, true)" onkeydown="if(event.key==='Enter'||event.key===' ')openProductPage('${p.id}', true, true)" class="relative rounded-[2rem] border p-5 flex flex-col justify-between gap-4 shadow-[0_14px_30px_-24px_rgba(0,0,0,0.3)] cursor-pointer ${surface}">
           <div class="flex items-center justify-between text-[10px] font-extrabold tracking-[0.2em] uppercase opacity-75" dir="ltr">
             <span>${p.code} / ${p.tag}</span>
+            ${p.sale ? `<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white tracking-normal">${dict.sale_badge}</span>` : ''}
           </div>
           <div class="py-3 flex items-center justify-center">
             ${garmentSvg(p.tone)}
@@ -539,7 +604,10 @@
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-current/10">
             <div class="min-w-0">
               <div class="text-sm font-extrabold truncate">${productName(p)}</div>
-              <div class="text-[11px] opacity-75">${p.price} ${dict.egp}</div>
+              <div class="text-[11px] opacity-80 flex items-center gap-1.5">
+                <span class="font-extrabold">${p.price} ${dict.egp}</span>
+                ${p.oldPrice ? `<span class="line-through opacity-55">${p.oldPrice}</span>` : ''}
+              </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" onclick="toggleFav('${p.id}', event)" aria-label="Favorite" class="w-8 h-8 rounded-xl border border-current/15 flex items-center justify-center press-anim cursor-pointer ${isFav ? 'bg-rose-600 text-white border-rose-600' : 'bg-white/60 text-charcoal-900'}">♥</button>
@@ -553,7 +621,11 @@
     function renderGrid() {
       const list = activeSubCategory
         ? PRODUCTS_3D.filter(p => p.subCat === activeSubCategory)
-        : (activeCategory === 'all' ? PRODUCTS_3D : PRODUCTS_3D.filter(p => p.cat === activeCategory));
+        : activeCategory === 'all'
+          ? PRODUCTS_3D
+          : activeCategory === 'sale'
+            ? PRODUCTS_3D.filter(p => p.sale)
+            : PRODUCTS_3D.filter(p => p.cat === activeCategory);
       document.getElementById('products-3d-grid').innerHTML = list.map(cardMarkup).join('');
     }
 
@@ -571,15 +643,8 @@
       `;
     }
 
-    function selectSize(sz) {
-      selectedSize = sz;
-      if (currentProductId) openProductPage(currentProductId, false, false);
-    }
-
-    function selectPayment(method) {
-      selectedPayment = method;
-      if (currentProductId) openProductPage(currentProductId, false, false);
-    }
+    function selectSize(sz) { selectedSize = sz; if (currentProductId) openProductPage(currentProductId, false, false); }
+    function selectPayment(method) { selectedPayment = method; if (currentProductId) openProductPage(currentProductId, false, false); }
 
     function openFitModal() {
       const m = document.getElementById('fit-modal');
@@ -597,6 +662,21 @@
       box.classList.remove('hidden');
       box.textContent = `${h} cm · ${w} kg → ${selectedSize}`;
       if (currentProductId) openProductPage(currentProductId, false, false);
+    }
+
+    function openMapModal() {
+      const m = document.getElementById('map-modal');
+      const area = document.getElementById('map-area').value;
+      document.getElementById('gmaps-ext-link').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(area)}`;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeMapModal() { const m = document.getElementById('map-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function confirmMapAddress() {
+      const area = document.getElementById('map-area').value;
+      const bldg = document.getElementById('map-building').value.trim();
+      const addrInput = document.getElementById('checkout-address');
+      if (addrInput) addrInput.value = bldg ? `${area} - ${bldg}` : area;
+      closeMapModal();
     }
 
     function openProductPage(id, pushState = true, shouldScroll = false) {
@@ -621,8 +701,14 @@
 
           <div class="space-y-4">
             <div>
-              <h1 class="text-3xl font-extrabold">${productName(prod)}</h1>
-              <div class="text-2xl font-extrabold text-charcoal-700 mt-1">${prod.price} ${dict.egp}</div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-3xl font-extrabold">${productName(prod)}</h1>
+                ${prod.sale ? `<span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">${dict.sale_badge}</span>` : ''}
+              </div>
+              <div class="flex items-baseline gap-2.5 mt-1">
+                <span class="text-2xl font-extrabold text-charcoal-900">${prod.price} ${dict.egp}</span>
+                ${prod.oldPrice ? `<span class="text-base line-through text-charcoal-500">${prod.oldPrice} ${dict.egp}</span>` : ''}
+              </div>
             </div>
 
             <div class="bg-sand-50 border border-sand-200 rounded-2xl p-4 space-y-2.5">
@@ -674,12 +760,8 @@
         <div class="border-t border-sand-200 pt-8 flex flex-col items-center text-center space-y-4">
           <img src="https://i.ibb.co/NddHyR64/Dynamic-BARSH-BLACK-Photoroom.png" alt="BARSH" class="h-12 w-auto object-contain" />
           <div class="flex flex-wrap items-center justify-center gap-6 text-charcoal-900 select-none" dir="ltr">
-            <span class="inline-flex items-center gap-1.5 text-sm font-extrabold">
-              <span aria-hidden="true">💵</span><span>${dict.cod_mark}</span>
-            </span>
-            <span class="inline-flex items-center gap-1 text-base font-extrabold tracking-tight">
-              <span class="text-lg leading-none"></span><span>Pay</span>
-            </span>
+            <span class="inline-flex items-center gap-1.5 text-sm font-extrabold"><span aria-hidden="true">💵</span><span>${dict.cod_mark}</span></span>
+            <span class="inline-flex items-center gap-1 text-base font-extrabold tracking-tight"><span class="text-lg leading-none"></span><span>Pay</span></span>
             <span class="text-xl font-black italic tracking-widest text-[#1A1F71]">VISA</span>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-bold">
@@ -727,6 +809,22 @@
       updateBadge();
     }
 
+    function updateGov(gov) { selectedGov = gov; openBagPage(false, false); }
+    function updateBagPayment(pm) { selectedPayment = pm; openBagPage(false, false); }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      bagItems = [];
+      localStorage.setItem('barsh-bag', JSON.stringify(bagItems));
+      updateBadge();
+      document.getElementById('bag-page-body').innerHTML = `
+        <div class="bg-sand-100 border border-sand-200 rounded-3xl text-center py-14 px-6 space-y-3">
+          <div class="text-xl font-extrabold">${t().order_done}</div>
+          <button type="button" onclick="showStoreView(true, true)" class="bg-charcoal-900 text-sand-50 text-xs font-extrabold px-5 py-2.5 rounded-2xl cursor-pointer">${t().back_to_store}</button>
+        </div>
+      `;
+    }
+
     function hideAllPages() { ['store-view', 'product-page', 'favorites-page', 'details-page', 'bag-page'].forEach(id => document.getElementById(id)?.classList.add('hidden')); }
     function showStoreView(pushState = true, shouldScroll = true) {
       currentProductId = null;
@@ -746,9 +844,58 @@
       hideAllPages();
       document.getElementById('bag-page').classList.remove('hidden');
       const dict = t();
-      document.getElementById('bag-page-body').innerHTML = bagItems.length
-        ? bagItems.map(i => `<div class="bg-sand-100 border border-sand-200 rounded-2xl p-4 flex items-center justify-between text-sm font-bold"><span dir="ltr">${i.id} (${i.size || 'L'}) × ${i.qty}</span><span>${i.price * i.qty} ${dict.egp}</span></div>`).join('')
-        : `<div class="bg-sand-100 border border-sand-200 rounded-3xl text-center py-14 px-6 space-y-2"><div class="text-base font-extrabold">${dict.empty_title}</div><p class="text-xs text-charcoal-500">${dict.empty_sub}</p></div>`;
+      const subtotal = bagItems.reduce((s, i) => s + i.price * i.qty, 0);
+      const shipping = bagItems.length ? (SHIPPING_FEES[selectedGov] || 60) : 0;
+
+      document.getElementById('bag-page-body').innerHTML = bagItems.length ? `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <div class="space-y-3">
+            ${bagItems.map(i => {
+              const p = PRODUCTS_3D.find(x => x.id === i.id) || { id: i.id };
+              return `<div class="bg-sand-100 border border-sand-200 rounded-2xl p-4 flex items-center justify-between text-sm font-bold">
+                <div><div>${productName(p)}</div><div class="text-xs text-charcoal-500">${i.size || 'L'} × ${i.qty}</div></div>
+                <span>${i.price * i.qty} ${dict.egp}</span>
+              </div>`;
+            }).join('')}
+          </div>
+
+          <form onsubmit="submitOrder(event)" class="bg-sand-100 border border-sand-200 rounded-3xl p-5 space-y-4 text-xs">
+            <input required type="text" placeholder="${dict.checkout_name}" class="w-full bg-sand-50 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+            <input required type="tel" placeholder="${dict.checkout_phone}" dir="ltr" class="w-full bg-sand-50 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+            <input type="email" placeholder="${dict.checkout_email_opt}" dir="ltr" class="w-full bg-sand-50 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+
+            <div class="flex items-center gap-2">
+              <input id="checkout-address" required type="text" placeholder="${dict.checkout_address}" class="flex-1 bg-sand-50 border border-sand-300 rounded-2xl px-3.5 py-2.5 font-bold" />
+              <button type="button" onclick="openMapModal()" class="px-3.5 py-2.5 rounded-2xl bg-charcoal-900 text-sand-50 font-extrabold press-anim cursor-pointer shrink-0">${dict.map_pick}</button>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="font-bold">${dict.trust_delivery_title}</div>
+              <div class="grid grid-cols-3 gap-2">
+                ${[['cairo', dict.gov_cairo], ['giza', dict.gov_giza], ['qalyubia', dict.gov_qalyubia]].map(([k, lbl]) => `
+                  <button type="button" onclick="updateGov('${k}')" class="py-2 rounded-xl font-extrabold border cursor-pointer ${selectedGov === k ? 'bg-charcoal-900 text-sand-50 border-transparent' : 'bg-sand-50 border-sand-300'}">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="font-bold">${dict.bag_page_title}</div>
+              <div class="flex flex-wrap items-center gap-4 pt-1" dir="ltr">
+                <button type="button" onclick="updateBagPayment('cod')" class="font-extrabold cursor-pointer ${selectedPayment === 'cod' ? 'underline underline-offset-4 text-charcoal-900' : 'opacity-65'}">💵 ${dict.cod_mark}</button>
+                <button type="button" onclick="updateBagPayment('apple')" class="font-extrabold cursor-pointer ${selectedPayment === 'apple' ? 'underline underline-offset-4 text-charcoal-900' : 'opacity-65'}"> Pay</button>
+                <button type="button" onclick="updateBagPayment('visa')" class="font-black italic tracking-widest text-[#1A1F71] cursor-pointer ${selectedPayment === 'visa' ? 'underline underline-offset-4' : 'opacity-65'}">VISA</button>
+              </div>
+            </div>
+
+            <div class="border-t border-sand-200 pt-3 space-y-1.5 font-bold">
+              <div class="flex justify-between"><span>${dict.shipping_label}</span><span>${shipping} ${dict.egp}</span></div>
+              <div class="flex justify-between text-sm font-extrabold"><span>${dict.total_label}</span><span>${subtotal + shipping} ${dict.egp}</span></div>
+            </div>
+
+            <button type="submit" class="w-full bg-charcoal-900 text-sand-50 font-extrabold py-3 rounded-2xl text-sm press-anim cursor-pointer">${dict.confirm_order}</button>
+          </form>
+        </div>
+      ` : `<div class="bg-sand-100 border border-sand-200 rounded-3xl text-center py-14 px-6 space-y-2"><div class="text-base font-extrabold">${dict.empty_title}</div><p class="text-xs text-charcoal-500">${dict.empty_sub}</p></div>`;
       if (shouldScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -763,7 +910,7 @@
 
     function toggleSmoothCard(ddId, chevId) { document.getElementById(ddId).classList.toggle('is-open'); document.getElementById(chevId).classList.toggle('is-open'); }
     function toggleLangMenu() { document.getElementById('lang-menu').classList.toggle('hidden'); }
-    function selectLang(lang) { currentLang = I18N[lang] ? lang : 'ar'; localStorage.setItem('barsh-lang', currentLang); document.getElementById('lang-menu').classList.add('hidden'); applyTranslations(); if (currentProductId) openProductPage(currentProductId, false, false); }
+    function selectLang(lang) { currentLang = I18N[lang] ? lang : 'ar'; localStorage.setItem('barsh-lang', currentLang); document.getElementById('lang-menu').classList.add('hidden'); applyTranslations(); if (currentProductId) openProductPage(currentProductId, false, false); if (!document.getElementById('bag-page').classList.contains('hidden')) openBagPage(false, false); }
     function renderLangMenu() {
       const m = LANG_META[currentLang] || LANG_META.ar;
       document.getElementById('lang-btn-flag').innerHTML = FLAGS[currentLang] || FLAGS.ar;
